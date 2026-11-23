@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/04-locus.json",
+ "t0": 1795432873.8727357,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8957
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "start": 3.8965,
+   "ok": true,
+   "finish": 10.4306
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① fine-mapping + regional plot",
+   "text": "2번 locus를 SuSiE로 fine-mapping 하고, credible set이 표시된 regional plot도 그려줘.",
+   "start": 10.4315,
+   "sent": 14.9195,
+   "result": "idle",
+   "end": 57.435,
+   "finish": 59.4355
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② 후보 유전자 (자문 모델)",
+   "text": "이 locus ±500kb 안의 유전자 중 HDL과 관련 있을 만한 후보를 자문 모델에 물어봐줘.",
+   "start": 59.4366,
+   "sent": 63.263,
+   "result": "idle",
+   "end": 90.2695,
+   "finish": 92.2697
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo/hdl/output/.pi-sessions/2026-11-23T11-21-21-622Z_01a20823-9dd5-7489-9c5a-89d8770e8032.jsonl"
+ ]
+}

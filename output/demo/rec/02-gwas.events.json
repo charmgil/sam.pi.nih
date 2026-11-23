@@ -1,0 +1,39 @@
+{
+ "scenario": "demo/scenarios/02-gwas.json",
+ "t0": 1795430200.586337,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8998
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "start": 3.9014,
+   "ok": true,
+   "finish": 16.4637
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① HDL GWAS 실행",
+   "text": "KBAv2.0AB_14K_HDL_fixed.txt의 HDL로 GWAS를 돌려줘. 공변량은 AGE, SEX와 주성분 4개.",
+   "start": 16.4647,
+   "sent": 20.838,
+   "result": "idle",
+   "end": 1902.5539,
+   "finish": 1904.5543
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo/hdl/output/.pi-sessions/2026-11-23T10-36-54-469Z_01a207fa-eb44-71a2-a419-02475da9bfeb.jsonl"
+ ]
+}

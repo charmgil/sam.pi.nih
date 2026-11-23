@@ -1,0 +1,105 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo/hdl $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo/hdl $
+[    3.9] step 1 shell: $S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource
+----- after step 1 t=9.8
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo/hdl
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy off
+[    9.8] step 2 prompt: 입력 폴더의 HTN_PRS_weight.txt.gz로 PRS를 계산하고, 사용된 변이 비율과 점수 분포를 요약해줘.
+----- after step 2 t=166.4
+  | Thinking...
+  | HTN_PRS_weight.txt.gz 파일을 사용하여 PRS 계산을 완료하였습니다. 결과 요약은 다음과 같습니다.
+  | ### 1. 변이 일치율 (Variant Match Rate)
+  | 전체 가중치 변이 중 타겟 데이터에서 사용 가능했던 변이의 비율은 낮게 나타났습니다.
+  | - 전체 가중치 변이 수: 966,764개
+  | - 실제 사용된 변이 수: 184,705개
+  | - 변이 일치율: 19.11%
+  | - 커버리지: 모든 염색체(1-22번)에서 변이가 사용되었습니다.
+  | - 주의: 일치율이 약 19%로 낮아, 전체 모델의 일부 정보만 반영된 부분적인 점수(partial score)일 가능성이 큽니다.
+  | ### 2. PRS 점수 분포 (n = 14,490)
+  | 계산된 PRS 점수의 통계적 분포는 다음과 같습니다.
+  | - 평균 (Mean): 0.0517
+  | - 표준편차 (SD): 0.1272
+  | - 중앙값 (Median): 0.0457
+  | - 사분위수:
+  |     - 1% 분위수 (Q01): -0.2192
+  |     - 25% 분위수 (Q25): -0.0365
+  |     - 75% 분위수 (Q75): 0.1330
+  |     - 99% 분위수 (Q99): 0.3729
+  | 참고 사항:
+  | - 타겟 샘플이 가중치 파일의 원본 GWAS 분석에 포함되었을 경우, PRS 성능이 과대평가(inflated)될 수 있으므로 분석 대상 코호트의 독립성 여
+  |   부를 확인하시기 바랍니다.
+  | - 상세 결과는 output/prs/HTN_PRS/ 폴더 내의 score.sscore 파일에서 확인하실 수 있습니다.
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo/hdl
+  |↑6.8k ↓1.0k R6.3k CH89.7% 11.9%/66k (auto)                                                                       sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy off
+[  166.4] step 3 prompt: phenocode-KBA_187K_HTN.tsv.gz(KBA 187K 고혈압, N=185,805)로 PRS-CS를 시험 삼아 
+----- approval dialog 'partial PRS' t=187.4
+  |     - 1% 분위수 (Q01): -0.2192
+  |     - 25% 분위수 (Q25): -0.0365
+  |     - 75% 분위수 (Q75): 0.1330
+  |     - 99% 분위수 (Q99): 0.3729
+  | 참고 사항:
+  | - 타겟 샘플이 가중치 파일의 원본 GWAS 분석에 포함되었을 경우, PRS 성능이 과대평가(inflated)될 수 있으므로 분석 대상 코호트의 독립성 여
+  |   부를 확인하시기 바랍니다.
+  | - 상세 결과는 output/prs/HTN_PRS/ 폴더 내의 score.sscore 파일에서 확인하실 수 있습니다.
+  | phenocode-KBA_187K_HTN.tsv.gz(KBA 187K 고혈압, N=185,805)로 PRS-CS를 시험 삼아 16번 염색체만 돌려줘. LD 참조는 EAS로.
+  | Thinking...
+  | sam_prs ancestry="EAS" chromosomes="16" method="prscs" n_gwas=185805 name="HTN_PRSCS_Chr16" sumstats_file...
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  | SAM: partial PRS?
+  | PRS-CS would run on chromosomes [16] only (not genome-wide)
+  | A partial score is not a genome-wide PRS. Continue?
+  | → Yes
+  |   No
+  | ↑↓ navigate  enter select  escape/ctrl+c cancel
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo/hdl
+  |↑8.1k ↓1.5k R12k CH82.9% 12.0%/66k (auto)                                                                        sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy off
+----- after step 3 t=457.1
+  | phenocode-KBA_187K_HTN.tsv.gz (N=185,805) summary statistics와 EAS LD 참조 패널을 사용하여 16번 염색체에 대한 PRS-CS 테스트를 완료하였
+  | 습니다. 결과 요약은 다음과 같습니다.
+  | ### 1. 분석 요약 (Chromosome 16)
+  | - 사용된 요약 통계: phenocode-KBA_187K_HTN.tsv.gz
+  | - LD 참조 패널: EAS (East Asian)
+  | - 분석 범위: 16번 염색체 (단일 염색체 테스트)
+  | - 추정된 가중치 변이 수: 6,782개
+  | - 변이 일치율: 100% (추정된 가중치 변이 모두 타겟 데이터에서 사용됨)
+  | ### 2. PRS 점수 분포 (n = 14,490)
+  | 16번 염색체만 반영된 부분적 PRS 점수의 분포입니다.
+  | - 평균 (Mean): -0.0209
+  | - 표준편차 (SD): 0.0170
+  | - 중앙값 (Median): -0.0216
+  | - 사분위수:
+  |     - 1% 분위수 (Q01): -0.0602
+  |     - 25% 분위수 (Q25): -0.0325
+  |     - 75% 분위수 (Q75): -0.0099
+  |     - 99% 분위수 (Q99): 0.0215
+  | 참고 및 주의사항:
+  | - 부분적 점수 (Partial Score): 요청하신 대로 16번 염색체만 계산되었으므로, 이는 전장 유전체(genome-wide) PRS가 아니며 예측 성능이 제한
+  |   적입니다.
+  | - 독립성 확인: KBA_187K 통계치에 사용된 샘플과 현재 타겟 샘플 간에 중복이 있을 경우, 결과가 과대평가(inflation)될 수 있습니다.
+  | - 결과 파일은 output/prs/HTN_PRSCS_Chr16/ 폴더에 저장되었습니다.
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo/hdl
+  |↑8.9k ↓2.2k R20k CH90.3% 14.2%/66k (auto)                                                                        sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy off
+done: output/demo/rec/05-prs.cast (458s)

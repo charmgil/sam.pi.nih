@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/07-report.json",
+ "t0": 1795435475.3079476,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8957
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "start": 3.8967,
+   "ok": true,
+   "finish": 12.5406
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam-report — 보고서 작성",
+   "text": "/sam-report",
+   "start": 12.5418,
+   "sent": 14.1442,
+   "result": "idle",
+   "end": 31.148,
+   "finish": 33.1481
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② Methods 단락 초안",
+   "text": "논문 Methods에 넣을 GWAS·LDSC·fine-mapping 방법 단락을 영어로 짧게 써줘. 프로그램 버전과 설정은 실행 기록에서 가져와.",
+   "start": 33.1495,
+   "sent": 38.3118,
+   "result": "idle",
+   "end": 50.8145,
+   "finish": 52.8146
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo/hdl/output/.pi-sessions/2026-11-23T12-04-44-441Z_01a2084b-5518-778c-9025-749a37bab3d6.jsonl"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/05-prs.json",
+ "t0": 1795433513.5095096,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8009,
+   "finish": 3.8963
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "start": 3.8977,
+   "ok": true,
+   "finish": 9.8309
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① weight 파일로 PRS",
+   "text": "입력 폴더의 HTN_PRS_weight.txt.gz로 PRS를 계산하고, 사용된 변이 비율과 점수 분포를 요약해줘.",
+   "start": 9.8318,
+   "sent": 14.1118,
+   "result": "idle",
+   "end": 164.4401,
+   "finish": 166.4402
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② PRS-CS (16번 염색체만, 승인 필요)",
+   "text": "phenocode-KBA_187K_HTN.tsv.gz(KBA 187K 고혈압, N=185,805)로 PRS-CS를 시험 삼아 16번 염색체만 돌려줘. LD 참조는 EAS로.",
+   "start": 166.4412,
+   "sent": 172.3977,
+   "result": "idle",
+   "end": 455.1123,
+   "finish": 457.1124
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo/hdl/output/.pi-sessions/2026-11-23T11-32-00-989Z_01a2082d-5f5c-70e9-9545-90cd6b61a457.jsonl"
+ ]
+}

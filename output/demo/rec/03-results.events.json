@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/03-results.json",
+ "t0": 1795432132.6780884,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8958
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "start": 3.8968,
+   "ok": true,
+   "finish": 10.1296
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① Manhattan·QQ plot",
+   "text": "HDL GWAS의 Manhattan plot과 QQ plot을 그려줘.",
+   "start": 10.1306,
+   "sent": 12.8889,
+   "result": "idle",
+   "end": 59.3981,
+   "finish": 61.3982
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② 유의 locus 목록",
+   "text": "유의한 locus를 표로 보여줘. 위치, lead variant, -log10P를 포함해서.",
+   "start": 61.3993,
+   "sent": 64.977,
+   "result": "idle",
+   "end": 82.4822,
+   "finish": 84.4823
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "질의 ③ LDSC 유전율",
+   "text": "HDL의 SNP 유전율을 LDSC로 추정하고 결과를 해석해줘.",
+   "start": 84.4837,
+   "sent": 87.0143,
+   "result": "idle",
+   "end": 148.0519,
+   "finish": 150.052
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo/hdl/output/.pi-sessions/2026-11-23T11-09-00-471Z_01a20818-4eb7-7702-87e2-af9da8df9f6a.jsonl"
+ ]
+}

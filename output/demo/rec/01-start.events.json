@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/01-start.json",
+ "t0": 1795429661.8380985,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.801,
+   "finish": 3.8961
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (입력·리소스는 읽기 전용)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "start": 3.8973,
+   "ok": true,
+   "finish": 10.6316
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — 현재 설정 보기",
+   "text": "/sam",
+   "start": 10.6326,
+   "sent": 11.9193,
+   "result": "idle",
+   "end": 14.4195,
+   "finish": 17.4196
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ① 입력 데이터 둘러보기",
+   "text": "입력 폴더에 어떤 유전형 파일과 표현형 파일이 있는지 알려줘. 분석은 아직 하지 마.",
+   "start": 17.4206,
+   "sent": 20.9289,
+   "result": "idle",
+   "end": 42.4453,
+   "finish": 45.4454
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "질의 ② GWAS에 필요한 도구·리소스 점검",
+   "text": "GWAS를 돌리기 전에 필요한 프로그램과 리소스가 다 있는지 확인해줘.",
+   "start": 45.4466,
+   "sent": 48.3191,
+   "result": "idle",
+   "end": 62.831,
+   "finish": 65.8311
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo/hdl/output/.pi-sessions/2026-11-23T10-27-49-452Z_01a207f2-9a47-7513-b6e7-9a3915433a92.jsonl"
+ ]
+}
