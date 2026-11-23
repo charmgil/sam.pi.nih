@@ -1,0 +1,16 @@
+# Demo-video recorder for the SAM agent: drives `./sam agent` in a pseudo-terminal,
+# records an asciicast, and renders it to MP4 (terminal emulation with pyte, frames with Pillow, ffmpeg).
+# Install: .sam/bin/pixi install --manifest-path demo/pixi.toml
+[workspace]
+name = "sam-demo"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.12.*"
+pyte = ">=0.8"
+pillow = ">=10"
+ffmpeg = ">=6"
+font-ttf-noto-cjk = "*"
+font-ttf-dejavu-sans-mono = "*"
+fonttools = "*"

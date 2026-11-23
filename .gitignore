@@ -5,6 +5,7 @@
 node_modules
 models/vllm/.pixi/
 bench/hf/.pixi/
+demo/.pixi/
 
 # data never goes into git
 sam-data/
