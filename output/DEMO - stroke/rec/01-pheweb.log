@@ -1,0 +1,103 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo3/stroke $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo3/stroke $
+[    3.9] step 1 shell: $S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource
+----- after step 1 t=11.1
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/stroke
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   11.1] step 2 prompt: KNIH PheWeb에서 뇌졸중 요약통계를 찾아줘.
+----- after step 2 t=27.3
+  | sam_pheweb action="search" kind="sumstats" query="stroke"
+  | {
+  |  "ok": true,
+  |  "query": "stroke",
+  |  "server": "http://150.183.252.241:8082",
+  |  "n_hits": 3,
+  |  "hits": [
+  |   {
+  |    "tab": "KBA_187K",
+  |    "category": "Self-reported",
+  |    "phenotype": "Stroke",
+  | ... (41 more lines, ctrl+o to expand)
+  | Thinking...
+  | KNIH PheWeb에서 뇌졸중(Stroke)과 관련된 요약통계를 3건 찾았습니다. 어떤 데이터를 다운로드할까요?
+  | ┌────────────────────┬──────────┬──────────────┬────────────────────────┬─────────────────────┐
+  | │ 표현형 (Phenotype) │ 코호트   │ 코드 (Code)  │ 샘플 수 (N)            │ 비고                │
+  | ├────────────────────┼──────────┼──────────────┼────────────────────────┼─────────────────────┤
+  | │ Stroke             │ KBA_187K │ KBA_187K_CVA │ 175,088 (Cases: 2,484) │ 가장 큰 샘플 사이즈 │
+  | ├────────────────────┼──────────┼──────────────┼────────────────────────┼─────────────────────┤
+  | │ Ischemic stroke    │ KBA_HLA  │ KBA_HLA_IS   │ 74,496                 │ 허혈성 뇌졸중       │
+  | ├────────────────────┼──────────┼──────────────┼────────────────────────┼─────────────────────┤
+  | │ Stroke             │ KBA_HLA  │ KBA_HLA_Stk  │ 80,193                 │ -                   │
+  | └────────────────────┴──────────┴──────────────┴────────────────────────┴─────────────────────┘
+  | 원하시는 데이터의 코드(Code)를 말씀해 주세요.
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/stroke
+  |↑6.7k ↓426 R6.1k CH90.5% 10.8%/66k (auto)                                                                        sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   27.3] step 3 prompt: KBA 187K 코호트의 KBA_187K_CVA 요약통계를 내려받아줘.
+----- approval dialog 'download from KNIH PheWeb' t=32.5
+  | │ Stroke             │ KBA_187K │ KBA_187K_CVA │ 175,088 (Cases: 2,484) │ 가장 큰 샘플 사이즈 │
+  | ├────────────────────┼──────────┼──────────────┼────────────────────────┼─────────────────────┤
+  | │ Ischemic stroke    │ KBA_HLA  │ KBA_HLA_IS   │ 74,496                 │ 허혈성 뇌졸중       │
+  | ├────────────────────┼──────────┼──────────────┼────────────────────────┼─────────────────────┤
+  | │ Stroke             │ KBA_HLA  │ KBA_HLA_Stk  │ 80,193                 │ -                   │
+  | └────────────────────┴──────────┴──────────────┴────────────────────────┴─────────────────────┘
+  | 원하시는 데이터의 코드(Code)를 말씀해 주세요.
+  | KBA 187K 코호트의 KBA_187K_CVA 요약통계를 내려받아줘.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_CVA"
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  | SAM: download from KNIH PheWeb?
+  | Stroke (KBA_187K)
+  | URL: http://150.183.252.241:8082/download/KBA_187K_CVA
+  | size: 151.2 MB
+  | to: output/downloads/pheweb/phenocode-KBA_187K_CVA.tsv.gz
+  | → Yes
+  |   No
+  | ↑↓ navigate  enter select  escape/ctrl+c cancel
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/stroke
+  |↑7.6k ↓518 R12k CH87.2% 10.7%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+----- after step 3 t=64.1
+  | KBA 187K 코호트의 KBA_187K_CVA 요약통계를 내려받아줘.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_CVA"
+  | {
+  |  "ok": true,
+  |  "step": "pheweb-download",
+  |  "key": "KBA_187K_CVA",
+  |  "summary": {
+  |   "code": "KBA_187K_CVA",
+  |   "phenotype": "Stroke",
+  |   "cohort": "KBA_187K",
+  |   "kind": "sumstats",
+  |   "n_gwas": 175088,
+  | ... (14 more lines, ctrl+o to expand)
+  | Thinking...
+  | KBA_187K_CVA (Stroke, KBA_187K) 요약통계 데이터를 성공적으로 내려받았습니다.
+  | - 파일명: output/downloads/pheweb/phenocode-KBA_187K_CVA.tsv.gz
+  | - 파일 크기: 151.2 MB
+  | 이 데이터를 사용하여 PRS-CS 방식으로 폴리제닉 위험 점수(PRS)를 계산하시겠습니까? 혹은 다른 분석을 원하시나요?
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/stroke
+  |↑7.9k ↓654 R19k CH95.6% 11.4%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+done: output/DEMO - stroke/rec/01-pheweb.cast (65s)

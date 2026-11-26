@@ -1,0 +1,52 @@
+{
+ "title": "2. GWAS 실행",
+ "subtitle": "표현형 파일·열·공변량을 말로 지정하면, 하네스가 표본 QC → PCA → regenie step 1·2를 실행하고 요약만 돌려줍니다",
+ "cwd": "~/sam-demo/hdl",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent"
+ },
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "데이터: KBA 14K 시험 데이터 (14,490명 × 875,789 변이) · 입력·리소스 폴더는 커널(Landlock) 수준 읽기 전용"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ① HDL GWAS 실행",
+   "timeout": 3600,
+   "idle": 6.0,
+   "hold": 9.0,
+   "text": "KBAv2.0AB_14K_HDL_fixed.txt의 HDL로 GWAS를 돌려줘. 공변량은 AGE, SEX와 주성분 4개."
+  }
+ ],
+ "outro": [
+  "모델은 sam_status로 입력을 확인한 뒤 sam_gwas를 한 번 부릅니다. plink2·regenie 명령, 경로, 파라미터는 코드(samkit)가 정합니다.",
+  "도구는 표본 수, λGC, 유의 변이·locus 수, 상위 변이 같은 집계값만 돌려주고, 모델은 그 수치로만 보고합니다(14,490명, λGC 1.046, 유의 변이 164개, locus 14개).",
+  "요청한 단계까지만 실행하고, 다음 단계(플롯, locus, LDSC)는 사용자에게 묻습니다.",
+  "이번 녹화는 공유 서버(load average 약 30, 16코어)에서 약 31분 걸렸습니다. 서버가 한산할 때는 약 9분입니다. 도구 실행 구간은 빨리 감기로 보여 줍니다."
+ ],
+ "next": "3. GWAS 결과 보기",
+ "index": 2,
+ "count": 7,
+ "tool_factor": 3.5,
+ "outro_short": [
+  "plink2·regenie 명령과 파라미터는 코드(samkit)가 정하고, 모델은 sam_gwas를 한 번 부릅니다.",
+  "결과: 14,490명, λGC 1.046, 유의 변이 164개, locus 14개 (실제 31분 → 빨리 감기)."
+ ]
+}

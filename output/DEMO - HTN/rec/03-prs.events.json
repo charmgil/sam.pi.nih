@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - HTN/03-prs.json",
+ "t0": 1795562538.6466086,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8006,
+   "finish": 3.895
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8961,
+   "ok": true,
+   "finish": 10.8753
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① PRS-CS (전체 염색체)",
+   "text": "내려받은 KBA_187K_HTN 요약통계로 PRS-CS를 전체 염색체에 돌려서 고혈압 PRS를 만들어줘. LD 참조는 EAS로.",
+   "start": 10.8764,
+   "sent": 15.4772,
+   "result": "idle",
+   "end": 403.592,
+   "finish": 405.5924
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② 이 PRS로 할 수 있는 것과 없는 것",
+   "text": "지금 이 자료(14K 유전형과 이 PRS)만으로 할 수 있는 것과 할 수 없는 것을 세 문장으로 알려줘.",
+   "start": 405.6058,
+   "sent": 409.7765,
+   "result": "idle",
+   "end": 420.7785,
+   "finish": 422.7786
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/HTN/output/.pi-sessions/2026-11-24T23-22-27-130Z_01a20fde-27b9-74d7-aca0-b9b4c61c9893.jsonl"
+ ]
+}

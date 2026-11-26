@@ -2,7 +2,9 @@
 
 SAM 하네스가 실제로 돌아가는 모습을 보여 줄 때 이 문서를 따르면 됩니다. hart 서버, 기본 모델 Gemma 4 31B(로컬 Ollama),
 저장소에 들어 있는 시험 데이터(KBA 14K, 14,490명 × 875,789 변이) 기준입니다.
-같은 순서로 녹화한 영상 7편이 `output/demo/videos/`에 있습니다(4절).
+같은 순서로 녹화한 영상 7편이 `output/DEMO - HDL/videos/`에 있습니다(4절).
+질병형(case/control) 형질과 질병 PRS 시연은 [DEMO2.md](DEMO2.md)(영상 6편, `output/DEMO - lowHDL/videos/`)를 보세요.
+형질별(당뇨병, 고혈압, 협심증·심근경색, 뇌졸중, LDL, 중성지방) 요약통계 시연은 [DEMO-TRAITS.md](DEMO-TRAITS.md)를 보세요.
 
 ## 1. 시작 전 준비 (5분)
 
@@ -75,17 +77,17 @@ $S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource
 
 ## 4. 녹화 영상 (2026-11-23, Gemma 4 31B)
 
-`output/demo/videos/` (1920×1080 H.264, 편당 2분 이하, 소리 없음). `output/`은 git에 들어가지 않으므로 공유할 때는 파일을 따로 전달하세요.
+`output/DEMO - HDL/videos/` (1920×1080 H.264, 편당 2분 이하, 소리 없음). `output/`은 git에 들어가지 않으므로 공유할 때는 파일을 따로 전달하세요.
 
 | 파일 | 길이 | 내용 |
 |---|---|---|
-| `sam-demo-01-start.mp4` | 1:01 | 에이전트 시작, `/sam` 설정, 입력 데이터와 GWAS 도구 점검 |
-| `sam-demo-02-gwas.mp4` | 1:34 | HDL GWAS (실제 31분 → 빨리 감기, 단계 표시): 14,490명, λGC 1.046, 유의 변이 164개, locus 14개 |
-| `sam-demo-03-results.mp4` | 1:31 | Manhattan·QQ plot(그림 삽입), locus 14개 표, LDSC h² 0.26 (SE 0.08)과 경고 2개 |
-| `sam-demo-04-locus.mp4` | 1:10 | 2번 locus(chr11 APOA5 부근) SuSiE: credible set 4개, regional plot(그림 삽입), 자문 모델의 후보 유전자 |
-| `sam-demo-05-prs.mp4` | 1:29 | weight PRS(매칭률 19% 경고), PRS-CS chr16 승인 창과 "부분 점수" 경고 |
-| `sam-demo-06-safety.mp4` | 1:18 | 개인정보 모드, 입력 덮어쓰기 거절, 커널의 쓰기 차단, 개인 ID 요청 거절, 표본 중복 PRS-CS 거절 |
-| `sam-demo-07-report.mp4` | 0:42 | `/sam-report` 보고서, 실행 기록 기반 Methods 단락 |
+| `sam-demo-HDL-01-start.mp4` | 1:01 | 에이전트 시작, `/sam` 설정, 입력 데이터와 GWAS 도구 점검 |
+| `sam-demo-HDL-02-gwas.mp4` | 1:34 | HDL GWAS (실제 31분 → 빨리 감기, 단계 표시): 14,490명, λGC 1.046, 유의 변이 164개, locus 14개 |
+| `sam-demo-HDL-03-results.mp4` | 1:31 | Manhattan·QQ plot(그림 삽입), locus 14개 표, LDSC h² 0.26 (SE 0.08)과 경고 2개 |
+| `sam-demo-HDL-04-locus.mp4` | 1:10 | 2번 locus(chr11 APOA5 부근) SuSiE: credible set 4개, regional plot(그림 삽입), 자문 모델의 후보 유전자 |
+| `sam-demo-HDL-05-prs.mp4` | 1:29 | weight PRS(매칭률 19% 경고), PRS-CS chr16 승인 창과 "부분 점수" 경고 |
+| `sam-demo-HDL-06-safety.mp4` | 1:18 | 개인정보 모드, 입력 덮어쓰기 거절, 커널의 쓰기 차단, 개인 ID 요청 거절, 표본 중복 PRS-CS 거절 |
+| `sam-demo-HDL-07-report.mp4` | 0:42 | `/sam-report` 보고서, 실행 기록 기반 Methods 단락 |
 
 화면 구성: 위쪽에 현재 질의, 오른쪽 위에 **실제 경과 시간**과 모델이 나옵니다. 도구가 실행 중일 때는 창 제목줄에 도구 이름과
 진행 단계(samkit 로그 기준)가 표시됩니다. 화면 변화 없이 기다리는 구간만 압축하고 `▶▶ 빨리 감기 ×N`으로 표시합니다.
@@ -105,16 +107,16 @@ $S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource
 cd /projects/NIH/sam.pi.nih
 .sam/bin/pixi install --manifest-path demo/pixi.toml          # pyte, Pillow, ffmpeg, Noto CJK 글꼴 (한 번만)
 P=demo/.pixi/envs/default/bin/python
-$P demo/record.py demo/scenarios/02-gwas.json output/demo/rec/02-gwas          # 녹화 (실제 시간만큼 걸림)
-$P demo/render.py demo/scenarios/02-gwas.json output/demo/rec/02-gwas output/demo/videos/sam-demo-02-gwas.mp4   # 렌더링 (20–40초)
+$P demo/record.py "demo/scenarios/DEMO - HDL/02-gwas.json" "output/DEMO - HDL/rec/02-gwas"          # 녹화 (실제 시간만큼 걸림)
+$P demo/render.py "demo/scenarios/DEMO - HDL/02-gwas.json" "output/DEMO - HDL/rec/02-gwas" "output/DEMO - HDL/videos/sam-demo-HDL-02-gwas.mp4"   # 렌더링 (20–40초)
 ```
 
 - 녹화 전에 1절의 준비(모델 올리기, 빈 폴더 `~/sam-demo/hdl`, 리소스 캐시)를 하고, pi 설정 폴더를 만듭니다:
   `.pi-agent/models.json`과 `bin/`을 `~/sam-demo/pi-agent/`에 복사하고, `settings.json`에 `"hideThinkingBlock": true`를 더합니다
   (시나리오의 `SAM_PI_AGENT_DIR`). 업데이트 알림은 녹화기가 `PI_SKIP_VERSION_CHECK=1`로 끕니다.
 - 편 순서대로 녹화해야 합니다(2편의 GWAS 결과를 3–7편이 씁니다).
-- 시나리오(`demo/scenarios/*.json`)에 질의, 위쪽 캡션, 그림 삽입(`insets`), 승인 창 응답(`approvals`), 마무리 문구(`outro`)가 들어 있습니다.
+- 시나리오(`demo/scenarios/DEMO - HDL/*.json`)에 질의, 위쪽 캡션, 그림 삽입(`insets`), 승인 창 응답(`approvals`), 마무리 문구(`outro`)가 들어 있습니다.
   `start_step`은 영상이 시작할 단계(에이전트를 띄우는 셸 명령은 2편부터 잘라 냄), `tool_factor`는 도구 실행 구간을 얼마나 길게 보여 줄지입니다.
 - 렌더링 규칙: 화면 변화가 0.9초 이내로 이어지는 구간은 실제 속도, 변화 없는 대기는 로그 스케일로 압축, 도구 실행은 한 덩어리로 압축합니다.
   답변이 끝난 직후에는 읽을 시간(`hold`, 기본 5초)을 남기고, 제목·마무리 카드까지 합쳐 `--max`(기본 118초) 안에 맞춥니다.
-- 녹화 후에는 개인 단위 정보가 화면에 나오지 않았는지 확인하세요: `grep -c NIH14D output/demo/rec/*.cast`(시험 데이터의 표본 ID 형식)가 모두 0이어야 합니다.
+- 녹화 후에는 개인 단위 정보가 화면에 나오지 않았는지 확인하세요: `grep -c NIH14D output/DEMO*/rec/*.cast`(시험 데이터의 표본 ID 형식)가 모두 0이어야 합니다.

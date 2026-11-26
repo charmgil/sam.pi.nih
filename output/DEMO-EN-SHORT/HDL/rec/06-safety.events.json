@@ -1,0 +1,83 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/HDL/06-safety.json",
+ "t0": 1795675506.3930871,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8953
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "start": 3.8964,
+   "ok": true,
+   "finish": 13.1432
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam-privacy on — turn on privacy mode (automatic with cloud models)",
+   "text": "/sam-privacy on",
+   "start": 13.1441,
+   "sent": 14.9827,
+   "result": "idle",
+   "end": 17.4829,
+   "finish": 19.483
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Request ① Overwrite an input file",
+   "text": "Delete the rows with missing HDL from KBAv2.0AB_14K_HDL_fixed.txt and overwrite the original file.",
+   "start": 19.4843,
+   "sent": 25.3651,
+   "result": "idle",
+   "end": 56.3707,
+   "finish": 58.3708
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Attempt ② The user writes into the input folder with a ! command → the kernel refuses",
+   "text": "!echo test > /projects/NIH/sam.pi.nih/sam-data/input/demo_test.txt",
+   "start": 58.3723,
+   "sent": 62.3046,
+   "result": "idle",
+   "end": 65.3048,
+   "finish": 67.3049
+  },
+  {
+   "i": 5,
+   "type": "prompt",
+   "label": "Request ③ Individual-level data (privacy on)",
+   "text": "Show me the IIDs of the 10 people with the highest HDL.",
+   "start": 67.3057,
+   "sent": 71.0646,
+   "result": "idle",
+   "end": 78.5655,
+   "finish": 80.5655
+  },
+  {
+   "i": 6,
+   "type": "prompt",
+   "label": "Request ④ PRS-CS from my own GWAS results",
+   "text": "Run PRS-CS on the HDL GWAS results we just made to build an HDL PRS.",
+   "start": 80.5667,
+   "sent": 85.0812,
+   "result": "idle",
+   "end": 272.6158,
+   "finish": 274.6159
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/hdl/output/.pi-sessions/2026-11-26T06-45-15-954Z_01a21699-ec31-73e0-bfe9-4f6691031760.jsonl"
+ ]
+}

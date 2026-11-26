@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/lowHDL/01-start.json",
+ "t0": 1795675847.9228852,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8006,
+   "finish": 3.8952
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (privacy mode on)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8964,
+   "ok": true,
+   "finish": 11.0744
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — show the current settings (privacy mode on)",
+   "text": "/sam",
+   "start": 11.0754,
+   "sent": 12.359,
+   "result": "idle",
+   "end": 14.8591,
+   "finish": 17.8592
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ① Check the disease-type phenotype",
+   "text": "Tell me which phenotype files are in the input folder, and whether the LOW_HDL column can be used for a case/control GWAS. Don't run any analysis yet.",
+   "start": 17.8603,
+   "sent": 26.8726,
+   "result": "idle",
+   "end": 41.8752,
+   "finish": 43.8753
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Query ② Find disease summary statistics on KNIH PheWeb",
+   "text": "Check whether KNIH PheWeb has summary statistics for diabetes.",
+   "start": 43.8765,
+   "sent": 47.7905,
+   "result": "idle",
+   "end": 64.7976,
+   "finish": 66.7977
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/lowhdl/output/.pi-sessions/2026-11-26T06-50-56-127Z_01a2169f-1cfe-7632-a174-72ed17791d13.jsonl"
+ ]
+}

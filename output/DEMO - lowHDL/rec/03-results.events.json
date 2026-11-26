@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/demo2-lowhdl/03-results.json",
+ "t0": 1795536295.0320442,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8011,
+   "finish": 3.8988
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.9,
+   "ok": true,
+   "finish": 10.8822
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① Manhattan·QQ plot",
+   "text": "저HDL GWAS의 Manhattan plot과 QQ plot을 그려줘.",
+   "start": 10.8832,
+   "sent": 13.6933,
+   "result": "idle",
+   "end": 52.701,
+   "finish": 54.7014
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② locus 표 (위험 대립유전자, OR)",
+   "text": "유의한 locus를 표로 보여주고, 각 locus에서 위험을 높이는 대립유전자와 OR도 알려줘.",
+   "start": 54.7195,
+   "sent": 58.3928,
+   "result": "idle",
+   "end": 78.8976,
+   "finish": 80.8978
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "질의 ③ LDSC 유전율 (liability scale)",
+   "text": "LDSC로 유전율을 추정해줘. 인구 유병률은 이 표본의 case 비율과 같다고 보고 liability scale로 보여줘.",
+   "start": 80.899,
+   "sent": 85.4195,
+   "result": "idle",
+   "end": 188.9362,
+   "finish": 190.9364
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo2/lowhdl/output/.pi-sessions/2026-11-24T16-05-03-595Z_01a20e4d-b5ea-711b-9d5d-bf0b3f3f4728.jsonl"
+ ]
+}

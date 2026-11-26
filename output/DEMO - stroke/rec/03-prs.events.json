@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - stroke/03-prs.json",
+ "t0": 1795563693.3675737,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8009,
+   "finish": 3.8958
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8967,
+   "ok": true,
+   "finish": 11.1768
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① PRS-CS (전체 염색체)",
+   "text": "내려받은 KBA_187K_CVA 요약통계로 PRS-CS를 전체 염색체에 돌려서 뇌졸중 PRS를 만들어줘. LD 참조는 EAS로.",
+   "start": 11.1781,
+   "sent": 15.7747,
+   "result": "idle",
+   "end": 410.8818,
+   "finish": 412.8819
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② 이 PRS로 할 수 있는 것과 없는 것",
+   "text": "지금 이 자료(14K 유전형과 이 PRS)만으로 할 수 있는 것과 할 수 없는 것을 세 문장으로 알려줘.",
+   "start": 412.8996,
+   "sent": 417.0732,
+   "result": "idle",
+   "end": 432.0759,
+   "finish": 434.076
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/stroke/output/.pi-sessions/2026-11-24T23-41-42-022Z_01a20fef-c705-715a-8517-9053aa544eac.jsonl"
+ ]
+}

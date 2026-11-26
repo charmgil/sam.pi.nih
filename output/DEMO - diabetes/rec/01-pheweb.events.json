@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - diabetes/01-pheweb.json",
+ "t0": 1795561807.3402352,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8004,
+   "finish": 3.8953
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (개인정보 모드 켬)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8964,
+   "ok": true,
+   "finish": 11.3769
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① KNIH PheWeb에서 당뇨병 찾기",
+   "text": "KNIH PheWeb에서 당뇨병 요약통계를 찾아줘.",
+   "start": 11.3779,
+   "sent": 13.5262,
+   "result": "idle",
+   "end": 26.548,
+   "finish": 28.5481
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② KBA_187K_DM 내려받기 (승인 필요)",
+   "text": "KBA 187K 코호트의 KBA_187K_DM 요약통계를 내려받아줘.",
+   "start": 28.5491,
+   "sent": 31.2077,
+   "result": "idle",
+   "end": 63.3154,
+   "finish": 65.3155
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/diabetes/output/.pi-sessions/2026-11-24T23-10-15-788Z_01a20fd2-feeb-734f-8253-a367b8092f78.jsonl"
+ ]
+}

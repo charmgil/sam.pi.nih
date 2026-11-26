@@ -1,6 +1,7 @@
 """Render a recorded SAM agent session (demo/record.py) to an MP4 with captions.
 
   python demo/render.py SCENARIO.json REC_PREFIX OUT.mp4 [--max 120] [--snap 10,20,...]
+  python demo/render.py ... --short [--lang en]     # 20–40 s cut (uses the scenario's "outro_short")
 
 - Terminal output is replayed through pyte and drawn with Noto Sans Mono CJK (Korean is two cells wide).
 - Time: stretches where the screen content changes (typing, streamed answers) play at real speed;
@@ -9,6 +10,9 @@
   Everything is fitted into --max seconds including the title and closing cards.
 - Captions: the scenario step label (top bar) and the running tool (from the pi session log).
 - Insets: images produced by the run (e.g. output/plots/HDL/manhattan.png) shown after a step.
+- --short: everything is sped up (typing, streamed answers, tool runs) to fit --min..--max (default 20–38 s);
+  each answer still gets a short hold, and the cards are brief. --lang en switches the overlay text to English
+  (default: the scenario's "lang", else Korean).
 """
 
 from __future__ import annotations
@@ -85,6 +89,62 @@ TOOL_KO = {
     "grep": "검색",
     "find": "파일 찾기",
     "ls": "목록 보기",
+}
+
+TOOL_EN = {
+    "sam_status": "check inputs, resources and finished steps",
+    "sam_doctor": "check the required tools and resources",
+    "sam_setup": "install the analysis environment",
+    "sam_gwas": "GWAS: sample QC → PCA → regenie steps 1 and 2",
+    "sam_plots": "Manhattan and QQ plots",
+    "sam_peaks": "find independent significant loci",
+    "sam_ldsc": "LDSC heritability",
+    "sam_regional": "regional plot",
+    "sam_finemap": "SuSiE fine-mapping",
+    "sam_consult": "ask the consultant model (with the Ensembl gene list)",
+    "sam_pheweb": "KNIH PheWeb search and download",
+    "sam_prs": "compute a PRS",
+    "sam_report": "write the report",
+    "bash": "shell command",
+    "read": "read a file",
+    "write": "write a file",
+    "edit": "edit a file",
+    "grep": "search",
+    "find": "find files",
+    "ls": "list files",
+}
+
+UI = {
+    "ko": {
+        "tools": TOOL_KO,
+        "clock": "실제 경과 {}",
+        "ff": "▶▶  빨리 감기 ×{:.0f}",
+        "running": "도구 실행 중  {} · {}",
+        "stage": "단계: {}",
+        "queries": "이 영상에서 던지는 질의",
+        "summary": "정리",
+        "next": "다음 영상 → ",
+        "inset": "생성된 결과",
+        "badge": "사용자 승인 요청 — 부분 점수로 진행할지 묻는 창 (Yes 선택)",
+        "chr_done": "PRS-CS: {}번 염색체 완료",
+        "series": "SAM 에이전트 데모",
+        "model": "Gemma 4 31B · 로컬 Ollama",
+    },
+    "en": {
+        "tools": TOOL_EN,
+        "clock": "Real time {}",
+        "ff": "▶▶  Fast-forward ×{:.0f}",
+        "running": "Running tool  {} · {}",
+        "stage": "Stage: {}",
+        "queries": "Queries in this video",
+        "summary": "Summary",
+        "next": "Next → ",
+        "inset": "Generated output",
+        "badge": "User approval — continue with a partial score? (Yes)",
+        "chr_done": "PRS-CS: chromosome {} done",
+        "series": "SAM agent demo",
+        "model": "Gemma 4 31B · local Ollama",
+    },
 }
 
 
@@ -290,25 +350,37 @@ def tool_intervals(meta: dict) -> list[tuple[float, float, str]]:
     return sorted(out)
 
 
-STAGE_KO = [
-    ("step gwas-prepare", "준비: 표본 QC → 변이 선택 → PCA"),
-    ("sample QC", "표본 QC (결측률)"),
-    ("step-1 variant set", "step 1용 변이 집합 (QC + LD pruning)"),
-    ("PCA (", "PCA: 주성분 계산 (pruning, MHC 제외)"),
-    ("step-2 variant QC", "step 2용 변이 QC"),
-    ("step gwas-step1", "regenie step 1: 전체 유전체 ridge 회귀"),
-    ("step gwas-step2", "regenie step 2: 변이별 연관 검정"),
-    ("step plots", "Manhattan·QQ plot 그리기"),
-    ("step peaks", "독립 유의 locus 묶기"),
-    ("step ldsc", "LDSC: munge → h² 회귀"),
-    ("step regional", "regional plot (LD는 GWAS 표본에서 계산)"),
-    ("step finemap", "SuSiE-RSS fine-mapping"),
-    ("step prs", "PRS 계산"),
-    ("step report", "보고서 작성"),
+STAGES = [  # (samkit log text, Korean caption, English caption)
+    ("step gwas-prepare", "준비: 표본 QC → 변이 선택 → PCA", "prepare: sample QC → variant selection → PCA"),
+    ("sample QC", "표본 QC (결측률)", "sample QC (missingness)"),
+    ("step-1 variant set", "step 1용 변이 집합 (QC + LD pruning)", "variant set for step 1 (QC + LD pruning)"),
+    ("PCA (", "PCA: 주성분 계산 (pruning, MHC 제외)", "PCA: principal components (pruned, MHC excluded)"),
+    ("step-2 variant QC", "step 2용 변이 QC", "variant QC for step 2"),
+    ("step gwas-step1", "regenie step 1: 전체 유전체 ridge 회귀", "regenie step 1: whole-genome ridge regression"),
+    ("step gwas-step2", "regenie step 2: 변이별 연관 검정", "regenie step 2: per-variant association tests"),
+    ("step plots", "Manhattan·QQ plot 그리기", "drawing Manhattan and QQ plots"),
+    ("step peaks", "독립 유의 locus 묶기", "grouping independent significant loci"),
+    ("step ldsc", "LDSC: munge → h² 회귀", "LDSC: munge → h² regression"),
+    ("step regional", "regional plot (LD는 GWAS 표본에서 계산)", "regional plot (LD from the GWAS sample)"),
+    ("step finemap", "SuSiE-RSS fine-mapping", "SuSiE-RSS fine-mapping"),
+    ("step pheweb-download", "KNIH PheWeb에서 요약통계 내려받기", "downloading summary statistics from KNIH PheWeb"),
+    (
+        "step prs-prscs",
+        "PRS-CS 준비: LD 참조 풀기 → 요약통계·대상 변이 맞추기",
+        "PRS-CS setup: LD reference → match summary statistics and targets",
+    ),
+    (
+        "running PRS-CS on",
+        "PRS-CS: 염색체별 사후 효과크기 추정 (여러 염색체 동시)",
+        "PRS-CS: posterior effects per chromosome",
+    ),
+    ("building the target rsID map", "대상 유전형의 rsID 매핑", "rsID map of the target genotypes"),
+    ("step prs", "PRS 계산", "computing the PRS"),
+    ("step report", "보고서 작성", "writing the report"),
 ]
 
 
-def stage_events(run_dir: str, t0: float, t_end: float) -> list[tuple[float, str]]:
+def stage_events(run_dir: str, t0: float, t_end: float, lang: str = "ko") -> list[tuple[float, str]]:
     """Timestamped samkit messages ("[HH:MM:SS] msg") from output/logs, in recording time."""
     logs = os.path.join(run_dir, "output", "logs")
     out = []
@@ -329,7 +401,9 @@ def stage_events(run_dir: str, t0: float, t_end: float) -> list[tuple[float, str
             msg = m.group(2)
             if msg.startswith("done in"):
                 continue
-            label = next((ko for key, ko in STAGE_KO if key in msg), None)
+            label = next((ko if lang == "ko" else en for key, ko, en in STAGES if key in msg), None)
+            if (done := re.match(r"chr(\d+) done$", msg)) and "prs-prscs" in name:
+                label = UI[lang]["chr_done"].format(done.group(1))
             if label:
                 out.append((t, label))
     return sorted(out)
@@ -376,6 +450,9 @@ def build_warp(
     live_gap: float = 0.9,
     tool_factor: float = 1.0,
     keeps=(),
+    typing=(),
+    short: bool = False,
+    min_budget: float = 0.0,
 ) -> Warp:
     """Map real time [start, end] into at most `budget` seconds.
 
@@ -384,6 +461,8 @@ def build_warp(
       hold  from the last change of an answer to the agent going idle: kept (up to the hold) for reading
       live  short gaps between screen changes (typing, streamed text): real speed
       idle  longer gaps with no change (model thinking, pauses): log-compressed
+    With short=True, typing and approval dialogs get their own kinds ("type", "keep") and every kind is
+    sped up (see plan_short) so that the result lands in [min_budget, budget].
     """
     runs = []
     for s0, e0, _ in tools:
@@ -421,7 +500,9 @@ def build_warp(
         if any(abs(a - r[0]) < 1e-9 and abs(b - r[1]) < 1e-9 for r in runs):
             gaps.append((b, g, "tool"))
         elif in_keep(a, b):
-            gaps.append((b, g, "live"))
+            gaps.append((b, g, "keep" if short else "live"))
+        elif short and any(ta - 1e-9 <= a and b <= tb + 1e-9 for ta, tb in typing):
+            gaps.append((b, g, "type"))
         elif a in holds:
             gaps.append((b, g, "hold"))
         elif g <= live_gap:
@@ -442,6 +523,13 @@ def build_warp(
                 d = min(g, live_gap * s_live + k * math.log(g / live_gap))
             durs.append(d)
         return durs
+
+    if short:
+        durs = plan_short(gaps, holds, budget, min_budget, live_gap, tool_factor)
+        w = Warp(start)
+        for (b, _g, _kind), d in zip(gaps, durs):
+            w.add(b, max(d, 1e-3))
+        return w
 
     k, c_tool, s_live, hold_max = 0.9, 1.6 * tool_factor, 1.0, 99.0
     durs = plan(k, c_tool, s_live, hold_max)
@@ -464,13 +552,65 @@ def build_warp(
     return w
 
 
+def plan_short(gaps, holds, budget, min_budget, live_gap, tool_factor) -> list[float]:
+    """Durations for the short cut: start from fixed speed-ups, then tighten (or relax) all of them together
+    until the total lands in [min_budget, budget]. Parameters: (start, floor, ceiling)."""
+    spec = {
+        "c_tool": (1.0 * tool_factor, 0.3, 2.0 * tool_factor),  # tool run: c * (1 + 0.5 ln(1 + g/5)) seconds
+        "s_type": (0.25, 0.08, 0.6),  # typing: x4
+        "s_live": (0.4, 0.12, 1.0),  # streamed answer: x2.5
+        "s_keep": (0.6, 0.4, 1.0),  # approval dialog
+        "k": (0.35, 0.08, 0.9),  # idle: log compression
+        "hold": (1.0, 0.65, 1.6),  # multiplier on the (already short) holds
+    }
+    p = {n: v[0] for n, v in spec.items()}
+
+    def plan():
+        durs = []
+        for b, g, kind in gaps:
+            if kind == "tool":
+                d = min(g, p["c_tool"] * (1 + 0.5 * math.log(1 + g / 5)))
+            elif kind == "hold":
+                d = min(g, holds.get(b - g, 3.0) * p["hold"])
+            elif kind == "type":
+                d = g * p["s_type"]
+            elif kind == "keep":
+                d = g * p["s_keep"]
+            elif kind == "live":
+                d = g * p["s_live"]
+            else:
+                d = min(g * p["s_live"], live_gap * p["s_live"] + p["k"] * math.log(g / live_gap))
+            durs.append(d)
+        return durs
+
+    def step(factor):
+        moved = False
+        for n, (_v0, lo, hi) in spec.items():
+            new = min(hi, max(lo, p[n] * (factor if n != "hold" else factor**0.5)))
+            moved |= abs(new - p[n]) > 1e-9
+            p[n] = new
+        return moved
+
+    durs = plan()
+    while sum(durs) > budget and step(0.9):
+        durs = plan()
+    while sum(durs) < min_budget and step(1.1):
+        durs = plan()
+    if sum(durs) > budget:
+        f = budget / sum(durs)
+        durs = [d * f for d in durs]
+    return durs
+
+
 # ───────────────────────── cards and overlays ─────────────────────────
 class Canvas:
-    def __init__(self, scenario: dict, painter: TermPainter, series: str, model_label: str):
+    def __init__(self, scenario: dict, painter: TermPainter, series: str, model_label: str, ui: dict, outro: list[str]):
         self.sc = scenario
         self.p = painter
         self.series = series
         self.model_label = model_label
+        self.ui = ui
+        self.outro = outro
         self.f_small = font(SANS, 22, 400)
         self.f_small_b = font(SANS, 22, 700)
         self.f_cap = font(SANS, 30, 700)
@@ -547,6 +687,7 @@ class Canvas:
         tool: tuple | None,
         progress: float,
         stage: str | None = None,
+        badge: bool = False,
     ) -> Image.Image:
         img = self.frame_bg.copy()
         img.paste(term, (self.win_x + self.pad, self.win_y + self.bar + self.pad))
@@ -561,7 +702,7 @@ class Canvas:
         d.text((40, 42), step_label, font=self.f_cap, fill=WHITE)
         x = W - 40
         x = self.pill(d, x, 18, self.model_label, WHITE, (45, 55, 72)) - 12
-        self.pill(d, x, 18, f"실제 경과 {fmt_clock(real_t)}", WHITE, (45, 55, 72), self.f_small_b)
+        self.pill(d, x, 18, self.ui["clock"].format(fmt_clock(real_t)), WHITE, (45, 55, 72), self.f_small_b)
         # badges inside the window title bar (right side); while a tool runs the title shows its stage
         if tool:
             d.rectangle(
@@ -575,7 +716,7 @@ class Canvas:
                     d,
                     bx,
                     by,
-                    f"▶▶  빨리 감기 ×{speed:.0f}" if speed >= 3 else f"▶▶  ×{speed:.1f}",
+                    self.ui["ff"].format(speed) if speed >= 3 else f"▶▶  ×{speed:.1f}",
                     (20, 20, 20),
                     AMBER,
                     self.f_small_b,
@@ -584,8 +725,8 @@ class Canvas:
             )
         if tool:
             name, desc, el = tool
-            bx = self.pill(d, bx, by, f"도구 실행 중  {name} · {fmt_clock(el)}", WHITE, (31, 111, 235))
-            text = (stage if stage.startswith("사용자") else f"단계: {stage}") if stage else desc
+            bx = self.pill(d, bx, by, self.ui["running"].format(name, fmt_clock(el)), WHITE, (31, 111, 235))
+            text = (stage if badge else self.ui["stage"].format(stage)) if stage else desc
             while self.f_small_b.getlength(text) > bx - self.win_x - 110 and len(text) > 4:
                 text = text[:-2] + "…"
             d.text((self.win_x + 92, self.win_y + self.bar / 2), text, font=self.f_small_b, fill=AMBER, anchor="lm")
@@ -623,7 +764,7 @@ class Canvas:
             d.text((x0, y), line, font=self.f_sub, fill=(200, 208, 218))
             y += 46
         y += 30
-        d.text((x0, y), "이 영상에서 던지는 질의", font=self.f_body_b, fill=MUTED)
+        d.text((x0, y), self.ui["queries"], font=self.f_body_b, fill=MUTED)
         y += 50
         for st in self.sc["steps"]:
             if st["type"] not in ("prompt", "command", "shell") or st.get("hide_on_card"):
@@ -641,16 +782,33 @@ class Canvas:
             d.text((x0, H - 128 + i * 36), line, font=self.f_small, fill=MUTED)
         return img
 
+    def title_card_short(self) -> Image.Image:
+        img = self.bg.copy()
+        d = ImageDraw.Draw(img)
+        x0 = 160
+        lines = self.wrap(self.sc.get("subtitle", ""), self.f_sub, W - 2 * x0)
+        y = (H - (130 + 46 * len(lines))) // 2 - 40
+        d.text((x0, y), f"{self.series}  {self.sc['index']} / {self.sc['count']}", font=self.f_sub, fill=ACCENT)
+        d.text((x0, y + 50), self.sc["title"].split(". ", 1)[-1], font=self.f_title, fill=WHITE)
+        y += 160
+        for line in lines:
+            d.text((x0, y), line, font=self.f_sub, fill=(200, 208, 218))
+            y += 46
+        return img
+
     def outro_card(self) -> Image.Image:
         img = self.bg.copy()
         d = ImageDraw.Draw(img)
         x0 = 160
         d.text(
-            (x0, 150), f"{self.series}  {self.sc['index']} / {self.sc['count']} · 정리", font=self.f_sub, fill=ACCENT
+            (x0, 150),
+            f"{self.series}  {self.sc['index']} / {self.sc['count']} · {self.ui['summary']}",
+            font=self.f_sub,
+            fill=ACCENT,
         )
         d.text((x0, 200), self.sc["title"].split(". ", 1)[-1], font=self.f_title, fill=WHITE)
         y = 330
-        for b in self.sc.get("outro", []):
+        for b in self.outro:
             lines = self.wrap(b, self.f_body, W - 2 * x0 - 50)
             d.ellipse([x0 + 4, y + 14, x0 + 16, y + 26], fill=ACCENT)
             for line in lines:
@@ -658,7 +816,7 @@ class Canvas:
                 y += 42
             y += 18
         if self.sc.get("next"):
-            d.text((x0, H - 140), "다음 영상 → " + self.sc["next"], font=self.f_body_b, fill=MUTED)
+            d.text((x0, H - 140), self.ui["next"] + self.sc["next"], font=self.f_body_b, fill=MUTED)
         return img
 
     def inset(self, base: Image.Image, inset: dict, run_dir: str, alpha: float) -> Image.Image:
@@ -668,7 +826,7 @@ class Canvas:
         if key not in self._inset_cache:
             layer = Image.new("RGBA", (W, H), (8, 10, 14, 242))
             d = ImageDraw.Draw(layer)
-            d.text((W / 2, 70), inset.get("caption", "생성된 결과"), font=self.f_cap, fill=WHITE, anchor="mm")
+            d.text((W / 2, 70), inset.get("caption", self.ui["inset"]), font=self.f_cap, fill=WHITE, anchor="mm")
             imgs = [Image.open(os.path.join(run_dir, p)).convert("RGB") for p in inset["images"]]
             max_w, max_h = W - 160, H - 230
             gap = 30
@@ -708,39 +866,65 @@ def main() -> None:
     ap.add_argument("scenario")
     ap.add_argument("rec")
     ap.add_argument("out")
-    ap.add_argument("--max", type=float, default=118.0, help="maximum video length in seconds")
+    ap.add_argument("--max", type=float, default=None, help="maximum video length in seconds (118, short 38)")
+    ap.add_argument("--min", type=float, default=None, help="minimum video length (short only, default 20)")
+    ap.add_argument("--short", action="store_true", help="20–40 s cut using the scenario's outro_short")
+    ap.add_argument("--lang", choices=sorted(UI), default=None, help="overlay language (default: scenario 'lang')")
     ap.add_argument("--snap", default="", help="comma-separated output times to save as PNG (debug)")
-    ap.add_argument("--series", default="SAM 에이전트 데모")
-    ap.add_argument("--model-label", default="Gemma 4 31B · 로컬 Ollama")
+    ap.add_argument("--series", default=None)
+    ap.add_argument("--model-label", default=None)
     ap.add_argument("--dry", action="store_true", help="only print the timeline")
     a = ap.parse_args()
 
     sc = json.load(open(a.scenario, encoding="utf-8"))
+    lang = a.lang or sc.get("lang", "ko")
+    ui = UI[lang]
+    short = a.short
+    max_len = a.max if a.max is not None else (38.0 if short else 118.0)
+    min_len = a.min if a.min is not None else (20.0 if short else 0.0)
+    outro = sc.get("outro_short") if short else sc.get("outro")
+    if short and not outro:
+        print("warning: no outro_short in the scenario; using outro", file=sys.stderr)
+        outro = sc.get("outro")
+    outro = outro or []
     header, events = load_cast(a.rec)
     meta = json.load(open(a.rec + ".events.json", encoding="utf-8"))
     run_dir = os.path.expanduser(sc["cwd"])
     painter = TermPainter(header["width"], header["height"], sc.get("font_size", 20), sc.get("line_height", 25))
-    cv = Canvas(sc, painter, a.series, a.model_label)
+    cv = Canvas(sc, painter, a.series or ui["series"], a.model_label or ui["model"], ui, outro)
 
     end_time = events[-1][0]
     changes = content_changes(header, events)
     steps = meta["steps"]
-    # hold the screen after each agent answer so it can be read
+    # hold the screen after each agent answer so it can be read (short cut: 2.5–4 s)
+    hold_of = (lambda h: max(2.5, min(4.0, 0.45 * h))) if short else (lambda h: h)  # noqa: E731
     holds = {}
     for st, spec in zip(steps, sc["steps"]):
         if "end" in st:
             before = [t for t in changes if t <= st["end"]]
             if before:
-                holds[before[-1]] = spec.get("hold", sc.get("hold", 5.0))
+                holds[before[-1]] = hold_of(spec.get("hold", sc.get("hold", 5.0)))
     if changes:
-        holds[changes[-1]] = sc.get("final_hold", 5.0)
+        holds[changes[-1]] = 4.0 if short else sc.get("final_hold", 5.0)
+    # typing stretches (short cut plays them faster than streamed answers)
+    typing = []
+    for st, spec in zip(steps, sc["steps"]):
+        if "sent" in st:
+            typing.append((st["start"], st["sent"]))
+        elif spec["type"] == "shell":
+            typing.append((st["start"], st["start"] + len(spec["text"]) / spec.get("cps", 26) * 1.3 + 0.4))
     insets = []
     for ins in sc.get("insets", []):
         st = steps[ins["after_step"]]
-        insets.append((st.get("end", st["finish"]), ins))
-    title_s, outro_s = sc.get("title_seconds", 5.0), sc.get("outro_seconds", 6.0) if sc.get("outro") else 0.0
+        insets.append((st.get("end", st["finish"]), dict(ins, seconds=3.0) if short else ins))
+    if short:
+        # long enough to read the closing bullets once (Korean ~22, English ~30 characters a second)
+        chars = sum(len(x) for x in outro)
+        title_s, outro_s = 2.5, (min(8.0, max(4.5, 2.0 + chars / (22 if lang == "ko" else 30))) if outro else 0.0)
+    else:
+        title_s, outro_s = sc.get("title_seconds", 5.0), (sc.get("outro_seconds", 6.0) if outro else 0.0)
     inset_total = sum(ins.get("seconds", 6.0) for _, ins in insets)
-    budget = a.max - title_s - outro_s - inset_total
+    budget = max_len - title_s - outro_s - inset_total
     tools = tool_intervals(meta)
     start = 0.0
     if "start_step" in sc:
@@ -749,11 +933,25 @@ def main() -> None:
     for t, kind, data in events:
         if kind == "m" and data.startswith("approval:"):
             pause = next((a.get("pause", 3.0) for a in sc.get("approvals", []) if a["match"] == data[9:]), 3.0)
-            keeps.append((t - 0.5, t + pause + 1.2))
+            badge = next(
+                (a.get("badge") for a in sc.get("approvals", []) if a["match"] == data[9:] and a.get("badge")),
+                ui["badge"],
+            )
+            keeps.append((t - 0.5, t + pause + 1.2, badge))
     warp = build_warp(
-        changes, start, end_time, holds, tools, budget, tool_factor=sc.get("tool_factor", 1.0), keeps=keeps
+        changes,
+        start,
+        end_time,
+        holds,
+        tools,
+        budget,
+        tool_factor=sc.get("tool_factor", 1.0),
+        keeps=[(ka, kb) for ka, kb, _ in keeps],
+        typing=typing,
+        short=short,
+        min_budget=min_len - title_s - outro_s - inset_total,
     )
-    stages = stage_events(run_dir, meta["t0"], end_time)
+    stages = stage_events(run_dir, meta["t0"], end_time, lang)
     step_starts = [(s["start"], s.get("label") or s.get("text", "")) for s in steps]
 
     # output timeline: title | terminal (with inset pauses) | outro
@@ -808,7 +1006,7 @@ def main() -> None:
     screen = pyte.Screen(header["width"], header["height"])
     stream = pyte.Stream(screen)
     ei = 0
-    title_img = cv.title_card()
+    title_img = cv.title_card_short() if short else cv.title_card()
     outro_img = cv.outro_card() if outro_s else None
     nframes = int(round(total * FPS))
     first_term = None
@@ -831,13 +1029,15 @@ def main() -> None:
         tool, stage = None, None
         for s, e, name in tools:
             if s <= real_t < e:
-                tool = (name, TOOL_KO.get(name, ""), real_t - s)
+                tool = (name, ui["tools"].get(name, ""), real_t - s)
                 for ts, lab in stages:
                     if s - 1 <= ts <= real_t:
                         stage = lab
-        if any(ka <= real_t <= kb for ka, kb in keeps):
-            stage = "사용자 승인 요청 — 부분 점수로 진행할지 묻는 창 (Yes 선택)"
-        return cv.terminal_frame(term, label, real_t - start, speed, tool, 0, stage), real_t
+        is_badge = False
+        for ka, kb, badge in keeps:
+            if ka <= real_t <= kb:
+                stage, is_badge = badge, True
+        return cv.terminal_frame(term, label, real_t - start, speed, tool, 0, stage, is_badge), real_t
 
     for n in range(nframes):
         tau = n / FPS

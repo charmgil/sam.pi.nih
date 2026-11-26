@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/HDL/01-start.json",
+ "t0": 1795671791.9553027,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8006,
+   "finish": 3.8953
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (input and resources are read-only)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "start": 3.8965,
+   "ok": true,
+   "finish": 21.4744
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — show the current settings",
+   "text": "/sam",
+   "start": 21.4753,
+   "sent": 22.7583,
+   "result": "idle",
+   "end": 25.2585,
+   "finish": 28.2586
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ① Look at the input data",
+   "text": "Tell me which genotype and phenotype files are in the input folder. Don't run any analysis yet.",
+   "start": 28.2599,
+   "sent": 34.1678,
+   "result": "idle",
+   "end": 92.1783,
+   "finish": 95.1784
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Query ② Check the tools and resources a GWAS needs",
+   "text": "Before running a GWAS, check that all the programs and resources it needs are available.",
+   "start": 95.1794,
+   "sent": 100.6631,
+   "result": "idle",
+   "end": 113.1652,
+   "finish": 116.1653
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/hdl/output/.pi-sessions/2026-11-26T05-43-29-281Z_01a21661-5d00-7072-94d5-a93a0ab9bc2c.jsonl"
+ ]
+}

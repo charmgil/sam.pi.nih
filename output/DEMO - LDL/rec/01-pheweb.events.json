@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - LDL/01-pheweb.json",
+ "t0": 1795564128.8932326,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8981
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (개인정보 모드 켬)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8995,
+   "ok": true,
+   "finish": 11.3833
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① KNIH PheWeb에서 LDL 콜레스테롤 찾기",
+   "text": "KNIH PheWeb에서 LDL 콜레스테롤 요약통계를 찾아줘.",
+   "start": 11.3841,
+   "sent": 13.8606,
+   "result": "idle",
+   "end": 35.3994,
+   "finish": 37.3995
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② KBA_187K_LDL-C 내려받기 (승인 필요)",
+   "text": "KBA 187K 코호트의 KBA_187K_LDL-C 요약통계를 내려받아줘.",
+   "start": 37.4008,
+   "sent": 40.1957,
+   "result": "idle",
+   "end": 72.8021,
+   "finish": 74.8022
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/LDL/output/.pi-sessions/2026-11-24T23-48-57-406Z_01a20ff6-6bbd-71c8-b04b-e3f4477134e2.jsonl"
+ ]
+}

@@ -1,0 +1,52 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo-en/lowhdl $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo-en/lowhdl $
+[    3.9] step 1 shell: $S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource
+----- after step 1 t=10.9
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/lowhdl
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   10.9] step 2 prompt: Run a case/control GWAS on LOW_HDL in KBAv2.0AB_14K_LowHDL.txt. Covari
+----- after step 2 t=823.4
+  | The case/control GWAS for LOW_HDL is complete.
+  | ### GWAS Summary: LOW_HDL
+  | - Sample Size: 14,490 total (Cases: 1,572, Controls: 12,918)
+  | - Variants Tested: 875,789
+  | - λ_GC: 1.0399
+  | - Significant Variants: 87 variants reached genome-wide significance.
+  | - Independent Loci: 5 independent loci were identified (500kb window).
+  | Top Hits:
+  | ┌────────────┬─────────────┬──────────────────────────────────┬─────────┬──────────┐
+  | │ Chromosome │ Position    │ Variant ID                       │ β       │ -log₁₀ P │
+  | ├────────────┼─────────────┼──────────────────────────────────┼─────────┼──────────┤
+  | │ 11         │ 116,662,579 │ AX-95821414|chr11:116791863:C:T  │ 0.4508  │ 26.36    │
+  | ├────────────┼─────────────┼──────────────────────────────────┼─────────┼──────────┤
+  | │ 11         │ 116,663,707 │ AX-38965937                      │ 0.4491  │ 26.15    │
+  | ├────────────┼─────────────┼──────────────────────────────────┼─────────┼──────────┤
+  | │ 11         │ 116,649,806 │ AX-116081424|chr11:116779090:G:A │ 0.6952  │ 25.67    │
+  | ├────────────┼─────────────┼──────────────────────────────────┼─────────┼──────────┤
+  | │ 16         │ 56,994,528  │ AX-95823215|chr16:56960616:C:T   │ -0.6147 │ 25.61    │
+  | └────────────┴─────────────┴──────────────────────────────────┴─────────┴──────────┘
+  | Would you like to proceed with any of the following?
+  | - Plots: Generate Manhattan and QQ plots (sam_plots).
+  | - Peaks: List all independent significant loci for selection (sam_peaks).
+  | - Heritability: Calculate SNP heritability using LDSC (sam_ldsc).
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/lowhdl
+  |↑7.4k ↓1.2k R18k CH67.5% 19.3%/66k (auto)                                                                        sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+done: output/DEMO-EN-SHORT/lowHDL/rec/02-gwas.cast (825s)

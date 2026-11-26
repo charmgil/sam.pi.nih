@@ -1,0 +1,102 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo3/MI $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo3/MI $
+[    3.9] step 1 shell: $S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource
+----- after step 1 t=11.4
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/MI
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   11.4] step 2 prompt: KNIH PheWeb에서 협심증·심근경색 요약통계를 찾아줘.
+----- after step 2 t=33.3
+  | sam_pheweb action="search" kind="sumstats" query="myocardial infarction"
+  | {
+  |  "ok": true,
+  |  "query": "myocardial infarction",
+  |  "server": "http://150.183.252.241:8082",
+  |  "n_hits": 2,
+  |  "hits": [
+  |   {
+  |    "tab": "KBA_187K",
+  |    "category": "Self-reported",
+  |    "phenotype": "Angina pectoris/Myocardial infarction",
+  | ... (27 more lines, ctrl+o to expand)
+  | Thinking...
+  | KNIH PheWeb에서 협심증 및 심근경색(Angina pectoris/Myocardial infarction)과 관련된 요약통계를 검색한 결과, 다음 두 가지 항목이 발견되
+  | 었습니다.
+  | ┌──────────────┬──────────┬───────────────────────────────────────┬──────────────────┬───────────┐
+  | │ 코드         │ 코호트   │ 표현형                                │ 전체 표본 수 (N) │ 케이스 수 │
+  | ├──────────────┼──────────┼───────────────────────────────────────┼──────────────────┼───────────┤
+  | │ KBA_187K_MI  │ KBA_187K │ Angina pectoris/Myocardial infarction │ 173,178          │ 4,026     │
+  | ├──────────────┼──────────┼───────────────────────────────────────┼──────────────────┼───────────┤
+  | │ KBA_HLA_APMI │ KBA_HLA  │ Angina pectoris Myocardial infarction │ 80,920           │ -         │
+  | └──────────────┴──────────┴───────────────────────────────────────┴──────────────────┴───────────┘
+  | 어떤 데이터를 다운로드하시겠습니까? 코드를 말씀해 주시면 다운로드를 진행하겠습니다.
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/MI
+  |↑7.1k ↓460 R6.2k CH86.0% 11.4%/66k (auto)                                                                        sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   33.3] step 3 prompt: KBA 187K 코호트의 KBA_187K_MI 요약통계를 내려받아줘.
+----- approval dialog 'download from KNIH PheWeb' t=39.0
+  | │ 코드         │ 코호트   │ 표현형                                │ 전체 표본 수 (N) │ 케이스 수 │
+  | ├──────────────┼──────────┼───────────────────────────────────────┼──────────────────┼───────────┤
+  | │ KBA_187K_MI  │ KBA_187K │ Angina pectoris/Myocardial infarction │ 173,178          │ 4,026     │
+  | ├──────────────┼──────────┼───────────────────────────────────────┼──────────────────┼───────────┤
+  | │ KBA_HLA_APMI │ KBA_HLA  │ Angina pectoris Myocardial infarction │ 80,920           │ -         │
+  | └──────────────┴──────────┴───────────────────────────────────────┴──────────────────┴───────────┘
+  | 어떤 데이터를 다운로드하시겠습니까? 코드를 말씀해 주시면 다운로드를 진행하겠습니다.
+  | KBA 187K 코호트의 KBA_187K_MI 요약통계를 내려받아줘.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_MI"
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  | SAM: download from KNIH PheWeb?
+  | Angina pectoris/Myocardial infarction (KBA_187K)
+  | URL: http://150.183.252.241:8082/download/KBA_187K_MI
+  | size: 152 MB
+  | to: output/downloads/pheweb/phenocode-KBA_187K_MI.tsv.gz
+  | → Yes
+  |   No
+  | ↑↓ navigate  enter select  escape/ctrl+c cancel
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/MI
+  |↑8.3k ↓554 R12k CH83.3% 11.3%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+----- after step 3 t=71.1
+  | KBA 187K 코호트의 KBA_187K_MI 요약통계를 내려받아줘.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_MI"
+  | {
+  |  "ok": true,
+  |  "step": "pheweb-download",
+  |  "key": "KBA_187K_MI",
+  |  "summary": {
+  |   "code": "KBA_187K_MI",
+  |   "phenotype": "Angina pectoris/Myocardial infarction",
+  |   "cohort": "KBA_187K",
+  |   "kind": "sumstats",
+  |   "n_gwas": 173178,
+  | ... (14 more lines, ctrl+o to expand)
+  | Thinking...
+  | KBA_187K 코호트의 협심증·심근경색(KBA_187K_MI) 요약통계를 성공적으로 내려받았습니다.
+  | - 파일명: output/downloads/pheweb/phenocode-KBA_187K_MI.tsv.gz
+  | - 크기: 152 MB
+  | 이 데이터를 사용하여 PRS-CS 기반의 다유전자 위험 점수(PRS)를 계산하시겠습니까? 원하신다면 말씀해 주세요.
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/MI
+  |↑8.6k ↓732 R20k CH95.9% 12.0%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+done: output/DEMO - MI/rec/01-pheweb.cast (72s)

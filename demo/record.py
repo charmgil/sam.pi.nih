@@ -7,7 +7,7 @@ character, waits until the agent is idle, answers approval dialogs, and writes
   <out>.events.json  steps (when each query was sent and finished) and the pi session file used
 
 Usage: demo/.pixi/envs/default/bin/python demo/record.py SCENARIO.json OUT_PREFIX
-The scenario format is documented in demo/scenarios.json.
+Scenarios: demo/scenarios/<set>/*.json (format: docs/DEMO.md, section 5).
 """
 
 from __future__ import annotations

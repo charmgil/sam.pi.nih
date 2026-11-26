@@ -1,0 +1,105 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo-en/hdl $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo-en/hdl $
+[    3.9] step 1 shell: $S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource
+----- after step 1 t=9.8
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/hdl
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy off
+[    9.8] step 2 prompt: Compute a PRS with HTN_PRS_weight.txt.gz from the input folder, and su
+----- after step 2 t=216.3
+  | - Variants used in target: 184,705
+  | - Match rate: 19.11%
+  | - Genome coverage: All autosomes (1-22) are included.
+  | ### 2. PRS Score Distribution
+  | The score was computed for 14,490 samples.
+  | ┌─────────────────────────┬───────────────────┐
+  | │ Metric                  │ Value             │
+  | ├─────────────────────────┼───────────────────┤
+  | │ Mean                    │ 0.0517            │
+  | ├─────────────────────────┼───────────────────┤
+  | │ Median                  │ 0.0457            │
+  | ├─────────────────────────┼───────────────────┤
+  | │ Standard Deviation (SD) │ 0.1272            │
+  | ├─────────────────────────┼───────────────────┤
+  | │ 25th Percentile (Q1)    │ -0.0365           │
+  | ├─────────────────────────┼───────────────────┤
+  | │ 75th Percentile (Q3)    │ 0.1330            │
+  | ├─────────────────────────┼───────────────────┤
+  | │ 1% - 99% Range          │ -0.2192 to 0.3729 │
+  | └─────────────────────────┴───────────────────┘
+  | Warnings:
+  | - Low Match Rate: Only ~19% of the weight variants were usable on the target genotypes. This suggests the resulting score is a partial
+  |   representation of the full PRS model.
+  | - Sample Overlap: Please ensure that the target samples were not part of the discovery GWAS used to create HTN_PRS_weight.txt.gz, as
+  |   this would inflate the predictive performance.
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/hdl
+  |↑9.3k ↓914 R15k CH92.9% 15.5%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy off
+[  216.3] step 3 prompt: As a test, run PRS-CS with phenocode-KBA_187K_HTN.tsv.gz (KBA 187K hyp
+----- approval dialog 'partial PRS' t=235.2
+  | As a test, run PRS-CS with phenocode-KBA_187K_HTN.tsv.gz (KBA 187K hypertension, N=185,805) on chromosome 16 only. Use the EAS LD
+  | reference.
+  | Thinking...
+  | sam_prs chromosomes="16" genotype="KBAv2.0AB_14K_COMMON" method="prscs" name="HTN_PRSCS_chr16" sumstats_f...
+  | GWAS sample size (n_gwas) is required for PRS-CS
+  | hint: files fetched with sam_pheweb carry it; otherwise ask the user or check the source
+  | Thinking...
+  | sam_prs chromosomes="16" genotype="KBAv2.0AB_14K_COMMON" method="prscs" n_gwas=185805 name="HTN_PRSCS_chr...
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  | SAM: partial PRS?
+  | PRS-CS would run on chromosomes [16] only (not genome-wide)
+  | A partial score is not a genome-wide PRS. Continue?
+  | → Yes
+  |   No
+  | ↑↓ navigate  enter select  escape/ctrl+c cancel
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/hdl
+  |↑13k ↓1.5k R31k CH98.7% 15.9%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy off
+----- after step 3 t=611.9
+  | ### 1. Technical Summary
+  | - Sumstats: ~10 million rows total; 201,689 variants were found in both the LD reference and target datasets.
+  | - Variant Match: 6,782 posterior weights were calculated for chromosome 16, and all 6,782 (100%) were successfully matched and used in
+  |   the target genotypes.
+  | - Partial Score: As requested, this score only covers chromosome 16 and is not a genome-wide PRS.
+  | ### 2. Score Distribution (Chromosome 16 only)
+  | The score was computed for 14,490 samples.
+  | ┌─────────────────────────┬───────────────────┐
+  | │ Metric                  │ Value             │
+  | ├─────────────────────────┼───────────────────┤
+  | │ Mean                    │ -0.0209           │
+  | ├─────────────────────────┼───────────────────┤
+  | │ Median                  │ -0.0216           │
+  | ├─────────────────────────┼───────────────────┤
+  | │ Standard Deviation (SD) │ 0.0170            │
+  | ├─────────────────────────┼───────────────────┤
+  | │ 25th Percentile (Q1)    │ -0.0325           │
+  | ├─────────────────────────┼───────────────────┤
+  | │ 75th Percentile (Q3)    │ -0.0099           │
+  | ├─────────────────────────┼───────────────────┤
+  | │ 1% - 99% Range          │ -0.0602 to 0.0215 │
+  | └─────────────────────────┴───────────────────┘
+  | Warning: As this is a partial score, it represents only a small fraction of the genetic architecture of hypertension. Additionally,
+  | ensure the target cohort is independent from the KBA 187K discovery cohort to avoid overlap inflation.
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/hdl
+  |↑14k ↓2.1k R42k CH93.4% 17.8%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy off
+done: output/DEMO-EN-SHORT/HDL/rec/05-prs.cast (613s)

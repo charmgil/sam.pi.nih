@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/demo2-lowhdl/05-prs.json",
+ "t0": 1795536602.562645,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8004,
+   "finish": 3.8955
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8966,
+   "ok": true,
+   "finish": 10.5835
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① KNIH PheWeb 다운로드 (승인 필요)",
+   "text": "KNIH PheWeb에서 KBA 187K 당뇨병 요약통계를 내려받아줘.",
+   "start": 10.5842,
+   "sent": 13.346,
+   "result": "idle",
+   "end": 47.9608,
+   "finish": 49.9609
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② PRS-CS 당뇨병 PRS (전체 염색체)",
+   "text": "내려받은 당뇨병 요약통계로 PRS-CS를 전체 염색체에 돌려서 당뇨병 PRS를 만들어줘. LD 참조는 EAS로.",
+   "start": 49.9621,
+   "sent": 54.1536,
+   "result": "idle",
+   "end": 473.3215,
+   "finish": 475.3216
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo2/lowhdl/output/.pi-sessions/2026-11-24T16-10-10-769Z_01a20e52-65d0-7619-9426-a8656a276e2b.jsonl"
+ ]
+}

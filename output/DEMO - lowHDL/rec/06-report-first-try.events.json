@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/demo2-lowhdl/06-report.json",
+ "t0": 1795537092.0715475,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.9003
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.9015,
+   "ok": true,
+   "finish": 10.8952
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam-report — 보고서 생성",
+   "text": "/sam-report",
+   "start": 10.896,
+   "sent": 12.4999,
+   "result": "idle",
+   "end": 31.0033,
+   "finish": 33.0034
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ① 비전공 동료용 요약",
+   "text": "이번 분석을 의학 비전공 동료에게 설명하듯 다섯 문장으로 요약해줘. '위험 대립유전자'가 무슨 뜻인지도 넣어서.",
+   "start": 33.0047,
+   "sent": 37.2483,
+   "result": "idle",
+   "end": 49.751,
+   "finish": 51.7511
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo2/lowhdl/output/.pi-sessions/2026-11-24T16-18-20-472Z_01a20e59-deb7-75f7-a8a4-03b6a2f86c54.jsonl"
+ ]
+}

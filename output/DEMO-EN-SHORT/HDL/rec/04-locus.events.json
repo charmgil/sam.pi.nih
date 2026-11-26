@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/HDL/04-locus.json",
+ "t0": 1795674208.1685467,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8954
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "start": 3.9045,
+   "ok": true,
+   "finish": 18.8716
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Fine-mapping + regional plot",
+   "text": "Fine-map locus 2 with SuSiE, and also draw a regional plot that shows the credible sets.",
+   "start": 18.8728,
+   "sent": 24.4089,
+   "result": "idle",
+   "end": 638.5493,
+   "finish": 640.5494
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Candidate genes (consultant model)",
+   "text": "Ask the consultant model which genes within ±500 kb of this locus are plausible candidates for HDL.",
+   "start": 640.5506,
+   "sent": 646.5857,
+   "result": "idle",
+   "end": 679.092,
+   "finish": 681.0921
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/hdl/output/.pi-sessions/2026-11-26T06-23-40-885Z_01a21686-2954-753d-8b6d-da8a7731516c.jsonl"
+ ]
+}

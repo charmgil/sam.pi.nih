@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/DEMO2/01-start.json",
+ "t0": 1795535515.0396643,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.801,
+   "finish": 3.8987
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (개인정보 모드 켬)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8997,
+   "ok": true,
+   "finish": 12.8954
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — 현재 설정 보기 (개인정보 모드 on)",
+   "text": "/sam",
+   "start": 12.8967,
+   "sent": 14.1804,
+   "result": "idle",
+   "end": 16.6806,
+   "finish": 19.6807
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ① 질병형 표현형 확인",
+   "text": "입력 폴더에 어떤 표현형 파일이 있는지, 그리고 LOW_HDL 열을 case/control GWAS에 쓸 수 있는지 알려줘. 분석은 아직 하지 마.",
+   "start": 19.6817,
+   "sent": 25.1691,
+   "result": "idle",
+   "end": 43.1729,
+   "finish": 45.1734
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "질의 ② KNIH PheWeb에서 질병 요약통계 찾기",
+   "text": "KNIH PheWeb에 당뇨병 요약통계가 있는지 찾아줘.",
+   "start": 45.1743,
+   "sent": 47.5153,
+   "result": "idle",
+   "end": 58.0176,
+   "finish": 60.0177
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo2/lowhdl/output/.pi-sessions/2026-11-24T15-52-05-020Z_01a20e41-d49c-754a-a6ca-3a5719ad0218.jsonl"
+ ]
+}

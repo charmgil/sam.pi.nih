@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/HDL/03-results.json",
+ "t0": 1795673287.556895,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8006,
+   "finish": 3.8952
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "start": 3.8969,
+   "ok": true,
+   "finish": 17.658
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Manhattan and QQ plots",
+   "text": "Draw the Manhattan plot and the QQ plot for the HDL GWAS.",
+   "start": 17.6587,
+   "sent": 21.5087,
+   "result": "idle",
+   "end": 435.8234,
+   "finish": 437.8235
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Significant loci",
+   "text": "Show the significant loci in a table, with position, lead variant and -log10P.",
+   "start": 437.8245,
+   "sent": 442.7956,
+   "result": "idle",
+   "end": 456.2974,
+   "finish": 458.2975
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Query ③ LDSC heritability",
+   "text": "Estimate the SNP heritability of HDL with LDSC and interpret the result.",
+   "start": 458.2989,
+   "sent": 462.8336,
+   "result": "idle",
+   "end": 911.9238,
+   "finish": 913.924
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/hdl/output/.pi-sessions/2026-11-26T06-08-20-832Z_01a21678-1f60-74e8-bda7-dc7f522134d1.jsonl"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - MI/01-pheweb.json",
+ "t0": 1795562962.5319476,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8973
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (개인정보 모드 켬)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8981,
+   "ok": true,
+   "finish": 11.3839
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① KNIH PheWeb에서 협심증·심근경색 찾기",
+   "text": "KNIH PheWeb에서 협심증·심근경색 요약통계를 찾아줘.",
+   "start": 11.3852,
+   "sent": 13.7619,
+   "result": "idle",
+   "end": 31.291,
+   "finish": 33.2911
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② KBA_187K_MI 내려받기 (승인 필요)",
+   "text": "KBA 187K 코호트의 KBA_187K_MI 요약통계를 내려받아줘.",
+   "start": 33.2922,
+   "sent": 35.9526,
+   "result": "idle",
+   "end": 69.0603,
+   "finish": 71.0604
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/MI/output/.pi-sessions/2026-11-24T23-29-30-948Z_01a20fe4-9f44-73d0-84be-3cb98788f2aa.jsonl"
+ ]
+}

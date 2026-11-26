@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - stroke/01-pheweb.json",
+ "t0": 1795563510.591257,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8011,
+   "finish": 3.8979
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (개인정보 모드 켬)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8989,
+   "ok": true,
+   "finish": 11.0816
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① KNIH PheWeb에서 뇌졸중 찾기",
+   "text": "KNIH PheWeb에서 뇌졸중 요약통계를 찾아줘.",
+   "start": 11.0826,
+   "sent": 13.2302,
+   "result": "idle",
+   "end": 25.2505,
+   "finish": 27.2506
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② KBA_187K_CVA 내려받기 (승인 필요)",
+   "text": "KBA 187K 코호트의 KBA_187K_CVA 요약통계를 내려받아줘.",
+   "start": 27.2517,
+   "sent": 29.9576,
+   "result": "idle",
+   "end": 62.0651,
+   "finish": 64.0652
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/stroke/output/.pi-sessions/2026-11-24T23-38-38-794Z_01a20fec-fb49-760a-be9c-a96bd3c7bb3d.jsonl"
+ ]
+}

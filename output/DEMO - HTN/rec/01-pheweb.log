@@ -1,0 +1,104 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo3/HTN $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo3/HTN $
+[    3.9] step 1 shell: $S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource
+----- after step 1 t=11.4
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/HTN
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   11.4] step 2 prompt: KNIH PheWeb에서 고혈압 요약통계를 찾아줘.
+----- after step 2 t=49.1
+  |  "ok": true,
+  |  "query": "hypertension",
+  |  "server": "http://150.183.252.241:8082",
+  |  "n_hits": 4,
+  |  "hits": [
+  |   {
+  |    "tab": "KBA_126K",
+  |    "category": "Self-reported",
+  |    "phenotype": "Hypertension",
+  | ... (55 more lines, ctrl+o to expand)
+  | Thinking...
+  | KNIH PheWeb에서 고혈압(Hypertension)과 관련된 요약통계를 4건 찾았습니다.
+  | ┌───────────────┬───────────────────┬─────────────┬──────────────────┐
+  | │ 코호트        │ 코드              │ 표본 수 (N) │ 케이스/컨트롤    │
+  | ├───────────────┼───────────────────┼─────────────┼──────────────────┤
+  | │ KBA_187K      │ KBA_187K_HTN      │ 185,805     │ 40,036 / 145,769 │
+  | ├───────────────┼───────────────────┼─────────────┼──────────────────┤
+  | │ KBA_HLA       │ KBA_HLA_Hpt       │ 104,564     │ 25,614 / 78,950  │
+  | ├───────────────┼───────────────────┼─────────────┼──────────────────┤
+  | │ KBA_126K      │ KBA_126K_Hpt      │ 62,766      │ -                │
+  | ├───────────────┼───────────────────┼─────────────┼──────────────────┤
+  | │ KBA_validated │ KBA_validated_Hpt │ -           │ -                │
+  | └───────────────┴───────────────────┴─────────────┴──────────────────┘
+  | 어떤 데이터를 다운로드하시겠습니까? 코드를 알려주시기 바랍니다.
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/HTN
+  |↑6.9k ↓509 R6.1k CH88.3% 11.2%/66k (auto)                                                                        sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   49.1] step 3 prompt: KBA 187K 코호트의 KBA_187K_HTN 요약통계를 내려받아줘.
+----- approval dialog 'download from KNIH PheWeb' t=54.8
+  | │ KBA_HLA       │ KBA_HLA_Hpt       │ 104,564     │ 25,614 / 78,950  │
+  | ├───────────────┼───────────────────┼─────────────┼──────────────────┤
+  | │ KBA_126K      │ KBA_126K_Hpt      │ 62,766      │ -                │
+  | ├───────────────┼───────────────────┼─────────────┼──────────────────┤
+  | │ KBA_validated │ KBA_validated_Hpt │ -           │ -                │
+  | └───────────────┴───────────────────┴─────────────┴──────────────────┘
+  | 어떤 데이터를 다운로드하시겠습니까? 코드를 알려주시기 바랍니다.
+  | KBA 187K 코호트의 KBA_187K_HTN 요약통계를 내려받아줘.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_HTN"
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  | SAM: download from KNIH PheWeb?
+  | Hypertension (KBA_187K)
+  | URL: http://150.183.252.241:8082/download/KBA_187K_HTN
+  | size: 151.6 MB
+  | to: output/downloads/pheweb/phenocode-KBA_187K_HTN.tsv.gz
+  | → Yes
+  |   No
+  | ↑↓ navigate  enter select  escape/ctrl+c cancel
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/HTN
+  |↑8.0k ↓613 R12k CH84.9% 11.1%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+----- after step 3 t=86.9
+  | KBA 187K 코호트의 KBA_187K_HTN 요약통계를 내려받아줘.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_HTN"
+  | {
+  |  "ok": true,
+  |  "step": "pheweb-download",
+  |  "key": "KBA_187K_HTN",
+  |  "summary": {
+  |   "code": "KBA_187K_HTN",
+  |   "phenotype": "Hypertension",
+  |   "cohort": "KBA_187K",
+  |   "kind": "sumstats",
+  |   "n_gwas": 185805,
+  | ... (14 more lines, ctrl+o to expand)
+  | Thinking...
+  | KBA_187K 코호트의 고혈압 요약통계(KBA_187K_HTN)를 성공적으로 다운로드하였습니다.
+  | - 파일 경로: output/downloads/pheweb/phenocode-KBA_187K_HTN.tsv.gz
+  | - 파일 크기: 151.6 MB
+  | - 표본 수: 185,805명
+  | 이 요약통계를 사용하여 PRS-CS 방식으로 다유전자 위험 점수(PRS)를 산출하시겠습니까?
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/HTN
+  |↑8.3k ↓871 R19k CH95.8% 11.9%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+done: output/DEMO - HTN/rec/01-pheweb.cast (88s)

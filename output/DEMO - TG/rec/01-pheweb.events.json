@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - TG/01-pheweb.json",
+ "t0": 1795564705.2329557,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.801,
+   "finish": 3.8988
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (개인정보 모드 켬)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8997,
+   "ok": true,
+   "finish": 11.0884
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① KNIH PheWeb에서 중성지방 찾기",
+   "text": "KNIH PheWeb에서 중성지방 요약통계를 찾아줘.",
+   "start": 11.0892,
+   "sent": 13.2824,
+   "result": "idle",
+   "end": 25.8027,
+   "finish": 27.8032
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② KBA_187K_TG 내려받기 (승인 필요)",
+   "text": "KBA 187K 코호트의 KBA_187K_TG 요약통계를 내려받아줘.",
+   "start": 27.8044,
+   "sent": 30.4668,
+   "result": "idle",
+   "end": 63.5759,
+   "finish": 65.576
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/TG/output/.pi-sessions/2026-11-24T23-58-33-447Z_01a20fff-35e6-71eb-846b-8d088099b189.jsonl"
+ ]
+}

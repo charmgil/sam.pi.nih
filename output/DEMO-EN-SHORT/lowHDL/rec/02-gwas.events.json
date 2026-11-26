@@ -1,0 +1,39 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/lowHDL/02-gwas.json",
+ "t0": 1795675915.9234614,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8006,
+   "finish": 3.8951
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8959,
+   "ok": true,
+   "finish": 10.8747
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Run the low-HDL GWAS",
+   "text": "Run a case/control GWAS on LOW_HDL in KBAv2.0AB_14K_LowHDL.txt. Covariates: AGE, SEX and 4 principal components.",
+   "start": 10.8756,
+   "sent": 17.6132,
+   "result": "idle",
+   "end": 821.4418,
+   "finish": 823.4419
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/lowhdl/output/.pi-sessions/2026-11-26T06-52-04-384Z_01a216a0-27a0-76a0-84fe-758618376a84.jsonl"
+ ]
+}

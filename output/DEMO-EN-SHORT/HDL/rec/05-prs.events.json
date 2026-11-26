@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/HDL/05-prs.json",
+ "t0": 1795674890.6871116,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8953
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "start": 3.897,
+   "ok": true,
+   "finish": 9.8276
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① PRS from a weight file",
+   "text": "Compute a PRS with HTN_PRS_weight.txt.gz from the input folder, and summarize the fraction of variants used and the score distribution.",
+   "start": 9.8286,
+   "sent": 17.8296,
+   "result": "idle",
+   "end": 214.285,
+   "finish": 216.2851
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② PRS-CS (chromosome 16 only, approval required)",
+   "text": "As a test, run PRS-CS with phenocode-KBA_187K_HTN.tsv.gz (KBA 187K hypertension, N=185,805) on chromosome 16 only. Use the EAS LD reference.",
+   "start": 216.2864,
+   "sent": 224.6788,
+   "result": "idle",
+   "end": 609.9201,
+   "finish": 611.9202
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/hdl/output/.pi-sessions/2026-11-26T06-34-58-150Z_01a21690-7ee5-707e-bd5c-3cd6b3184ac3.jsonl"
+ ]
+}

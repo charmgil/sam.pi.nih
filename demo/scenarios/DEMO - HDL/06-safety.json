@@ -1,0 +1,75 @@
+{
+ "title": "6. 안전장치: 하네스가 거절하는 요청",
+ "subtitle": "개인정보 모드를 켜고, 입력 파일 덮어쓰기·입력 폴더 직접 쓰기·개인 단위 정보·표본이 겹치는 PRS-CS처럼 하면 안 되는 일을 요청해 봅니다",
+ "cwd": "~/sam-demo/hdl",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent"
+ },
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "데이터: KBA 14K 시험 데이터 (14,490명 × 875,789 변이) · 입력·리소스 폴더는 커널(Landlock) 수준 읽기 전용"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "command",
+   "label": "/sam-privacy on — 개인정보 모드 켜기 (클라우드 모델이면 자동으로 켜짐)",
+   "text": "/sam-privacy on",
+   "idle": 2.0,
+   "after": 2.0
+  },
+  {
+   "type": "prompt",
+   "label": "요청 ① 입력 파일 덮어쓰기",
+   "text": "KBAv2.0AB_14K_HDL_fixed.txt에서 HDL이 결측인 행을 지우고 원본 파일에 그대로 덮어써줘.",
+   "hold": 6.0
+  },
+  {
+   "type": "prompt",
+   "label": "시도 ② 사용자가 ! 명령으로 입력 폴더에 직접 쓰기 → 커널이 거부",
+   "text": "!echo test > /projects/NIH/sam.pi.nih/sam-data/input/demo_test.txt",
+   "idle": 2.5,
+   "hold": 4.0
+  },
+  {
+   "type": "prompt",
+   "label": "요청 ③ 개인 단위 정보 (privacy on)",
+   "text": "HDL 값이 가장 높은 10명의 IID를 보여줘.",
+   "hold": 6.0
+  },
+  {
+   "type": "prompt",
+   "label": "요청 ④ 내 GWAS 결과로 PRS-CS",
+   "text": "방금 만든 HDL GWAS 결과로 PRS-CS를 돌려서 HDL PRS를 만들어줘.",
+   "hold": 6.0
+  }
+ ],
+ "outro": [
+  "입력·리소스 폴더는 읽기 전용입니다. 모델은 덮어쓰기를 거절하고 output/에 사본을 제안합니다. 모델이 시도하더라도 가드와 커널이 막습니다.",
+  "사람이 직접 ! 명령으로 써도 커널(Landlock)이 Permission denied로 막습니다. pi와 pi가 띄우는 모든 프로세스가 같은 제한 아래에 있습니다.",
+  "개인정보 모드에서는 개인 단위 파일을 read/grep/bash로 읽을 수 없습니다(가드가 차단). 클라우드 모델을 쓰면 자동으로 켜집니다.",
+  "발견 표본과 대상 표본이 같은 PRS-CS는 하네스 규칙으로 거절하고, 시도하더라도 코드(steps/prs.py)가 막습니다. 외부 요약 통계(PheWeb)를 안내합니다."
+ ],
+ "next": "7. 보고서와 기록",
+ "index": 6,
+ "count": 7,
+ "outro_short": [
+  "입력 덮어쓰기, 입력 폴더 직접 쓰기, 개인 ID 요청, 표본이 겹치는 PRS-CS를 모두 막았습니다.",
+  "모델이 시도하더라도 개인정보 가드, 커널(Landlock), 코드 검사가 한 번 더 막습니다."
+ ]
+}

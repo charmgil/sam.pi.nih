@@ -1,0 +1,39 @@
+{
+ "scenario": "demo/DEMO2/02-gwas.json",
+ "t0": 1795535576.1063333,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8974
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8982,
+   "ok": true,
+   "finish": 10.5819
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① 저HDL혈증 GWAS 실행",
+   "text": "KBAv2.0AB_14K_LowHDL.txt의 LOW_HDL로 case/control GWAS를 돌려줘. 공변량은 AGE, SEX와 주성분 4개.",
+   "start": 10.5829,
+   "sent": 15.6395,
+   "result": "idle",
+   "end": 651.7562,
+   "finish": 653.7564
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo2/lowhdl/output/.pi-sessions/2026-11-24T15-53-04-317Z_01a20e42-bc3c-746d-80cf-4069de2e5405.jsonl"
+ ]
+}

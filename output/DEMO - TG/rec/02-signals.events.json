@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - TG/02-signals.json",
+ "t0": 1795564771.8628757,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.801,
+   "finish": 3.8976
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8986,
+   "ok": true,
+   "finish": 10.5845
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① 유의 변이와 주변 유전자",
+   "text": "내려받은 KBA_187K_TG 요약통계에서 P < 5×10^-8인 변이가 몇 개인지 세고, 그 변이들이 가장 많이 몰린 nearest_genes 상위 5개를 각 유전자의 최소 P값과 함께 보여줘.",
+   "start": 10.5858,
+   "sent": 17.5232,
+   "result": "idle",
+   "end": 40.0295,
+   "finish": 42.0296
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② 자문 모델에 묻기",
+   "text": "그 유전자들이 중성지방과 어떻게 관련되는지 자문 모델에 물어봐줘. 짧게.",
+   "start": 42.0307,
+   "sent": 45.0012,
+   "result": "idle",
+   "end": 63.004,
+   "finish": 65.0044
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/TG/output/.pi-sessions/2026-11-24T23-59-40-071Z_01a21000-3a26-7118-ac59-6453092cbbaa.jsonl"
+ ]
+}

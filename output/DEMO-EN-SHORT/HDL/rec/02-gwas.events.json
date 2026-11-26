@@ -1,0 +1,39 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/HDL/02-gwas.json",
+ "t0": 1795671909.1865458,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8005,
+   "finish": 3.8954
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "start": 3.8966,
+   "ok": true,
+   "finish": 9.8287
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Run the HDL GWAS",
+   "text": "Run a GWAS on HDL in KBAv2.0AB_14K_HDL_fixed.txt. Covariates: AGE, SEX and 4 principal components.",
+   "start": 9.8295,
+   "sent": 15.8744,
+   "result": "idle",
+   "end": 1373.6109,
+   "finish": 1375.611
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/hdl/output/.pi-sessions/2026-11-26T05-45-16-637Z_01a21663-005c-71f8-a091-f78080d14c69.jsonl"
+ ]
+}

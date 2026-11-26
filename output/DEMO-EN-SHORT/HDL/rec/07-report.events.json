@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/HDL/07-report.json",
+ "t0": 1795675789.9385204,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8006,
+   "finish": 3.8951
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "start": 3.8961,
+   "ok": true,
+   "finish": 12.2374
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam-report — write the report",
+   "text": "/sam-report",
+   "start": 12.2386,
+   "sent": 13.8409,
+   "result": "idle",
+   "end": 32.3445,
+   "finish": 34.3446
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Draft a Methods paragraph",
+   "text": "Write a short Methods paragraph for a paper on the GWAS, LDSC and fine-mapping. Take the program versions and settings from the run records.",
+   "start": 34.3457,
+   "sent": 42.7381,
+   "result": "idle",
+   "end": 54.7398,
+   "finish": 56.7399
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/hdl/output/.pi-sessions/2026-11-26T06-49-59-242Z_01a2169e-3ec9-77eb-a72a-19e248652fbe.jsonl"
+ ]
+}

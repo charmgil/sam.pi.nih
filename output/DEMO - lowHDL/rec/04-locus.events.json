@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/demo2-lowhdl/04-locus.json",
+ "t0": 1795536487.3875825,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8996
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.9006,
+   "ok": true,
+   "finish": 10.8958
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① SuSiE fine-mapping + regional plot",
+   "text": "가장 유의한 locus를 SuSiE로 fine-mapping 하고, credible set이 표시된 regional plot도 그려줘.",
+   "start": 10.8968,
+   "sent": 15.6261,
+   "result": "idle",
+   "end": 51.633,
+   "finish": 53.6331
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② 자문 모델에 후보 유전자 묻기",
+   "text": "이 locus ±500kb 안의 유전자 중 HDL을 낮춰 저HDL혈증 위험을 높일 만한 후보를 자문 모델에 물어봐줘.",
+   "start": 53.6341,
+   "sent": 58.0709,
+   "result": "idle",
+   "end": 87.0785,
+   "finish": 89.0786
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo2/lowhdl/output/.pi-sessions/2026-11-24T16-08-16-045Z_01a20e50-a5ad-716b-af35-fee4a9a3beb6.jsonl"
+ ]
+}

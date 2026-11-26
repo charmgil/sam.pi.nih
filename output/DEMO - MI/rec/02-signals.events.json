@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - MI/02-signals.json",
+ "t0": 1795563034.6403086,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8965
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8975,
+   "ok": true,
+   "finish": 10.5824
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① 유의 변이와 주변 유전자",
+   "text": "내려받은 KBA_187K_MI 요약통계에서 P < 5×10^-8인 변이가 몇 개인지 세고, 그 변이들이 가장 많이 몰린 nearest_genes 상위 5개를 각 유전자의 최소 P값과 함께 보여줘.",
+   "start": 10.5833,
+   "sent": 17.5214,
+   "result": "idle",
+   "end": 48.0265,
+   "finish": 50.0266
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② 자문 모델에 묻기",
+   "text": "그 유전자들이 협심증·심근경색과 어떻게 관련되는지 자문 모델에 물어봐줘. 짧게.",
+   "start": 50.0278,
+   "sent": 53.1799,
+   "result": "idle",
+   "end": 72.1837,
+   "finish": 74.1838
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/MI/output/.pi-sessions/2026-11-24T23-30-42-844Z_01a20fe5-b81c-7610-a940-8ff4ca42b615.jsonl"
+ ]
+}
