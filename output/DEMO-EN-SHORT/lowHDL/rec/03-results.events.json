@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/lowHDL/03-results.json",
+ "t0": 1795676741.578528,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8953
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8966,
+   "ok": true,
+   "finish": 20.5081
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Manhattan and QQ plots",
+   "text": "Draw the Manhattan plot and the QQ plot for the low-HDL GWAS.",
+   "start": 20.5087,
+   "sent": 24.5401,
+   "result": "idle",
+   "end": 161.5675,
+   "finish": 163.5676
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Locus table (risk allele, OR)",
+   "text": "Show the significant loci in a table, and for each locus give the risk-increasing allele and its OR.",
+   "start": 163.5689,
+   "sent": 169.7579,
+   "result": "idle",
+   "end": 187.7613,
+   "finish": 189.7614
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Query ③ LDSC heritability (liability scale)",
+   "text": "Estimate the heritability with LDSC. Assume the population prevalence equals this sample's case fraction, and show it on the liability scale.",
+   "start": 189.7623,
+   "sent": 198.0361,
+   "result": "idle",
+   "end": 622.4169,
+   "finish": 624.4171
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/lowhdl/output/.pi-sessions/2026-11-26T07-05-56-754Z_01a216ac-db11-7248-8102-7fdd24243ef1.jsonl"
+ ]
+}

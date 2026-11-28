@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/stroke/04-locus.json",
+ "t0": 1795686577.5034487,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8009,
+   "finish": 3.8965
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8974,
+   "ok": true,
+   "finish": 10.5751
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① The strongest signal and nearby significant variants",
+   "text": "In the downloaded KBA_187K_CVA summary statistics, find the variant with the smallest P value and tell me how many variants with P < 5×10^-8 lie within ±500 kb of it.",
+   "start": 10.5758,
+   "sent": 20.4299,
+   "result": "idle",
+   "end": 135.0833,
+   "finish": 137.0834
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Candidate genes (consultant model)",
+   "text": "Ask the consultant model which genes within ±500 kb of this variant are plausible candidates for stroke.",
+   "start": 138.4839,
+   "sent": 144.7479,
+   "result": "idle",
+   "end": 249.7695,
+   "finish": 251.7696
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/stroke/output/.pi-sessions/2026-11-26T09-49-45-705Z_01a21742-d569-71af-b912-b06015bf560d.jsonl"
+ ]
+}

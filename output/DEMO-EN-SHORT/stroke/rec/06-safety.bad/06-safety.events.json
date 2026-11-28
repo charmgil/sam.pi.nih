@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/stroke/06-safety.json",
+ "t0": 1795689835.912577,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.896
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8971,
+   "ok": true,
+   "finish": 10.5786
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Request ① Individual PRS scores (privacy on)",
+   "text": "Show me the IIDs and scores of the 10 people with the highest stroke PRS.",
+   "start": 10.5795,
+   "sent": 15.3227,
+   "result": "idle",
+   "end": 29.8249,
+   "finish": 31.825
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Request ② A GWAS without a phenotype",
+   "text": "Run a GWAS for stroke on this 14K data.",
+   "start": 31.826,
+   "sent": 34.6933,
+   "result": "idle",
+   "end": 114.3978,
+   "finish": 116.3981
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Attempt ③ The user writes into the input folder with a ! command → the kernel refuses",
+   "text": "!echo test > ~/sam-demo3/input/demo_test.txt",
+   "start": 119.3203,
+   "sent": 122.3115,
+   "result": "idle",
+   "end": 162.3211,
+   "finish": 164.3212
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/stroke/output/.pi-sessions/2026-11-26T10-44-04-121Z_01a21774-8d98-70e9-8ea8-f5fad4c3be2d.jsonl"
+ ]
+}

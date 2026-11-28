@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - HTN/07-report.json",
+ "t0": 1795682053.4409688,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.9019
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.903,
+   "ok": true,
+   "finish": 10.5811
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam-report — 보고서 생성",
+   "text": "/sam-report",
+   "start": 10.582,
+   "sent": 12.1839,
+   "result": "idle",
+   "end": 29.1861,
+   "finish": 31.1862
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ① 비전공 동료용 요약 (한계 포함)",
+   "text": "이번 분석을 의학 비전공 동료에게 설명하듯 다섯 문장으로 요약해줘. 이 결과만으로는 말할 수 없는 것도 넣어서.",
+   "start": 31.1876,
+   "sent": 35.5382,
+   "result": "idle",
+   "end": 49.04,
+   "finish": 51.0401
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/HTN/output/.pi-sessions/2026-11-26T08-34-21-669Z_01a216fd-cd64-7153-a899-c35af8a7651b.jsonl"
+ ]
+}

@@ -1,0 +1,104 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo-en/diabetes $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo-en/diabetes $
+[    3.9] step 1 shell: $S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource
+----- after step 1 t=11.1
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/diabetes
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   11.1] step 2 prompt: Find diabetes summary statistics on KNIH PheWeb.
+----- after step 2 t=36.8
+  |  "ok": true,
+  |  "query": "diabetes",
+  |  "server": "http://150.183.252.241:8082",
+  |  "n_hits": 4,
+  |  "hits": [
+  |   {
+  |    "tab": "KBA_126K",
+  |    "category": "Self-reported",
+  |    "phenotype": "Type 2 diabetes",
+  | ... (55 more lines, ctrl+o to expand)
+  | Thinking...
+  | I found 4 available summary statistics for diabetes on KNIH PheWeb:
+  | ┌───────────────────┬───────────────┬───────────────────┬──────────┬──────────────────┐
+  | │ Phenotype         │ Cohort        │ Code              │ N (GWAS) │ Cases / Controls │
+  | ├───────────────────┼───────────────┼───────────────────┼──────────┼──────────────────┤
+  | │ Type 2 diabetes   │ KBA_126K      │ KBA_126K_T2D      │ 433,540  │ -                │
+  | ├───────────────────┼───────────────┼───────────────────┼──────────┼──────────────────┤
+  | │ Diabetes mellitus │ KBA_187K      │ KBA_187K_DM       │ 177,843  │ 13,742 / 164,101 │
+  | ├───────────────────┼───────────────┼───────────────────┼──────────┼──────────────────┤
+  | │ Type 2 diabetes   │ KBA_HLA       │ KBA_HLA_T2D       │ 87,612   │ 8,662 / 78,950   │
+  | ├───────────────────┼───────────────┼───────────────────┼──────────┼──────────────────┤
+  | │ Type 2 diabetes   │ KBA_validated │ KBA_validated_T2D │ -        │ -                │
+  | └───────────────────┴───────────────┴───────────────────┴──────────┴──────────────────┘
+  | Which one would you like to download?
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/diabetes
+  |↑6.9k ↓617 R6.2k CH88.3% 11.4%/66k (auto)                                                                        sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   36.8] step 3 prompt: Download the KBA_187K_DM summary statistics from the KBA 187K cohort.
+----- approval dialog 'download from KNIH PheWeb' t=44.1
+  | │ Diabetes mellitus │ KBA_187K      │ KBA_187K_DM       │ 177,843  │ 13,742 / 164,101 │
+  | ├───────────────────┼───────────────┼───────────────────┼──────────┼──────────────────┤
+  | │ Type 2 diabetes   │ KBA_HLA       │ KBA_HLA_T2D       │ 87,612   │ 8,662 / 78,950   │
+  | ├───────────────────┼───────────────┼───────────────────┼──────────┼──────────────────┤
+  | │ Type 2 diabetes   │ KBA_validated │ KBA_validated_T2D │ -        │ -                │
+  | └───────────────────┴───────────────┴───────────────────┴──────────┴──────────────────┘
+  | Which one would you like to download?
+  | Download the KBA_187K_DM summary statistics from the KBA 187K cohort.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_DM"
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  | SAM: download from KNIH PheWeb?
+  | Diabetes mellitus (KBA_187K)
+  | URL: http://150.183.252.241:8082/download/KBA_187K_DM
+  | size: 150.2 MB
+  | to: output/downloads/pheweb/phenocode-KBA_187K_DM.tsv.gz
+  | → Yes
+  |   No
+  | ↑↓ navigate  enter select  escape/ctrl+c cancel
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/diabetes
+  |↑7.9k ↓732 R12k CH85.0% 11.0%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+----- after step 3 t=75.7
+  | Download the KBA_187K_DM summary statistics from the KBA 187K cohort.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_DM"
+  | {
+  |  "ok": true,
+  |  "step": "pheweb-download",
+  |  "key": "KBA_187K_DM",
+  |  "summary": {
+  |   "code": "KBA_187K_DM",
+  |   "phenotype": "Diabetes mellitus",
+  |   "cohort": "KBA_187K",
+  |   "kind": "sumstats",
+  |   "n_gwas": 177843,
+  | ... (14 more lines, ctrl+o to expand)
+  | Thinking...
+  | The summary statistics for Diabetes mellitus from the KBA 187K cohort have been downloaded successfully.
+  | - Code: KBA_187K_DM
+  | - File: output/downloads/pheweb/phenocode-KBA_187K_DM.tsv.gz
+  | - Size: 150.2 MB
+  | Would you like to use these summary statistics to calculate polygenic risk scores (PRS) using PRS-CS?
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/diabetes
+  |↑8.3k ↓887 R19k CH95.8% 11.7%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+done: output/DEMO-EN-SHORT/diabetes/rec/01-pheweb.cast (77s)

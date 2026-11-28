@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO - HTN/01-start.json",
+ "t0": 1795681265.5077963,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8009,
+   "finish": 3.8958
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (개인정보 모드 켬)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8968,
+   "ok": true,
+   "finish": 11.0768
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — 현재 설정 보기 (개인정보 모드 on)",
+   "text": "/sam",
+   "start": 11.0776,
+   "sent": 12.361,
+   "result": "idle",
+   "end": 14.8613,
+   "finish": 17.8614
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ① 입력 데이터 둘러보기",
+   "text": "입력 폴더에 어떤 유전형 파일과 표현형 파일이 있는지, 그리고 고혈압 분석에 쓸 수 있는 값이 있는지 알려줘. 분석은 아직 하지 마.",
+   "start": 17.8623,
+   "sent": 23.0895,
+   "result": "idle",
+   "end": 37.7317,
+   "finish": 39.7318
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "질의 ② PRS-CS에 필요한 도구·리소스 점검",
+   "text": "PRS-CS를 돌리는 데 필요한 프로그램과 리소스가 다 있는지 확인해줘.",
+   "start": 39.7328,
+   "sent": 42.6466,
+   "result": "idle",
+   "end": 56.6489,
+   "finish": 58.649
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/HTN/output/.pi-sessions/2026-11-26T08-21-13-712Z_01a216f1-c76f-758c-83ac-61203d606a1f.jsonl"
+ ]
+}

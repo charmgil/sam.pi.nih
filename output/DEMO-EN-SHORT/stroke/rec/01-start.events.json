@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/stroke/01-start.json",
+ "t0": 1795686240.211919,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8006,
+   "finish": 3.895
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (privacy mode on)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8966,
+   "ok": true,
+   "finish": 11.0743
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — show the current settings (privacy mode on)",
+   "text": "/sam",
+   "start": 11.0757,
+   "sent": 12.3588,
+   "result": "idle",
+   "end": 14.859,
+   "finish": 17.8591
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ① Look at the input data",
+   "text": "Tell me which genotype and phenotype files are in the input folder, and whether there are any values I could use to analyze stroke. Don't run any analysis yet.",
+   "start": 17.86,
+   "sent": 27.3931,
+   "result": "idle",
+   "end": 46.3959,
+   "finish": 48.3959
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Query ② Check the tools and resources PRS-CS needs",
+   "text": "Check that all the programs and resources needed to run PRS-CS are available.",
+   "start": 48.3973,
+   "sent": 53.2129,
+   "result": "idle",
+   "end": 71.219,
+   "finish": 73.2191
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/stroke/output/.pi-sessions/2026-11-26T09-44-08-408Z_01a2173d-afd7-76da-8dc8-0ed8c4e34247.jsonl"
+ ]
+}

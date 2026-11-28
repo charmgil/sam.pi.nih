@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/stroke/03-signals.json",
+ "t0": 1795686428.3200088,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8954
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8967,
+   "ok": true,
+   "finish": 10.5748
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Significant variants and nearby genes",
+   "text": "In the downloaded KBA_187K_CVA summary statistics, count the variants with P < 5×10^-8, and show the top 5 nearest_genes where those variants cluster most, with each gene's minimum P value.",
+   "start": 10.5755,
+   "sent": 21.5804,
+   "result": "idle",
+   "end": 96.182,
+   "finish": 98.182
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Ask the consultant model",
+   "text": "Ask the consultant model how those genes relate to stroke. Keep it short.",
+   "start": 98.1832,
+   "sent": 102.8718,
+   "result": "idle",
+   "end": 145.8179,
+   "finish": 147.818
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/stroke/output/.pi-sessions/2026-11-26T09-47-16-524Z_01a21740-8eab-7776-8297-d25abb0bab4d.jsonl"
+ ]
+}

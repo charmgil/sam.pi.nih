@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - stroke/04-locus.json",
+ "t0": 1795683624.8924105,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8977
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8986,
+   "ok": true,
+   "finish": 10.5773
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① 가장 강한 신호와 주변 유의 변이",
+   "text": "내려받은 KBA_187K_CVA 요약통계에서 P값이 가장 작은 변이를 찾고, 그 변이 ±500kb 안에 P < 5×10^-8인 변이가 몇 개인지 알려줘.",
+   "start": 10.5786,
+   "sent": 16.1404,
+   "result": "idle",
+   "end": 49.1457,
+   "finish": 51.1457
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② 후보 유전자 (자문 모델)",
+   "text": "이 영역 ±500kb 안의 유전자 중 뇌졸중과 관련 있을 만한 후보를 자문 모델에 물어봐줘.",
+   "start": 51.147,
+   "sent": 54.8349,
+   "result": "idle",
+   "end": 114.344,
+   "finish": 116.3441
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/stroke/output/.pi-sessions/2026-11-26T09-00-33-099Z_01a21715-c7cb-72d6-99cb-3af172a54708.jsonl"
+ ]
+}

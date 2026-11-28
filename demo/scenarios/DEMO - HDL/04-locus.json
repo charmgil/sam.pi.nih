@@ -30,13 +30,15 @@
    "type": "prompt",
    "label": "질의 ① fine-mapping + regional plot",
    "text": "2번 locus를 SuSiE로 fine-mapping 하고, credible set이 표시된 regional plot도 그려줘.",
-   "hold": 7.0
+   "hold": 7.0,
+   "idle": 10.0
   },
   {
    "type": "prompt",
    "label": "질의 ② 후보 유전자 (자문 모델)",
    "text": "이 locus ±500kb 안의 유전자 중 HDL과 관련 있을 만한 후보를 자문 모델에 물어봐줘.",
-   "hold": 8.0
+   "hold": 8.0,
+   "idle": 10.0
   }
  ],
  "outro": [

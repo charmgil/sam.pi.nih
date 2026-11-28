@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO - LDL/01-start.json",
+ "t0": 1795684408.3272662,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8004,
+   "finish": 3.8948
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (개인정보 모드 켬)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8963,
+   "ok": true,
+   "finish": 11.0748
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — 현재 설정 보기 (개인정보 모드 on)",
+   "text": "/sam",
+   "start": 11.0758,
+   "sent": 12.3587,
+   "result": "idle",
+   "end": 14.8589,
+   "finish": 17.8591
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ① 입력 데이터 둘러보기",
+   "text": "입력 폴더에 어떤 유전형 파일과 표현형 파일이 있는지, 그리고 LDL 콜레스테롤 분석에 쓸 수 있는 값이 있는지 알려줘. 분석은 아직 하지 마.",
+   "start": 17.86,
+   "sent": 23.4156,
+   "result": "idle",
+   "end": 43.4238,
+   "finish": 45.4239
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "질의 ② PRS-CS에 필요한 도구·리소스 점검",
+   "text": "PRS-CS를 돌리는 데 필요한 프로그램과 리소스가 다 있는지 확인해줘.",
+   "start": 45.425,
+   "sent": 48.3373,
+   "result": "idle",
+   "end": 77.3417,
+   "finish": 79.3418
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/LDL/output/.pi-sessions/2026-11-26T09-13-36-527Z_01a21721-bc0f-7624-9572-d05123cb73e9.jsonl"
+ ]
+}

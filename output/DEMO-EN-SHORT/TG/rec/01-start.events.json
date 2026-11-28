@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/TG/01-start.json",
+ "t0": 1795692605.8241496,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8968
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (privacy mode on)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.898,
+   "ok": true,
+   "finish": 11.0808
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — show the current settings (privacy mode on)",
+   "text": "/sam",
+   "start": 11.0818,
+   "sent": 12.3651,
+   "result": "idle",
+   "end": 14.8653,
+   "finish": 17.8654
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ① Look at the input data",
+   "text": "Tell me which genotype and phenotype files are in the input folder, and whether there are any values I could use to analyze triglycerides. Don't run any analysis yet.",
+   "start": 17.8667,
+   "sent": 27.7195,
+   "result": "idle",
+   "end": 56.7289,
+   "finish": 58.729
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Query ② Check the tools and resources PRS-CS needs",
+   "text": "Check that all the programs and resources needed to run PRS-CS are available.",
+   "start": 58.7299,
+   "sent": 63.5451,
+   "result": "idle",
+   "end": 82.8485,
+   "finish": 84.8486
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/TG/output/.pi-sessions/2026-11-26T11-30-14-026Z_01a2179e-d189-7459-8ba5-11c347612a98.jsonl"
+ ]
+}

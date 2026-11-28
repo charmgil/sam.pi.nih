@@ -30,13 +30,14 @@
    "type": "prompt",
    "label": "질의 ① weight 파일로 PRS",
    "text": "입력 폴더의 HTN_PRS_weight.txt.gz로 PRS를 계산하고, 사용된 변이 비율과 점수 분포를 요약해줘.",
-   "hold": 6.0
+   "hold": 6.0,
+   "idle": 10.0
   },
   {
    "type": "prompt",
    "label": "질의 ② PRS-CS (16번 염색체만, 승인 필요)",
    "timeout": 2400,
-   "idle": 6.0,
+   "idle": 10.0,
    "hold": 8.0,
    "text": "phenocode-KBA_187K_HTN.tsv.gz(KBA 187K 고혈압, N=185,805)로 PRS-CS를 시험 삼아 16번 염색체만 돌려줘. LD 참조는 EAS로."
   }

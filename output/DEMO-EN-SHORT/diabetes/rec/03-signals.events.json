@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/diabetes/02-signals.json",
+ "t0": 1795679091.5047512,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8954
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8965,
+   "ok": true,
+   "finish": 20.5174
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Significant variants and nearby genes",
+   "text": "In the downloaded KBA_187K_DM summary statistics, count the variants with P < 5×10^-8, and show the top 5 nearest_genes where those variants cluster most, with each gene's minimum P value.",
+   "start": 20.5183,
+   "sent": 31.48,
+   "result": "idle",
+   "end": 88.0337,
+   "finish": 90.0338
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Ask the consultant model",
+   "text": "Ask the consultant model how those genes relate to diabetes. Keep it short.",
+   "start": 90.1619,
+   "sent": 94.9411,
+   "result": "idle",
+   "end": 109.4432,
+   "finish": 111.4433
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/diabetes/output/.pi-sessions/2026-11-26T07-45-05-495Z_01a216d0-b1d7-767e-8970-984106e78889.jsonl"
+ ]
+}

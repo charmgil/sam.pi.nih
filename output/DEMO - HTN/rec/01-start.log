@@ -1,0 +1,100 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo3/HTN $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo3/HTN $
+[    3.9] step 1 shell: $S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource
+----- after step 1 t=11.1
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/HTN
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   11.1] step 2 command: /sam
+----- after step 2 t=17.9
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  | input:     /home/charmgil/sam-demo3/input
+  | resource:  /projects/NIH/sam.pi.nih/sam-data/resource
+  | output:    /home/charmgil/sam-demo3/HTN/output
+  | privacy:   on → on for ollama/sam-gemma4-31b
+  | approvals: ask
+  | consultant: ollama/sam-gemma4-31b
+  | read-only: kernel (Landlock) + command checks
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/HTN
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   17.9] step 3 prompt: 입력 폴더에 어떤 유전형 파일과 표현형 파일이 있는지, 그리고 고혈압 분석에 쓸 수 있는 값이 있는지 알려줘. 분석은 아직 하
+----- after step 3 t=39.7
+  |  "threads": 16,
+  |  "input": {
+  | ... (123 more lines, ctrl+o to expand)
+  | Thinking...
+  | $ ls -F /home/charmgil/sam-demo3/input
+  | KBAv2.0AB_14K_COMMON.bed@
+  | KBAv2.0AB_14K_COMMON.bim@
+  | KBAv2.0AB_14K_COMMON.fam@
+  | KBAv2.0AB_14K_COMMON.log@
+  | Took 0.0s
+  | Thinking...
+  | 현재 입력 폴더(/home/charmgil/sam-demo3/input)의 상태는 다음과 같습니다.
+  | - 유전형 파일(Genotype):
+  |     - KBAv2.0AB_14K_COMMON 파일셋이 존재합니다. (샘플 수: 14,490명, 변이 수: 875,789개)
+  | - 표현형 파일(Phenotype):
+  |     - 현재 입력 폴더 내에 인식된 표현형 테이블 파일이 없습니다.
+  | 따라서 현재로서는 고혈압 분석에 사용할 수 있는 표현형 데이터가 없습니다. 분석을 진행하시려면 표현형 파일(CSV 또는 TXT 형식)을 입력 폴
+  | 더에 추가해 주시기 바랍니다.
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/HTN
+  |↑7.5k ↓683 R14k CH99.0% 12.5%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   39.7] step 4 prompt: PRS-CS를 돌리는 데 필요한 프로그램과 리소스가 다 있는지 확인해줘.
+----- after step 4 t=58.6
+  | sam_doctor steps=["prs"]
+  | {
+  |  "ok": true,
+  |  "steps": {
+  |   "prs": {
+  |    "ready": true,
+  |    "tools": {
+  |     "plink2": "PLINK v2.0.0-a.7.8 64-bit (19 Sep 2026)",
+  |     "python": "Python 3.12.16",
+  |     "prscs-python": "Python 3.10.22",
+  |     "prscs": "PRS-CS 1.1.0"
+  | ... (47 more lines, ctrl+o to expand)
+  | Thinking...
+  | PRS-CS를 실행하는 데 필요한 프로그램과 리소스가 모두 준비되어 있습니다.
+  | - 설치된 프로그램:
+  |     - plink2: v2.0.0-a.7.8
+  |     - prscs: v1.1.0
+  |     - python: 3.12.16 / 3.10.22 (PRS-CS 전용 환경)
+  | - 사용 가능한 리소스:
+  |     - LD Reference: EAS (동아시아인) 패널 리소스가 1-22번 염색체 모두 준비되어 있습니다. (ldblk_1kg_eas)
+  |     - dbSNP map: rsID 매핑을 위한 파일이 준비되어 있습니다.
+  | 모든 준비가 완료되었으므로, 요약 통계량(Summary Statistics) 파일만 확보되면 바로 PRS-CS 분석을 시작할 수 있습니다.
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/HTN
+  |↑9.7k ↓1.0k R28k CH93.6% 13.1%/66k (auto)                                                                        sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+done: output/DEMO - HTN/rec/01-start.cast (60s)

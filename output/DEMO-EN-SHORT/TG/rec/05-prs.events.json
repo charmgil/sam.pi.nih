@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/TG/05-prs.json",
+ "t0": 1795693107.543368,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8009,
+   "finish": 3.8963
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8975,
+   "ok": true,
+   "finish": 13.8949
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① PRS-CS (all chromosomes)",
+   "text": "Run PRS-CS on all chromosomes with the downloaded KBA_187K_TG summary statistics to build a triglycerides PRS. Use the EAS LD reference.",
+   "start": 13.9229,
+   "sent": 21.9232,
+   "result": "idle",
+   "end": 827.6705,
+   "finish": 829.6706
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② What this PRS can and cannot do",
+   "text": "In three sentences, tell me what I can and cannot do with only the data I have now (the 14K genotypes and this PRS).",
+   "start": 829.9784,
+   "sent": 837.2311,
+   "result": "idle",
+   "end": 853.235,
+   "finish": 855.2351
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/TG/output/.pi-sessions/2026-11-26T11-38-39-208Z_01a217a6-86e7-72c4-835a-cbc43b5a5dde.jsonl"
+ ]
+}

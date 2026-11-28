@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/HTN/07-report.json",
+ "t0": 1795683836.6718419,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8009,
+   "finish": 3.8953
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8964,
+   "ok": true,
+   "finish": 69.9145
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam-report — make the report",
+   "text": "/sam-report",
+   "start": 69.9156,
+   "sent": 71.518,
+   "result": "idle",
+   "end": 557.4057,
+   "finish": 559.4058
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ① Summary for a non-specialist colleague (with limits)",
+   "text": "Summarize this analysis in five sentences as if explaining it to a colleague with no medical background. Include what these results alone cannot tell us.",
+   "start": 559.4068,
+   "sent": 568.3919,
+   "result": "idle",
+   "end": 582.3937,
+   "finish": 584.3938
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/HTN/output/.pi-sessions/2026-11-26T09-04-59-230Z_01a21719-d75d-7109-a884-b4a5287ab5cd.jsonl"
+ ]
+}

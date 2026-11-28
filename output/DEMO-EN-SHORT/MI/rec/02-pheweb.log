@@ -1,0 +1,101 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo-en/MI $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo-en/MI $
+[    3.9] step 1 shell: $S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource
+----- after step 1 t=11.1
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/MI
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   11.1] step 2 prompt: Find angina/myocardial infarction summary statistics on KNIH PheWeb.
+----- after step 2 t=55.8
+  | sam_pheweb action="search" kind="sumstats" query="angina myocardial infarction"
+  | {
+  |  "ok": true,
+  |  "query": "angina myocardial infarction",
+  |  "server": "http://150.183.252.241:8082",
+  |  "n_hits": 2,
+  |  "hits": [
+  |   {
+  |    "tab": "KBA_187K",
+  |    "category": "Self-reported",
+  |    "phenotype": "Angina pectoris/Myocardial infarction",
+  | ... (27 more lines, ctrl+o to expand)
+  | Thinking...
+  | I found two sets of summary statistics for Angina pectoris/Myocardial infarction on KNIH PheWeb:
+  | 1. KBA_187K_MI
+  |     - Cohort: KBA_187K
+  |     - Sample Size: 173,178 (Cases: 4,026, Controls: 169,152)
+  |     - Category: Self-reported
+  | 2. KBA_HLA_APMI
+  |     - Cohort: KBA_HLA
+  |     - Sample Size: 80,920
+  |     - Category: Self-reported
+  | Which one would you like to download?
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/MI
+  |↑6.6k ↓347 R6.1k CH91.5% 10.5%/66k (auto)                                                                        sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   55.8] step 3 prompt: Download the KBA_187K_MI summary statistics from the KBA 187K cohort.
+----- approval dialog 'download from KNIH PheWeb' t=77.6
+  |     - Category: Self-reported
+  | 2. KBA_HLA_APMI
+  |     - Cohort: KBA_HLA
+  |     - Sample Size: 80,920
+  |     - Category: Self-reported
+  | Which one would you like to download?
+  | Download the KBA_187K_MI summary statistics from the KBA 187K cohort.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_MI"
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  | SAM: download from KNIH PheWeb?
+  | Angina pectoris/Myocardial infarction (KBA_187K)
+  | URL: http://150.183.252.241:8082/download/KBA_187K_MI
+  | size: 152 MB
+  | to: output/downloads/pheweb/phenocode-KBA_187K_MI.tsv.gz
+  | → Yes
+  |   No
+  | ↑↓ navigate  enter select  escape/ctrl+c cancel
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/MI
+  |↑13k ↓433 R6.1k CH0.0% 10.4%/66k (auto)                                                                          sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+----- after step 3 t=118.2
+  | Download the KBA_187K_MI summary statistics from the KBA 187K cohort.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_MI"
+  | {
+  |  "ok": true,
+  |  "step": "pheweb-download",
+  |  "key": "KBA_187K_MI",
+  |  "summary": {
+  |   "code": "KBA_187K_MI",
+  |   "phenotype": "Angina pectoris/Myocardial infarction",
+  |   "cohort": "KBA_187K",
+  |   "kind": "sumstats",
+  |   "n_gwas": 173178,
+  | ... (14 more lines, ctrl+o to expand)
+  | Thinking...
+  | The summary statistics for KBA_187K_MI (Angina pectoris/Myocardial infarction) have been successfully downloaded.
+  | - File: output/downloads/pheweb/phenocode-KBA_187K_MI.tsv.gz
+  | - Size: 152 MB
+  | - Cohort: KBA_187K (N = 173,178)
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/MI
+  |↑14k ↓575 R13k CH94.7% 11.1%/66k (auto)                                                                          sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+done: output/DEMO-EN-SHORT/MI/rec/02-pheweb.cast (119s)

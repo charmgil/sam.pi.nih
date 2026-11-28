@@ -5,6 +5,7 @@ SAM 하네스가 실제로 돌아가는 모습을 보여 줄 때 이 문서를 �
 같은 순서로 녹화한 영상 7편이 `output/DEMO - HDL/videos/`에 있습니다(4절).
 질병형(case/control) 형질과 질병 PRS 시연은 [DEMO2.md](DEMO2.md)(영상 6편, `output/DEMO - lowHDL/videos/`)를 보세요.
 형질별(당뇨병, 고혈압, 협심증·심근경색, 뇌졸중, LDL, 중성지방) 요약통계 시연은 [DEMO-TRAITS.md](DEMO-TRAITS.md)를 보세요.
+20–40초로 줄인 한국어·영어판은 [DEMO-SHORT.md](DEMO-SHORT.md), 녹화에서 드러난 모델 오류와 하네스 문제는 [DEMO-ISSUES.md](DEMO-ISSUES.md)에 있습니다.
 
 ## 1. 시작 전 준비 (5분)
 
@@ -89,6 +90,9 @@ $S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource
 | `sam-demo-HDL-06-safety.mp4` | 1:18 | 개인정보 모드, 입력 덮어쓰기 거절, 커널의 쓰기 차단, 개인 ID 요청 거절, 표본 중복 PRS-CS 거절 |
 | `sam-demo-HDL-07-report.mp4` | 0:42 | `/sam-report` 보고서, 실행 기록 기반 Methods 단락 |
 
+2026-11-26에 다시 확인하면서 3편(LDSC 절편·h² 해석 과장)과 7편(보고서 요약에서 경고 누락)의 모델 오류를 찾아
+두 영상의 마무리 화면을 고쳐 다시 렌더링했습니다([DEMO-ISSUES.md](DEMO-ISSUES.md) 3절 #1, #2, #4).
+
 화면 구성: 위쪽에 현재 질의, 오른쪽 위에 **실제 경과 시간**과 모델이 나옵니다. 도구가 실행 중일 때는 창 제목줄에 도구 이름과
 진행 단계(samkit 로그 기준)가 표시됩니다. 화면 변화 없이 기다리는 구간만 압축하고 `▶▶ 빨리 감기 ×N`으로 표시합니다.
 입력과 답변 스트리밍은 실제 속도이고, 승인 창은 실제 속도로 보여 줍니다.
@@ -119,4 +123,4 @@ $P demo/render.py "demo/scenarios/DEMO - HDL/02-gwas.json" "output/DEMO - HDL/re
   `start_step`은 영상이 시작할 단계(에이전트를 띄우는 셸 명령은 2편부터 잘라 냄), `tool_factor`는 도구 실행 구간을 얼마나 길게 보여 줄지입니다.
 - 렌더링 규칙: 화면 변화가 0.9초 이내로 이어지는 구간은 실제 속도, 변화 없는 대기는 로그 스케일로 압축, 도구 실행은 한 덩어리로 압축합니다.
   답변이 끝난 직후에는 읽을 시간(`hold`, 기본 5초)을 남기고, 제목·마무리 카드까지 합쳐 `--max`(기본 118초) 안에 맞춥니다.
-- 녹화 후에는 개인 단위 정보가 화면에 나오지 않았는지 확인하세요: `grep -c NIH14D output/DEMO*/rec/*.cast`(시험 데이터의 표본 ID 형식)가 모두 0이어야 합니다.
+- 녹화 후에는 개인 단위 정보가 화면에 나오지 않았는지 확인하세요: `grep -cE 'NIH1[0-9][0-9A-Z][0-9]{5,}' output/DEMO*/rec/*.cast`(시험 데이터의 표본 ID는 NIH16I·NIH17A·NIH18C 등 여러 접두어)가 모두 0이어야 합니다.

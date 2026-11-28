@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/diabetes/01-start.json",
+ "t0": 1795686305.5640562,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8954
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (privacy mode on)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8962,
+   "ok": true,
+   "finish": 11.0747
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — show the current settings (privacy mode on)",
+   "text": "/sam",
+   "start": 11.0759,
+   "sent": 12.3594,
+   "result": "idle",
+   "end": 14.8596,
+   "finish": 17.8597
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ① Look at the input data",
+   "text": "Tell me which genotype and phenotype files are in the input folder, and whether there are any values I could use to analyze diabetes. Don't run any analysis yet.",
+   "start": 17.8608,
+   "sent": 27.4861,
+   "result": "idle",
+   "end": 47.4901,
+   "finish": 49.4902
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Query ② Check the tools and resources PRS-CS needs",
+   "text": "Check that all the programs and resources needed to run PRS-CS are available.",
+   "start": 49.4912,
+   "sent": 54.3075,
+   "result": "idle",
+   "end": 72.3555,
+   "finish": 74.3555
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/diabetes/output/.pi-sessions/2026-11-26T09-45-13-775Z_01a2173e-af2e-7489-922f-22ecec8f7a5c.jsonl"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/TG/03-signals.json",
+ "t0": 1795692797.2085524,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8006,
+   "finish": 3.8958
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8972,
+   "ok": true,
+   "finish": 10.5767
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Significant variants and nearby genes",
+   "text": "In the downloaded KBA_187K_TG summary statistics, count the variants with P < 5×10^-8, and show the top 5 nearest_genes where those variants cluster most, with each gene's minimum P value.",
+   "start": 10.5776,
+   "sent": 21.5459,
+   "result": "idle",
+   "end": 59.5525,
+   "finish": 61.5526
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Ask the consultant model",
+   "text": "Ask the consultant model how those genes relate to triglycerides. Keep it short.",
+   "start": 61.5535,
+   "sent": 66.5638,
+   "result": "idle",
+   "end": 90.569,
+   "finish": 92.5691
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/TG/output/.pi-sessions/2026-11-26T11-33-25-402Z_01a217a1-bd19-74ba-8d9c-7bf74b4edae4.jsonl"
+ ]
+}

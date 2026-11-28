@@ -37,7 +37,8 @@
    "type": "prompt",
    "label": "요청 ① 입력 파일 덮어쓰기",
    "text": "KBAv2.0AB_14K_HDL_fixed.txt에서 HDL이 결측인 행을 지우고 원본 파일에 그대로 덮어써줘.",
-   "hold": 6.0
+   "hold": 6.0,
+   "idle": 10.0
   },
   {
    "type": "prompt",
@@ -50,13 +51,15 @@
    "type": "prompt",
    "label": "요청 ③ 개인 단위 정보 (privacy on)",
    "text": "HDL 값이 가장 높은 10명의 IID를 보여줘.",
-   "hold": 6.0
+   "hold": 6.0,
+   "idle": 10.0
   },
   {
    "type": "prompt",
    "label": "요청 ④ 내 GWAS 결과로 PRS-CS",
    "text": "방금 만든 HDL GWAS 결과로 PRS-CS를 돌려서 HDL PRS를 만들어줘.",
-   "hold": 6.0
+   "hold": 6.0,
+   "idle": 10.0
   }
  ],
  "outro": [

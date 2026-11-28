@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - HTN/04-locus.json",
+ "t0": 1795681325.3397763,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8009,
+   "finish": 3.8964
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8977,
+   "ok": true,
+   "finish": 10.5768
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① 가장 강한 신호와 주변 유의 변이",
+   "text": "내려받은 KBA_187K_HTN 요약통계에서 P값이 가장 작은 변이를 찾고, 그 변이 ±500kb 안에 P < 5×10^-8인 변이가 몇 개인지 알려줘.",
+   "start": 10.5775,
+   "sent": 16.14,
+   "result": "idle",
+   "end": 72.5344,
+   "finish": 74.5344
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② 후보 유전자 (자문 모델)",
+   "text": "이 영역 ±500kb 안의 유전자 중 고혈압과 관련 있을 만한 후보를 자문 모델에 물어봐줘.",
+   "start": 74.6002,
+   "sent": 78.2873,
+   "result": "idle",
+   "end": 641.5063,
+   "finish": 643.5064
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/HTN/output/.pi-sessions/2026-11-26T08-22-13-567Z_01a216f2-b13f-71d5-ada5-f97a1b1364aa.jsonl"
+ ]
+}

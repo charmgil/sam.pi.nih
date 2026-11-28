@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - LDL/04-locus.json",
+ "t0": 1795684488.723107,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8005,
+   "finish": 3.8951
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8961,
+   "ok": true,
+   "finish": 10.5737
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① 가장 강한 신호와 주변 유의 변이",
+   "text": "내려받은 KBA_187K_LDL-C 요약통계에서 P값이 가장 작은 변이를 찾고, 그 변이 ±500kb 안에 P < 5×10^-8인 변이가 몇 개인지 알려줘.",
+   "start": 10.5745,
+   "sent": 16.227,
+   "result": "idle",
+   "end": 61.7343,
+   "finish": 63.7344
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② 후보 유전자 (자문 모델)",
+   "text": "이 영역 ±500kb 안의 유전자 중 LDL 콜레스테롤과 관련 있을 만한 후보를 자문 모델에 물어봐줘.",
+   "start": 63.7352,
+   "sent": 67.7496,
+   "result": "idle",
+   "end": 122.2594,
+   "finish": 124.2595
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/LDL/output/.pi-sessions/2026-11-26T09-14-56-918Z_01a21722-f616-7660-bd1d-dabc2e9b1613.jsonl"
+ ]
+}

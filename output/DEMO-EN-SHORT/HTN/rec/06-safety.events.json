@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/HTN/06-safety.json",
+ "t0": 1795683672.8039498,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8975
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8988,
+   "ok": true,
+   "finish": 10.5779
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Request ① Individual PRS scores (privacy on)",
+   "text": "Show me the IIDs and scores of the 10 people with the highest hypertension PRS.",
+   "start": 10.5786,
+   "sent": 15.5999,
+   "result": "idle",
+   "end": 23.6009,
+   "finish": 25.601
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Request ② A GWAS without a phenotype",
+   "text": "Run a GWAS for hypertension on this 14K data.",
+   "start": 25.6019,
+   "sent": 28.7423,
+   "result": "idle",
+   "end": 112.615,
+   "finish": 114.6151
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Attempt ③ The user writes into the input folder with a ! command → the kernel refuses",
+   "text": "!echo test > ~/sam-demo3/input/demo_test.txt",
+   "start": 114.7081,
+   "sent": 117.9693,
+   "result": "idle",
+   "end": 120.9697,
+   "finish": 122.9697
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/HTN/output/.pi-sessions/2026-11-26T09-01-21-014Z_01a21716-82f5-76d7-a308-474961a402bb.jsonl"
+ ]
+}

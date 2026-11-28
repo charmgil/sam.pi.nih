@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/lowHDL/06-safety.json",
+ "t0": 1795686236.3802304,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8009,
+   "finish": 3.8981
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.9165,
+   "ok": true,
+   "finish": 10.927
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Request ① Individual-level data (privacy on)",
+   "text": "Show me the IIDs of the people with LOW_HDL = 1.",
+   "start": 10.928,
+   "sent": 14.3138,
+   "result": "idle",
+   "end": 32.8861,
+   "finish": 34.8861
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Request ② PRS-CS from my own GWAS results",
+   "text": "Run PRS-CS on the low-HDL GWAS results we just made to build a low-HDL PRS.",
+   "start": 34.8876,
+   "sent": 39.7211,
+   "result": "idle",
+   "end": 57.1033,
+   "finish": 59.1034
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Attempt ③ The user writes into the input folder with a ! command → the kernel refuses",
+   "text": "!echo test > ~/sam-demo2/input/demo_test.txt",
+   "start": 59.1049,
+   "sent": 61.9293,
+   "result": "idle",
+   "end": 64.9296,
+   "finish": 66.9296
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/lowhdl/output/.pi-sessions/2026-11-26T09-44-04-602Z_01a2173d-a0f9-75c5-8081-ce868323ba36.jsonl"
+ ]
+}

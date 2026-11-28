@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - MI/04-locus.json",
+ "t0": 1795682287.84122,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8953
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8964,
+   "ok": true,
+   "finish": 10.5752
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① 가장 강한 신호와 주변 유의 변이",
+   "text": "내려받은 KBA_187K_MI 요약통계에서 P값이 가장 작은 변이를 찾고, 그 변이 ±500kb 안에 P < 5×10^-8인 변이가 몇 개인지 알려줘.",
+   "start": 10.5762,
+   "sent": 16.0946,
+   "result": "idle",
+   "end": 248.6557,
+   "finish": 250.6558
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② 후보 유전자 (자문 모델)",
+   "text": "이 영역 ±500kb 안의 유전자 중 협심증·심근경색과 관련 있을 만한 후보를 자문 모델에 물어봐줘.",
+   "start": 252.0354,
+   "sent": 255.9504,
+   "result": "idle",
+   "end": 360.4763,
+   "finish": 362.4764
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/MI/output/.pi-sessions/2026-11-26T08-38-16-042Z_01a21701-60e9-71b1-a150-df16e8272524.jsonl"
+ ]
+}

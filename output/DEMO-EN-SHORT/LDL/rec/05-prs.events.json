@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/LDL/05-prs.json",
+ "t0": 1795691390.5358162,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8013,
+   "finish": 3.8959
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8968,
+   "ok": true,
+   "finish": 10.5765
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① PRS-CS (all chromosomes)",
+   "text": "Run PRS-CS on all chromosomes with the downloaded KBA_187K_LDL-C summary statistics to build an LDL cholesterol PRS. Use the EAS LD reference.",
+   "start": 10.5775,
+   "sent": 18.8988,
+   "result": "idle",
+   "end": 1049.6213,
+   "finish": 1051.6214
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② What this PRS can and cannot do",
+   "text": "In three sentences, tell me what I can and cannot do with only the data I have now (the 14K genotypes and this PRS).",
+   "start": 1051.6227,
+   "sent": 1058.8723,
+   "result": "idle",
+   "end": 1075.375,
+   "finish": 1077.3751
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/LDL/output/.pi-sessions/2026-11-26T11-09-58-863Z_01a2178c-46ce-71cc-bc87-54c3f545238a.jsonl"
+ ]
+}

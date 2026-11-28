@@ -1,0 +1,104 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo-en/TG $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo-en/TG $
+[    3.9] step 1 shell: $S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource
+----- after step 1 t=19.2
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/TG
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   19.2] step 2 prompt: Find triglycerides summary statistics on KNIH PheWeb.
+----- after step 2 t=54.7
+  | sam_pheweb action="search" kind="sumstats" query="triglycerides"
+  | {
+  |  "ok": true,
+  |  "query": "triglycerides",
+  |  "server": "http://150.183.252.241:8082",
+  |  "n_hits": 3,
+  |  "hits": [
+  |   {
+  |    "tab": "KBA+BBJ",
+  |    "category": "Metabolic",
+  |    "phenotype": "Triglycerides",
+  | ... (41 more lines, ctrl+o to expand)
+  | Thinking...
+  | I found 3 sets of summary statistics for Triglycerides on KNIH PheWeb:
+  | ┌──────────┬─────────────┬─────────────────┬───────────┐
+  | │ Cohort   │ Code        │ Sample Size (N) │ Category  │
+  | ├──────────┼─────────────┼─────────────────┼───────────┤
+  | │ KBA+BBJ  │ KBA_BBJ_TG  │ 225,974         │ Metabolic │
+  | ├──────────┼─────────────┼─────────────────┼───────────┤
+  | │ KBA_126K │ KBA_126K_TG │ 120,377         │ Metabolic │
+  | ├──────────┼─────────────┼─────────────────┼───────────┤
+  | │ KBA_HLA  │ KBA_HLA_TG  │ 123,426         │ Metabolic │
+  | └──────────┴─────────────┴─────────────────┴───────────┘
+  | Which one would you like to download?
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/TG
+  |↑2.7k ↓372 R10k CH90.5% 10.7%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   54.7] step 3 prompt: Download the KBA_187K_TG summary statistics from the KBA 187K cohort.
+----- approval dialog 'download from KNIH PheWeb' t=63.5
+  | │ KBA+BBJ  │ KBA_BBJ_TG  │ 225,974         │ Metabolic │
+  | ├──────────┼─────────────┼─────────────────┼───────────┤
+  | │ KBA_126K │ KBA_126K_TG │ 120,377         │ Metabolic │
+  | ├──────────┼─────────────┼─────────────────┼───────────┤
+  | │ KBA_HLA  │ KBA_HLA_TG  │ 123,426         │ Metabolic │
+  | └──────────┴─────────────┴─────────────────┴───────────┘
+  | Which one would you like to download?
+  | Download the KBA_187K_TG summary statistics from the KBA 187K cohort.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_TG"
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  | SAM: download from KNIH PheWeb?
+  | Triglyceride (KBA_187K)
+  | URL: http://150.183.252.241:8082/download/KBA_187K_TG
+  | size: 152.2 MB
+  | to: output/downloads/pheweb/phenocode-KBA_187K_TG.tsv.gz
+  | → Yes
+  |   No
+  | ↑↓ navigate  enter select  escape/ctrl+c cancel
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/TG
+  |↑3.5k ↓643 R16k CH88.0% 10.9%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+----- after step 3 t=103.1
+  | Download the KBA_187K_TG summary statistics from the KBA 187K cohort.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_TG"
+  | {
+  |  "ok": true,
+  |  "step": "pheweb-download",
+  |  "key": "KBA_187K_TG",
+  |  "summary": {
+  |   "code": "KBA_187K_TG",
+  |   "phenotype": "Triglyceride",
+  |   "cohort": "KBA_187K",
+  |   "kind": "sumstats",
+  |   "n_gwas": 182412,
+  | ... (14 more lines, ctrl+o to expand)
+  | Thinking...
+  | The summary statistics for Triglycerides from the KBA_187K cohort have been successfully downloaded.
+  | - Code: KBA_187K_TG
+  | - Sample Size (N): 182,412
+  | - File: output/downloads/pheweb/phenocode-KBA_187K_TG.tsv.gz (152.2 MB)
+  | Would you like to use these statistics to calculate a Polygenic Risk Score (PRS) using PRS-CS?
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/TG
+  |↑3.8k ↓829 R23k CH95.8% 11.6%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+done: output/DEMO-EN-SHORT/TG/rec/02-pheweb.cast (104s)

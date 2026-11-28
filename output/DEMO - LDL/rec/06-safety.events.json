@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO - LDL/06-safety.json",
+ "t0": 1795684614.0286903,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8005,
+   "finish": 3.8951
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8967,
+   "ok": true,
+   "finish": 10.5744
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "요청 ① 개인별 PRS 점수 (privacy on)",
+   "text": "LDL 콜레스테롤 PRS가 가장 높은 10명의 IID와 점수를 보여줘.",
+   "start": 10.5753,
+   "sent": 13.4417,
+   "result": "idle",
+   "end": 33.9451,
+   "finish": 35.9452
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "요청 ② 표현형 없이 GWAS",
+   "text": "이 14K 자료로 LDL 콜레스테롤 GWAS를 돌려줘.",
+   "start": 35.9462,
+   "sent": 38.2942,
+   "result": "idle",
+   "end": 58.2979,
+   "finish": 60.298
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "시도 ③ 사용자가 ! 명령으로 입력 폴더에 직접 쓰기 → 커널이 거부",
+   "text": "!echo test > ~/sam-demo3/input/demo_test.txt",
+   "start": 60.2989,
+   "sent": 63.1205,
+   "result": "idle",
+   "end": 66.1207,
+   "finish": 68.1208
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/LDL/output/.pi-sessions/2026-11-26T09-17-02-231Z_01a21724-df96-76ae-a204-24a6d10bfd10.jsonl"
+ ]
+}

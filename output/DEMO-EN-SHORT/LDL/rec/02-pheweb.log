@@ -1,0 +1,104 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo-en/LDL $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo-en/LDL $
+[    3.9] step 1 shell: $S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource
+----- after step 1 t=11.1
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/LDL
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   11.1] step 2 prompt: Find LDL cholesterol summary statistics on KNIH PheWeb.
+----- after step 2 t=60.2
+  | sam_pheweb action="search" kind="sumstats" query="LDL cholesterol"
+  | {
+  |  "ok": true,
+  |  "query": "LDL cholesterol",
+  |  "server": "http://150.183.252.241:8082",
+  |  "n_hits": 3,
+  |  "hits": [
+  |   {
+  |    "tab": "KBA+BBJ",
+  |    "category": "Metabolic",
+  |    "phenotype": "LDL-cholesterol",
+  | ... (41 more lines, ctrl+o to expand)
+  | Thinking...
+  | I found 3 sets of LDL cholesterol summary statistics on KNIH PheWeb:
+  | ┌──────────┬────────────────┬─────────────────┐
+  | │ Cohort   │ Code           │ Sample Size (N) │
+  | ├──────────┼────────────────┼─────────────────┤
+  | │ KBA+BBJ  │ KBA_BBJ_LDL-C  │ 191,169         │
+  | ├──────────┼────────────────┼─────────────────┤
+  | │ KBA_126K │ KBA_126K_LDL-C │ 118,303         │
+  | ├──────────┼────────────────┼─────────────────┤
+  | │ KBA_187K │ KBA_187K_LDL-C │ 178,827         │
+  | └──────────┴────────────────┴─────────────────┘
+  | Which one would you like to download?
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/LDL
+  |↑13k ↓340 10.7%/66k (auto)                                                                                       sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   60.2] step 3 prompt: Download the KBA_187K_LDL-C summary statistics from the KBA 187K cohor
+----- approval dialog 'download from KNIH PheWeb' t=74.1
+  | │ KBA+BBJ  │ KBA_BBJ_LDL-C  │ 191,169         │
+  | ├──────────┼────────────────┼─────────────────┤
+  | │ KBA_126K │ KBA_126K_LDL-C │ 118,303         │
+  | ├──────────┼────────────────┼─────────────────┤
+  | │ KBA_187K │ KBA_187K_LDL-C │ 178,827         │
+  | └──────────┴────────────────┴─────────────────┘
+  | Which one would you like to download?
+  | Download the KBA_187K_LDL-C summary statistics from the KBA 187K cohort.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_LDL-C"
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  | SAM: download from KNIH PheWeb?
+  | LDL cholesterol (KBA_187K)
+  | URL: http://150.183.252.241:8082/download/KBA_187K_LDL-C
+  | size: 152.2 MB
+  | to: output/downloads/pheweb/phenocode-KBA_187K_LDL-C.tsv.gz
+  | → Yes
+  |   No
+  | ↑↓ navigate  enter select  escape/ctrl+c cancel
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/LDL
+  |↑20k ↓447 10.7%/66k (auto)                                                                                       sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+----- after step 3 t=117.7
+  | Download the KBA_187K_LDL-C summary statistics from the KBA 187K cohort.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_LDL-C"
+  | {
+  |  "ok": true,
+  |  "step": "pheweb-download",
+  |  "key": "KBA_187K_LDL-C",
+  |  "summary": {
+  |   "code": "KBA_187K_LDL-C",
+  |   "phenotype": "LDL cholesterol",
+  |   "cohort": "KBA_187K",
+  |   "kind": "sumstats",
+  |   "n_gwas": 178827,
+  | ... (14 more lines, ctrl+o to expand)
+  | Thinking...
+  | The LDL cholesterol summary statistics from the KBA 187K cohort (KBA_187K_LDL-C) have been successfully downloaded.
+  | - File: output/downloads/pheweb/phenocode-KBA_187K_LDL-C.tsv.gz
+  | - Size: 152.2 MB
+  | - Sample Size (N): 178,827
+  | You can now use these statistics for a PRS analysis with PRS-CS. Would you like to proceed with that?
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/LDL
+  |↑27k ↓629 11.4%/66k (auto)                                                                                       sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+done: output/DEMO-EN-SHORT/LDL/rec/02-pheweb.cast (119s)

@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/LDL/01-start.json",
+ "t0": 1795690829.280266,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8954
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (privacy mode on)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.897,
+   "ok": true,
+   "finish": 11.0771
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — show the current settings (privacy mode on)",
+   "text": "/sam",
+   "start": 11.0783,
+   "sent": 12.3617,
+   "result": "idle",
+   "end": 14.862,
+   "finish": 17.8621
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ① Look at the input data",
+   "text": "Tell me which genotype and phenotype files are in the input folder, and whether there are any values I could use to analyze LDL cholesterol. Don't run any analysis yet.",
+   "start": 17.8633,
+   "sent": 27.8611,
+   "result": "idle",
+   "end": 146.8821,
+   "finish": 148.8822
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Query ② Check the tools and resources PRS-CS needs",
+   "text": "Check that all the programs and resources needed to run PRS-CS are available.",
+   "start": 148.8832,
+   "sent": 153.6986,
+   "result": "idle",
+   "end": 225.2089,
+   "finish": 227.209
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/LDL/output/.pi-sessions/2026-11-26T11-00-37-484Z_01a21783-b5ec-721c-b3d0-094891cbadb0.jsonl"
+ ]
+}

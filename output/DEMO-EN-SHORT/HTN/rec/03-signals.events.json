@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/HTN/03-signals.json",
+ "t0": 1795682095.2690947,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8951
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.896,
+   "ok": true,
+   "finish": 10.5741
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Significant variants and nearby genes",
+   "text": "In the downloaded KBA_187K_HTN summary statistics, count the variants with P < 5×10^-8, and show the top 5 nearest_genes where those variants cluster most, with each gene's minimum P value.",
+   "start": 10.5751,
+   "sent": 21.5818,
+   "result": "idle",
+   "end": 99.0955,
+   "finish": 101.0956
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Ask the consultant model",
+   "text": "Ask the consultant model how those genes relate to hypertension. Keep it short.",
+   "start": 101.0971,
+   "sent": 106.0576,
+   "result": "idle",
+   "end": 150.5658,
+   "finish": 152.5659
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/HTN/output/.pi-sessions/2026-11-26T08-35-03-480Z_01a216fe-70b7-752c-960b-cf276232aab5.jsonl"
+ ]
+}

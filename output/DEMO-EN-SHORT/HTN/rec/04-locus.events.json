@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/HTN/04-locus.json",
+ "t0": 1795682249.0356991,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8953
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8964,
+   "ok": true,
+   "finish": 10.5744
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① The strongest signal and nearby significant variants",
+   "text": "In the downloaded KBA_187K_HTN summary statistics, find the variant with the smallest P value and tell me how many variants with P < 5×10^-8 lie within ±500 kb of it.",
+   "start": 10.5757,
+   "sent": 20.4272,
+   "result": "idle",
+   "end": 171.461,
+   "finish": 173.4611
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Candidate genes (consultant model)",
+   "text": "Ask the consultant model which genes within ±500 kb of this variant are plausible candidates for hypertension.",
+   "start": 174.279,
+   "sent": 180.8163,
+   "result": "idle",
+   "end": 257.8313,
+   "finish": 259.8314
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/HTN/output/.pi-sessions/2026-11-26T08-37-37-230Z_01a21700-c94d-72cc-aeb1-0ccf7d84abbd.jsonl"
+ ]
+}

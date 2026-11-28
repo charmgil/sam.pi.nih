@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/stroke/02-pheweb.json",
+ "t0": 1795686314.8202155,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8954
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8964,
+   "ok": true,
+   "finish": 11.0749
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Find stroke on KNIH PheWeb",
+   "text": "Find stroke summary statistics on KNIH PheWeb.",
+   "start": 11.0756,
+   "sent": 14.1521,
+   "result": "idle",
+   "end": 56.8051,
+   "finish": 58.8052
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Download KBA_187K_CVA (approval required)",
+   "text": "Download the KBA_187K_CVA summary statistics from the KBA 187K cohort.",
+   "start": 58.8066,
+   "sent": 63.1398,
+   "result": "idle",
+   "end": 110.2514,
+   "finish": 112.2515
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/stroke/output/.pi-sessions/2026-11-26T09-45-23-023Z_01a2173e-d34e-7171-8944-dffb6041cd2d.jsonl"
+ ]
+}

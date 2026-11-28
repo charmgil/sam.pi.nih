@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/diabetes/07-report.json",
+ "t0": 1795686669.9664884,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8961
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8977,
+   "ok": true,
+   "finish": 10.5777
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam-report — make the report",
+   "text": "/sam-report",
+   "start": 10.5789,
+   "sent": 12.1811,
+   "result": "idle",
+   "end": 103.2009,
+   "finish": 105.201
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ① Summary for a non-specialist colleague (with limits)",
+   "text": "Summarize this analysis in five sentences as if explaining it to a colleague with no medical background. Include what these results alone cannot tell us.",
+   "start": 105.4468,
+   "sent": 114.4352,
+   "result": "idle",
+   "end": 147.9449,
+   "finish": 149.945
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/diabetes/output/.pi-sessions/2026-11-26T09-51-18-176Z_01a21744-3ea0-725e-83a3-960f1d44a31d.jsonl"
+ ]
+}

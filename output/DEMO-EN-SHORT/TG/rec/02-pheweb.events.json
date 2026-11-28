@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/TG/02-pheweb.json",
+ "t0": 1795692692.966322,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8011,
+   "finish": 3.8978
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8988,
+   "ok": true,
+   "finish": 19.2183
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Find triglycerides on KNIH PheWeb",
+   "text": "Find triglycerides summary statistics on KNIH PheWeb.",
+   "start": 19.219,
+   "sent": 22.6155,
+   "result": "idle",
+   "end": 52.6718,
+   "finish": 54.6719
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Download KBA_187K_TG (approval required)",
+   "text": "Download the KBA_187K_TG summary statistics from the KBA 187K cohort.",
+   "start": 54.6731,
+   "sent": 58.9621,
+   "result": "idle",
+   "end": 101.0745,
+   "finish": 103.0746
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/TG/output/.pi-sessions/2026-11-26T11-31-45-445Z_01a217a0-36a4-726f-bc2b-88a9aecda0ca.jsonl"
+ ]
+}

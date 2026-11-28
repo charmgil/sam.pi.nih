@@ -1,0 +1,103 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo3/stroke $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo3/stroke $
+[    3.9] step 1 shell: $S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource
+----- after step 1 t=12.6
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/stroke
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   12.6] step 2 command: /sam
+----- after step 2 t=19.4
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  | input:     /home/charmgil/sam-demo3/input
+  | resource:  /projects/NIH/sam.pi.nih/sam-data/resource
+  | output:    /home/charmgil/sam-demo3/stroke/output
+  | privacy:   on → on for ollama/sam-gemma4-31b
+  | approvals: ask
+  | consultant: ollama/sam-gemma4-31b
+  | read-only: kernel (Landlock) + command checks
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/stroke
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   19.4] step 3 prompt: 입력 폴더에 어떤 유전형 파일과 표현형 파일이 있는지, 그리고 뇌졸중 분석에 쓸 수 있는 값이 있는지 알려줘. 분석은 아직 하
+----- after step 3 t=40.6
+  | 입력 폴더에 어떤 유전형 파일과 표현형 파일이 있는지, 그리고 뇌졸중 분석에 쓸 수 있는 값이 있는지 알려줘. 분석은 아직 하지 마.
+  | sam_status
+  | {
+  |  "ok": true,
+  |  "samkit": "0.1.0",
+  |  "harness_home": "/projects/NIH/sam.pi.nih",
+  |  "input_dir": "/home/charmgil/sam-demo3/input",
+  |  "resource_dir": "/projects/NIH/sam.pi.nih/sam-data/resource",
+  |  "output_dir": "/home/charmgil/sam-demo3/stroke/output",
+  |  "build": "hg19",
+  |  "threads": 16,
+  |  "input": {
+  | ... (123 more lines, ctrl+o to expand)
+  | Thinking...
+  | 현재 입력 폴더(/home/charmgil/sam-demo3/input)의 상태는 다음과 같습니다.
+  | - 유전형 파일 (Genotypes):
+  |     - KBAv2.0AB_14K_COMMON (PLINK bfile 형식, 변이 수: 875,789개, 샘플 수: 14,490명)
+  | - 표현형 파일 (Phenotypes):
+  |     - 현재 SAM 시스템이 인식한 표현형 테이블이 없습니다 (tables: []).
+  | 뇌졸중(Stroke) 분석을 위해서는 뇌졸중 여부나 관련 수치가 포함된 표현형 파일(CSV 또는 TXT 형식)이 필요합니다. 입력 폴더에 제가 놓친 파
+  | 일이 있는지 확인해 보거나, 분석에 사용할 파일을 제공해 주시면 분석 설계를 도와드리겠습니다.
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/stroke
+  |↑7.4k ↓332 R6.1k CH82.0% 11.8%/66k (auto)                                                                        sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   40.6] step 4 prompt: PRS-CS를 돌리는 데 필요한 프로그램과 리소스가 다 있는지 확인해줘.
+----- after step 4 t=54.0
+  | sam_doctor steps=["prs"]
+  | {
+  |  "ok": true,
+  |  "steps": {
+  |   "prs": {
+  |    "ready": true,
+  |    "tools": {
+  |     "plink2": "PLINK v2.0.0-a.7.8 64-bit (19 Sep 2026)",
+  |     "python": "Python 3.12.16",
+  |     "prscs-python": "Python 3.10.22",
+  |     "prscs": "PRS-CS 1.1.0"
+  | ... (47 more lines, ctrl+o to expand)
+  | Thinking...
+  | PRS-CS 실행에 필요한 모든 프로그램과 리소스가 준비되어 있습니다.
+  | - 설치된 도구:
+  |     - plink2 (v2.0.0-a.7.8)
+  |     - python 및 prscs-python
+  |     - prscs (v1.1.0)
+  | - 확인된 리소스:
+  |     - LD 참조 패널: 1kg_eas (EAS 조상, 1-22번 염색체 전체 포함)
+  |     - dbSNP 맵: KBAv2.0AB_dbSNP155_HG19_rsID.txt (hg19)
+  | 이제 외부 GWAS 요약 통계량(Summary Statistics) 파일만 있다면 바로 PRS-CS 분석을 진행하실 수 있습니다.
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo3/stroke
+  |↑8.2k ↓667 R21k CH93.5% 12.9%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+done: output/DEMO - stroke/rec/01-start.cast (55s)

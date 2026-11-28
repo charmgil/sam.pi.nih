@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/MI/01-start.json",
+ "t0": 1795687129.6371408,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8015,
+   "finish": 3.9163
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (privacy mode on)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.9178,
+   "ok": true,
+   "finish": 11.4871
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — show the current settings (privacy mode on)",
+   "text": "/sam",
+   "start": 11.488,
+   "sent": 12.773,
+   "result": "idle",
+   "end": 15.2732,
+   "finish": 18.2733
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ① Look at the input data",
+   "text": "Tell me which genotype and phenotype files are in the input folder, and whether there are any values I could use to analyze angina/myocardial infarction. Don't run any analysis yet.",
+   "start": 18.2749,
+   "sent": 28.9941,
+   "result": "idle",
+   "end": 581.1197,
+   "finish": 583.12
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Query ② Check the tools and resources PRS-CS needs",
+   "text": "Check that all the programs and resources needed to run PRS-CS are available.",
+   "start": 583.7529,
+   "sent": 588.6773,
+   "result": "idle",
+   "end": 1326.594,
+   "finish": 1328.5941
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/MI/output/.pi-sessions/2026-11-26T09-58-58-124Z_01a2174b-434b-74b4-a87d-0f4d1f91a23c.jsonl"
+ ]
+}

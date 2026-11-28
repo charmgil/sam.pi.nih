@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/lowHDL/05-prs.json",
+ "t0": 1795677635.2014751,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8954
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8968,
+   "ok": true,
+   "finish": 10.5756
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Download from KNIH PheWeb (approval required)",
+   "text": "Download the KBA 187K diabetes summary statistics from KNIH PheWeb.",
+   "start": 10.5763,
+   "sent": 14.7729,
+   "result": "idle",
+   "end": 57.8909,
+   "finish": 59.891
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Diabetes PRS with PRS-CS (all chromosomes)",
+   "text": "Run PRS-CS on all chromosomes with the downloaded diabetes summary statistics to build a diabetes PRS. Use the EAS LD reference.",
+   "start": 59.892,
+   "sent": 67.5217,
+   "result": "idle",
+   "end": 861.8613,
+   "finish": 863.8614
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/lowhdl/output/.pi-sessions/2026-11-26T07-20-43-403Z_01a216ba-628b-758f-ab0a-acde764a4b27.jsonl"
+ ]
+}

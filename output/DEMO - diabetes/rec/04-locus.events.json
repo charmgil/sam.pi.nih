@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - diabetes/04-locus.json",
+ "t0": 1795680402.2908063,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8954
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8966,
+   "ok": true,
+   "finish": 10.5754
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① 가장 강한 신호와 주변 유의 변이",
+   "text": "내려받은 KBA_187K_DM 요약통계에서 P값이 가장 작은 변이를 찾고, 그 변이 ±500kb 안에 P < 5×10^-8인 변이가 몇 개인지 알려줘.",
+   "start": 10.5764,
+   "sent": 16.0928,
+   "result": "idle",
+   "end": 98.1106,
+   "finish": 100.1107
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② 후보 유전자 (자문 모델)",
+   "text": "이 영역 ±500kb 안의 유전자 중 당뇨병과 관련 있을 만한 후보를 자문 모델에 물어봐줘.",
+   "start": 100.1983,
+   "sent": 104.2272,
+   "result": "idle",
+   "end": 720.7701,
+   "finish": 722.7702
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/diabetes/output/.pi-sessions/2026-11-26T08-06-50-490Z_01a216e4-9b79-7727-9f21-f117d208088f.jsonl"
+ ]
+}

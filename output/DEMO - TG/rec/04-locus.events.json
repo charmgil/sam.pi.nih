@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - TG/04-locus.json",
+ "t0": 1795684835.3992088,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8006,
+   "finish": 3.8949
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.896,
+   "ok": true,
+   "finish": 10.5736
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "질의 ① 가장 강한 신호와 주변 유의 변이",
+   "text": "내려받은 KBA_187K_TG 요약통계에서 P값이 가장 작은 변이를 찾고, 그 변이 ±500kb 안에 P < 5×10^-8인 변이가 몇 개인지 알려줘.",
+   "start": 10.5743,
+   "sent": 16.0899,
+   "result": "idle",
+   "end": 196.3711,
+   "finish": 198.3712
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ② 후보 유전자 (자문 모델)",
+   "text": "이 영역 ±500kb 안의 유전자 중 중성지방과 관련 있을 만한 후보를 자문 모델에 물어봐줘.",
+   "start": 198.6548,
+   "sent": 202.3868,
+   "result": "idle",
+   "end": 262.3995,
+   "finish": 264.3996
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/TG/output/.pi-sessions/2026-11-26T09-20-43-596Z_01a21728-404b-762a-abaa-2a6b58c8daf1.jsonl"
+ ]
+}

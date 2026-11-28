@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO - MI/01-start.json",
+ "t0": 1795686841.0372262,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8958
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (개인정보 모드 켬)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8966,
+   "ok": true,
+   "finish": 11.0796
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — 현재 설정 보기 (개인정보 모드 on)",
+   "text": "/sam",
+   "start": 11.0805,
+   "sent": 12.3637,
+   "result": "idle",
+   "end": 14.8639,
+   "finish": 17.864
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ① 입력 데이터 둘러보기",
+   "text": "입력 폴더에 어떤 유전형 파일과 표현형 파일이 있는지, 그리고 협심증·심근경색 분석에 쓸 수 있는 값이 있는지 알려줘. 분석은 아직 하지 마.",
+   "start": 17.8653,
+   "sent": 23.3202,
+   "result": "idle",
+   "end": 60.334,
+   "finish": 62.3341
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "질의 ② PRS-CS에 필요한 도구·리소스 점검",
+   "text": "PRS-CS를 돌리는 데 필요한 프로그램과 리소스가 다 있는지 확인해줘.",
+   "start": 62.3349,
+   "sent": 65.2488,
+   "result": "idle",
+   "end": 82.2527,
+   "finish": 84.2528
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/MI/output/.pi-sessions/2026-11-26T09-54-09-283Z_01a21746-db02-75f2-9ab7-1478da3d0e1a.jsonl"
+ ]
+}

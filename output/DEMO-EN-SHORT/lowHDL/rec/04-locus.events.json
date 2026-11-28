@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/lowHDL/04-locus.json",
+ "t0": 1795677373.8378687,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8951
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8961,
+   "ok": true,
+   "finish": 19.3082
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① SuSiE fine-mapping + regional plot",
+   "text": "Fine-map the most significant locus with SuSiE, and also draw a regional plot that shows the credible sets.",
+   "start": 19.3092,
+   "sent": 25.8176,
+   "result": "idle",
+   "end": 223.8638,
+   "finish": 225.8639
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Ask the consultant model for candidate genes",
+   "text": "Ask the consultant model which genes within ±500 kb of this locus could lower HDL and so raise the risk of low HDL.",
+   "start": 225.865,
+   "sent": 232.9588,
+   "result": "idle",
+   "end": 257.962,
+   "finish": 259.9621
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/lowhdl/output/.pi-sessions/2026-11-26T07-16-26-833Z_01a216b6-7851-7062-9cd6-f1e8565c75b0.jsonl"
+ ]
+}

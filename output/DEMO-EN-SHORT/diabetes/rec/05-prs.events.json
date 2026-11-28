@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/diabetes/03-prs.json",
+ "t0": 1795679218.6465602,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8952
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8965,
+   "ok": true,
+   "finish": 24.4296
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① PRS-CS (all chromosomes)",
+   "text": "Run PRS-CS on all chromosomes with the downloaded KBA_187K_DM summary statistics to build a diabetes PRS. Use the EAS LD reference.",
+   "start": 24.4306,
+   "sent": 32.1967,
+   "result": "idle",
+   "end": 2468.9018,
+   "finish": 2470.9023
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② What this PRS can and cannot do",
+   "text": "Tell me in three sentences what I can and cannot do with this PRS right now.",
+   "start": 2471.1696,
+   "sent": 2476.1051,
+   "result": "idle",
+   "end": 2490.11,
+   "finish": 2492.1101
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/diabetes/output/.pi-sessions/2026-11-26T07-47-16-578Z_01a216d2-b1e2-7502-8a90-4fccc1d938b2.jsonl"
+ ]
+}

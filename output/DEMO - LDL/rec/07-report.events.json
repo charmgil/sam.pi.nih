@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO - LDL/07-report.json",
+ "t0": 1795684683.1958025,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8005,
+   "finish": 3.895
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8961,
+   "ok": true,
+   "finish": 10.5736
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam-report — 보고서 생성",
+   "text": "/sam-report",
+   "start": 10.5744,
+   "sent": 12.1762,
+   "result": "idle",
+   "end": 49.6968,
+   "finish": 51.6968
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ① 비전공 동료용 요약 (한계 포함)",
+   "text": "이번 분석을 의학 비전공 동료에게 설명하듯 다섯 문장으로 요약해줘. 이 결과만으로는 말할 수 없는 것도 넣어서.",
+   "start": 51.6978,
+   "sent": 56.0478,
+   "result": "idle",
+   "end": 75.0506,
+   "finish": 77.0506
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/LDL/output/.pi-sessions/2026-11-26T09-18-11-392Z_01a21725-edbf-7482-a97d-b6312d48248d.jsonl"
+ ]
+}

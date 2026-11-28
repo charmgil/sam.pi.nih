@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO - stroke/01-start.json",
+ "t0": 1795683569.7644405,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8955
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (개인정보 모드 켬)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8967,
+   "ok": true,
+   "finish": 12.5837
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — 현재 설정 보기 (개인정보 모드 on)",
+   "text": "/sam",
+   "start": 12.5849,
+   "sent": 13.8685,
+   "result": "idle",
+   "end": 16.3687,
+   "finish": 19.3688
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "질의 ① 입력 데이터 둘러보기",
+   "text": "입력 폴더에 어떤 유전형 파일과 표현형 파일이 있는지, 그리고 뇌졸중 분석에 쓸 수 있는 값이 있는지 알려줘. 분석은 아직 하지 마.",
+   "start": 19.3696,
+   "sent": 24.5959,
+   "result": "idle",
+   "end": 38.6014,
+   "finish": 40.6015
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "질의 ② PRS-CS에 필요한 도구·리소스 점검",
+   "text": "PRS-CS를 돌리는 데 필요한 프로그램과 리소스가 다 있는지 확인해줘.",
+   "start": 40.6026,
+   "sent": 43.5155,
+   "result": "idle",
+   "end": 52.0187,
+   "finish": 54.0188
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/stroke/output/.pi-sessions/2026-11-26T08-59-39-604Z_01a21714-f6d3-706c-aa28-67eca31a8cfb.jsonl"
+ ]
+}

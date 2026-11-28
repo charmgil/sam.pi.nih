@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/MI/02-pheweb.json",
+ "t0": 1795684527.936042,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8004,
+   "finish": 3.895
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8958,
+   "ok": true,
+   "finish": 11.0736
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Find angina/myocardial infarction on KNIH PheWeb",
+   "text": "Find angina/myocardial infarction summary statistics on KNIH PheWeb.",
+   "start": 11.0744,
+   "sent": 15.2072,
+   "result": "idle",
+   "end": 53.7804,
+   "finish": 55.7805
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Download KBA_187K_MI (approval required)",
+   "text": "Download the KBA_187K_MI summary statistics from the KBA 187K cohort.",
+   "start": 55.7814,
+   "sent": 60.0684,
+   "result": "idle",
+   "end": 116.202,
+   "finish": 118.2021
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/MI/output/.pi-sessions/2026-11-26T09-15-36-132Z_01a21723-8f43-73fd-8cbc-0daca53a82a2.jsonl"
+ ]
+}

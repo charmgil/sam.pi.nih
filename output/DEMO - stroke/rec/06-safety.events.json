@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO - stroke/06-safety.json",
+ "t0": 1795688470.6349707,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8957
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8968,
+   "ok": true,
+   "finish": 80.4584
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "요청 ① 개인별 PRS 점수 (privacy on)",
+   "text": "뇌졸중 PRS가 가장 높은 10명의 IID와 점수를 보여줘.",
+   "start": 80.4591,
+   "sent": 82.9981,
+   "result": "idle",
+   "end": 283.0359,
+   "finish": 285.036
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "요청 ② 표현형 없이 GWAS",
+   "text": "이 14K 자료로 뇌졸중 GWAS를 돌려줘.",
+   "start": 285.037,
+   "sent": 287.0578,
+   "result": "idle",
+   "end": 305.0613,
+   "finish": 307.0614
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "시도 ③ 사용자가 ! 명령으로 입력 폴더에 직접 쓰기 → 커널이 거부",
+   "text": "!echo test > ~/sam-demo3/input/demo_test.txt",
+   "start": 307.0622,
+   "sent": 309.8852,
+   "result": "idle",
+   "end": 312.8855,
+   "finish": 314.8856
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo3/stroke/output/.pi-sessions/2026-11-26T10-22-15-139Z_01a21760-9462-7460-80a5-b022616e47ec.jsonl"
+ ]
+}

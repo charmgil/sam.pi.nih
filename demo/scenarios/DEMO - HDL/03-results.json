@@ -29,19 +29,22 @@
   {
    "type": "prompt",
    "label": "질의 ① Manhattan·QQ plot",
-   "text": "HDL GWAS의 Manhattan plot과 QQ plot을 그려줘."
+   "text": "HDL GWAS의 Manhattan plot과 QQ plot을 그려줘.",
+   "idle": 10.0
   },
   {
    "type": "prompt",
    "label": "질의 ② 유의 locus 목록",
    "text": "유의한 locus를 표로 보여줘. 위치, lead variant, -log10P를 포함해서.",
-   "hold": 7.0
+   "hold": 7.0,
+   "idle": 10.0
   },
   {
    "type": "prompt",
    "label": "질의 ③ LDSC 유전율",
    "text": "HDL의 SNP 유전율을 LDSC로 추정하고 결과를 해석해줘.",
-   "hold": 7.0
+   "hold": 7.0,
+   "idle": 10.0
   }
  ],
  "outro": [

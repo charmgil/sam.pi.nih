@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/HTN/01-start.json",
+ "t0": 1795681741.5856967,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8011,
+   "finish": 3.8957
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (privacy mode on)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8966,
+   "ok": true,
+   "finish": 23.1233
+  },
+  {
+   "i": 2,
+   "type": "command",
+   "label": "/sam — show the current settings (privacy mode on)",
+   "text": "/sam",
+   "start": 23.1246,
+   "sent": 24.408,
+   "result": "idle",
+   "end": 26.9082,
+   "finish": 29.9083
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ① Look at the input data",
+   "text": "Tell me which genotype and phenotype files are in the input folder, and whether there are any values I could use to analyze hypertension. Don't run any analysis yet.",
+   "start": 29.9093,
+   "sent": 39.718,
+   "result": "idle",
+   "end": 230.7543,
+   "finish": 232.7544
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "Query ② Check the tools and resources PRS-CS needs",
+   "text": "Check that all the programs and resources needed to run PRS-CS are available.",
+   "start": 232.7552,
+   "sent": 237.574,
+   "result": "idle",
+   "end": 247.576,
+   "finish": 249.5761
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/HTN/output/.pi-sessions/2026-11-26T08-29-14-906Z_01a216f9-1f19-7259-a4d9-b91981237bb9.jsonl"
+ ]
+}

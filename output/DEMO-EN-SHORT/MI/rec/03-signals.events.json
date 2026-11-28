@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/MI/03-signals.json",
+ "t0": 1795684647.1840084,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8008,
+   "finish": 3.8954
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8969,
+   "ok": true,
+   "finish": 10.5744
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Significant variants and nearby genes",
+   "text": "In the downloaded KBA_187K_MI summary statistics, count the variants with P < 5×10^-8, and show the top 5 nearest_genes where those variants cluster most, with each gene's minimum P value.",
+   "start": 10.5752,
+   "sent": 21.5358,
+   "result": "idle",
+   "end": 88.7989,
+   "finish": 90.799
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Ask the consultant model",
+   "text": "Ask the consultant model how those genes relate to angina/myocardial infarction. Keep it short.",
+   "start": 90.8002,
+   "sent": 96.5444,
+   "result": "idle",
+   "end": 129.0501,
+   "finish": 131.0502
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/MI/output/.pi-sessions/2026-11-26T09-17-35-400Z_01a21725-6128-7514-a8c0-40f249e1c7c4.jsonl"
+ ]
+}

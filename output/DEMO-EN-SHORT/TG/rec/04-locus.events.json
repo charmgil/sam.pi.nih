@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/TG/04-locus.json",
+ "t0": 1795692890.8587964,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8955
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.897,
+   "ok": true,
+   "finish": 11.1835
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① The strongest signal and nearby significant variants",
+   "text": "In the downloaded KBA_187K_TG summary statistics, find the variant with the smallest P value and tell me how many variants with P < 5×10^-8 lie within ±500 kb of it.",
+   "start": 11.1844,
+   "sent": 20.9917,
+   "result": "idle",
+   "end": 119.1816,
+   "finish": 121.1817
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Candidate genes (consultant model)",
+   "text": "Ask the consultant model which genes within ±500 kb of this variant are plausible candidates for triglycerides.",
+   "start": 121.1829,
+   "sent": 127.7678,
+   "result": "idle",
+   "end": 210.8115,
+   "finish": 212.8116
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/TG/output/.pi-sessions/2026-11-26T11-34-59-829Z_01a217a3-2df5-7198-980a-48ba4387283d.jsonl"
+ ]
+}

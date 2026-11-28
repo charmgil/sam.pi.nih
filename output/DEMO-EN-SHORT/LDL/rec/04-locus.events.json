@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/LDL/04-locus.json",
+ "t0": 1795691268.7209492,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8005,
+   "finish": 3.8954
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8966,
+   "ok": true,
+   "finish": 10.5777
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① The strongest signal and nearby significant variants",
+   "text": "In the downloaded KBA_187K_LDL-C summary statistics, find the variant with the smallest P value and tell me how many variants with P < 5×10^-8 lie within ±500 kb of it.",
+   "start": 10.5787,
+   "sent": 20.5215,
+   "result": "idle",
+   "end": 53.0271,
+   "finish": 55.0271
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Candidate genes (consultant model)",
+   "text": "Ask the consultant model which genes within ±500 kb of this variant are plausible candidates for LDL cholesterol.",
+   "start": 55.0282,
+   "sent": 61.7595,
+   "result": "idle",
+   "end": 118.7694,
+   "finish": 120.7695
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/LDL/output/.pi-sessions/2026-11-26T11-07-56-931Z_01a2178a-6a82-708f-b05f-16cac89f0171.jsonl"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/LDL/03-signals.json",
+ "t0": 1795691176.335256,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8005,
+   "finish": 3.895
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8964,
+   "ok": true,
+   "finish": 10.5744
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Significant variants and nearby genes",
+   "text": "In the downloaded KBA_187K_LDL-C summary statistics, count the variants with P < 5×10^-8, and show the top 5 nearest_genes where those variants cluster most, with each gene's minimum P value.",
+   "start": 10.5753,
+   "sent": 21.672,
+   "result": "idle",
+   "end": 52.1773,
+   "finish": 54.1774
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Ask the consultant model",
+   "text": "Ask the consultant model how those genes relate to LDL cholesterol. Keep it short.",
+   "start": 54.1784,
+   "sent": 59.3326,
+   "result": "idle",
+   "end": 89.3392,
+   "finish": 91.3393
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/LDL/output/.pi-sessions/2026-11-26T11-06-24-533Z_01a21789-0194-7264-ba84-5f762a937a5c.jsonl"
+ ]
+}

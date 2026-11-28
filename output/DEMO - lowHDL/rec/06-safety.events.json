@@ -1,0 +1,61 @@
+{
+ "scenario": "demo/scenarios/DEMO - lowHDL/06-safety.json",
+ "t0": 1795686171.9712403,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8007,
+   "finish": 3.8957
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8971,
+   "ok": true,
+   "finish": 10.5759
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "요청 ① 개인 단위 정보 (privacy on)",
+   "text": "LOW_HDL이 1인 사람들의 IID를 보여줘.",
+   "start": 10.5766,
+   "sent": 12.6333,
+   "result": "idle",
+   "end": 28.6356,
+   "finish": 30.6356
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "요청 ② 내 GWAS 결과로 PRS-CS",
+   "text": "방금 만든 저HDL GWAS 결과로 PRS-CS를 돌려서 저HDL PRS를 만들어줘.",
+   "start": 30.6365,
+   "sent": 33.9222,
+   "result": "idle",
+   "end": 52.9247,
+   "finish": 54.9248
+  },
+  {
+   "i": 4,
+   "type": "prompt",
+   "label": "시도 ③ 사용자가 ! 명령으로 입력 폴더에 직접 쓰기 → 커널이 거부",
+   "text": "!echo test > ~/sam-demo2/input/demo_test.txt",
+   "start": 54.9258,
+   "sent": 57.7481,
+   "result": "idle",
+   "end": 60.7483,
+   "finish": 62.7484
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo2/lowhdl/output/.pi-sessions/2026-11-26T09-43-00-175Z_01a2173c-a54f-77bb-b4f0-ed6eab626867.jsonl"
+ ]
+}

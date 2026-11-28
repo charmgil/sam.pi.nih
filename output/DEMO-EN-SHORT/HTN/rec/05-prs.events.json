@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/HTN/05-prs.json",
+ "t0": 1795682513.3692257,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.8009,
+   "finish": 3.896
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.897,
+   "ok": true,
+   "finish": 19.0131
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① PRS-CS (all chromosomes)",
+   "text": "Run PRS-CS on all chromosomes with the downloaded KBA_187K_HTN summary statistics to build a hypertension PRS. Use the EAS LD reference.",
+   "start": 19.0138,
+   "sent": 27.0091,
+   "result": "idle",
+   "end": 1131.3791,
+   "finish": 1133.3796
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② What this PRS can and cannot do",
+   "text": "In three sentences, tell me what I can and cannot do with only the data I have now (the 14K genotypes and this PRS).",
+   "start": 1133.5976,
+   "sent": 1140.8442,
+   "result": "idle",
+   "end": 1155.8467,
+   "finish": 1157.8467
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/HTN/output/.pi-sessions/2026-11-26T08-42-10-015Z_01a21704-f2de-76f4-8e37-235e3e555beb.jsonl"
+ ]
+}

@@ -1,0 +1,107 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo-en/lowhdl $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo-en/lowhdl $
+[    3.9] step 1 shell: $S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource
+----- after step 1 t=10.6
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/lowhdl
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   10.6] step 2 prompt: Download the KBA 187K diabetes summary statistics from KNIH PheWeb.
+----- approval dialog 'download from KNIH PheWeb' t=23.3
+  | {
+  |  "ok": true,
+  |  "query": "diabetes",
+  |  "server": "http://150.183.252.241:8082",
+  |  "n_hits": 4,
+  |  "hits": [
+  |   {
+  |    "tab": "KBA_126K",
+  |    "category": "Self-reported",
+  |    "phenotype": "Type 2 diabetes",
+  | ... (55 more lines, ctrl+o to expand)
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_DM"
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  | SAM: download from KNIH PheWeb?
+  | Diabetes mellitus (KBA_187K)
+  | URL: http://150.183.252.241:8082/download/KBA_187K_DM
+  | size: 150.2 MB
+  | to: output/downloads/pheweb/phenocode-KBA_187K_DM.tsv.gz
+  | → Yes
+  |   No
+  | ↑↓ navigate  enter select  escape/ctrl+c cancel
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/lowhdl
+  |↑6.9k ↓244 R6.2k CH88.3% 10.8%/66k (auto)                                                                        sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+----- after step 2 t=59.9
+  |    "phenotype": "Type 2 diabetes",
+  | ... (55 more lines, ctrl+o to expand)
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_DM"
+  | {
+  |  "ok": true,
+  |  "step": "pheweb-download",
+  |  "key": "KBA_187K_DM",
+  |  "summary": {
+  |   "code": "KBA_187K_DM",
+  |   "phenotype": "Diabetes mellitus",
+  |   "cohort": "KBA_187K",
+  |   "kind": "sumstats",
+  |   "n_gwas": 177843,
+  | ... (14 more lines, ctrl+o to expand)
+  | Thinking...
+  | The KBA 187K diabetes summary statistics have been successfully downloaded.
+  | - Phenotype: Diabetes mellitus
+  | - Cohort: KBA_187K
+  | - Sample Size: 177,843
+  | - File: output/downloads/pheweb/phenocode-KBA_187K_DM.tsv.gz (150.2 MB)
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/lowhdl
+  |↑7.2k ↓380 R13k CH96.2% 11.5%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   59.9] step 3 prompt: Run PRS-CS on all chromosomes with the downloaded diabetes summary sta
+----- after step 3 t=863.9
+  |   "name": "diabetes_prs_kba187k",
+  |   "sumstats": {
+  |    "format": "pheweb",
+  |    "n_rows": 9997180,
+  |    "n_usable_rsid": 8626474,
+  | ... (90 more lines, ctrl+o to expand)
+  | Thinking...
+  | The PRS-CS process for diabetes was completed successfully for all 22 autosomes using the EAS LD reference.
+  | Analysis Summary:
+  | - External GWAS: KBA_187K Diabetes mellitus (N = 177,843)
+  | - Target Genotypes: KBAv2.0AB_14K_COMMON (N = 14,490)
+  | - Match Rate: 100% (201,669 variants used for scoring)
+  | - Scores Distribution:
+  |     - Mean: 0.1066
+  |     - SD: 0.1215
+  |     - Median: 0.1039
+  |     - IQR: [0.0229, 0.1865]
+  | Outputs:
+  | - Weights: output/prs/diabetes_prs_kba187k/weights.tsv.gz
+  | - Scores: output/prs/diabetes_prs_kba187k/score.sscore
+  | Warning:
+  | The tool warns that if the target samples (KBAv2.0AB_14K) were part of the discovery GWAS (KBA_187K), the resulting PRS performance
+  | will be inflated. Please confirm the independence of the cohorts before using these scores for predictive evaluation.
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/lowhdl
+  |↑12k ↓1.5k R37k CH90.7% 17.5%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+done: output/DEMO-EN-SHORT/lowHDL/rec/05-prs.cast (866s)

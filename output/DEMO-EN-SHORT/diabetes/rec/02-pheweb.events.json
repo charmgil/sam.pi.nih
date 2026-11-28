@@ -1,0 +1,50 @@
+{
+ "scenario": "demo/scenarios/DEMO-EN-SHORT/diabetes/01-pheweb.json",
+ "t0": 1795679004.6885035,
+ "cols": 136,
+ "rows": 36,
+ "steps": [
+  {
+   "i": 0,
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "start": 1.801,
+   "finish": 3.8959
+  },
+  {
+   "i": 1,
+   "type": "shell",
+   "label": "Start the agent (privacy mode on)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "start": 3.8967,
+   "ok": true,
+   "finish": 11.0756
+  },
+  {
+   "i": 2,
+   "type": "prompt",
+   "label": "Query ① Find diabetes on KNIH PheWeb",
+   "text": "Find diabetes summary statistics on KNIH PheWeb.",
+   "start": 11.0763,
+   "sent": 14.2443,
+   "result": "idle",
+   "end": 34.7816,
+   "finish": 36.7817
+  },
+  {
+   "i": 3,
+   "type": "prompt",
+   "label": "Query ② Download KBA_187K_DM (approval required)",
+   "text": "Download the KBA_187K_DM summary statistics from the KBA 187K cohort.",
+   "start": 36.7829,
+   "sent": 41.0702,
+   "result": "idle",
+   "end": 73.6768,
+   "finish": 75.6769
+  }
+ ],
+ "sessions": [
+  "/home/charmgil/sam-demo-en/diabetes/output/.pi-sessions/2026-11-26T07-43-32-890Z_01a216cf-481a-74cc-ab02-133675c0deda.jsonl"
+ ]
+}

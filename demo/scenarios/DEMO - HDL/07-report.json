@@ -30,13 +30,15 @@
    "type": "command",
    "label": "/sam-report — 보고서 작성",
    "text": "/sam-report",
-   "hold": 7.0
+   "hold": 7.0,
+   "idle": 10.0
   },
   {
    "type": "prompt",
    "label": "질의 ② Methods 단락 초안",
    "text": "논문 Methods에 넣을 GWAS·LDSC·fine-mapping 방법 단락을 영어로 짧게 써줘. 프로그램 버전과 설정은 실행 기록에서 가져와.",
-   "hold": 9.0
+   "hold": 9.0,
+   "idle": 10.0
   }
  ],
  "outro": [

@@ -1,0 +1,104 @@
+[    1.8] step 0 shell: S=/projects/NIH/sam.pi.nih
+----- after step 0 t=3.9
+  |~/sam-demo-en/stroke $ S=/projects/NIH/sam.pi.nih
+  |~/sam-demo-en/stroke $
+[    3.9] step 1 shell: $S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource
+----- after step 1 t=11.1
+  | ▀▀█  v1.4.0
+  | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+  | Press ctrl+o to show full startup help and loaded resources.
+  | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+  |[Skills]
+  |  sam-gwas, sam-post-gwas, sam-prs, sam-setup
+  |[Prompts]
+  |  /gwas, /locus, /post-gwas, /prs, /sam-report
+  |[Extensions]
+  |  sam
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/stroke
+  |0.0%/66k (auto)                                                                                                  sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   11.1] step 2 prompt: Find stroke summary statistics on KNIH PheWeb.
+----- after step 2 t=58.8
+  | sam_pheweb action="search" kind="sumstats" query="stroke"
+  | {
+  |  "ok": true,
+  |  "query": "stroke",
+  |  "server": "http://150.183.252.241:8082",
+  |  "n_hits": 3,
+  |  "hits": [
+  |   {
+  |    "tab": "KBA_187K",
+  |    "category": "Self-reported",
+  |    "phenotype": "Stroke",
+  | ... (41 more lines, ctrl+o to expand)
+  | Thinking...
+  | I found 3 sets of stroke summary statistics on KNIH PheWeb:
+  | ┌─────────────────┬──────────┬──────────────┬─────────┬───────┐
+  | │ Phenotype       │ Cohort   │ Code         │ GWAS N  │ Cases │
+  | ├─────────────────┼──────────┼──────────────┼─────────┼───────┤
+  | │ Stroke          │ KBA_187K │ KBA_187K_CVA │ 175,088 │ 2,484 │
+  | ├─────────────────┼──────────┼──────────────┼─────────┼───────┤
+  | │ Ischemic stroke │ KBA_HLA  │ KBA_HLA_IS   │ 74,496  │ -     │
+  | ├─────────────────┼──────────┼──────────────┼─────────┼───────┤
+  | │ Stroke          │ KBA_HLA  │ KBA_HLA_Stk  │ 80,193  │ -     │
+  | └─────────────────┴──────────┴──────────────┴─────────┴───────┘
+  | Which one would you like to download?
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/stroke
+  |↑7.2k ↓379 R5.6k CH0.0% 10.7%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+[   58.8] step 3 prompt: Download the KBA_187K_CVA summary statistics from the KBA 187K cohort.
+----- approval dialog 'download from KNIH PheWeb' t=67.1
+  | │ Stroke          │ KBA_187K │ KBA_187K_CVA │ 175,088 │ 2,484 │
+  | ├─────────────────┼──────────┼──────────────┼─────────┼───────┤
+  | │ Ischemic stroke │ KBA_HLA  │ KBA_HLA_IS   │ 74,496  │ -     │
+  | ├─────────────────┼──────────┼──────────────┼─────────┼───────┤
+  | │ Stroke          │ KBA_HLA  │ KBA_HLA_Stk  │ 80,193  │ -     │
+  | └─────────────────┴──────────┴──────────────┴─────────┴───────┘
+  | Which one would you like to download?
+  | Download the KBA_187K_CVA summary statistics from the KBA 187K cohort.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_CVA"
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  | SAM: download from KNIH PheWeb?
+  | Stroke (KBA_187K)
+  | URL: http://150.183.252.241:8082/download/KBA_187K_CVA
+  | size: 151.2 MB
+  | to: output/downloads/pheweb/phenocode-KBA_187K_CVA.tsv.gz
+  | → Yes
+  |   No
+  | ↑↓ navigate  enter select  escape/ctrl+c cancel
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/stroke
+  |↑9.4k ↓469 R10k CH68.2% 10.6%/66k (auto)                                                                         sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+----- after step 3 t=112.3
+  | Download the KBA_187K_CVA summary statistics from the KBA 187K cohort.
+  | Thinking...
+  | sam_pheweb action="download" code="KBA_187K_CVA"
+  | {
+  |  "ok": true,
+  |  "step": "pheweb-download",
+  |  "key": "KBA_187K_CVA",
+  |  "summary": {
+  |   "code": "KBA_187K_CVA",
+  |   "phenotype": "Stroke",
+  |   "cohort": "KBA_187K",
+  |   "kind": "sumstats",
+  |   "n_gwas": 175088,
+  | ... (14 more lines, ctrl+o to expand)
+  | Thinking...
+  | The summary statistics for Stroke (KBA_187K_CVA) from the KBA 187K cohort have been downloaded successfully.
+  | - File: output/downloads/pheweb/phenocode-KBA_187K_CVA.tsv.gz
+  | - Size: 151.2 MB
+  | You can now use this file to calculate Polygenic Risk Scores (PRS) using the sam_prs tool (e.g., with method='prscs'). Let me know if
+  | you would like to proceed!
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  |~/sam-demo-en/stroke
+  |↑17k ↓707 R10k CH0.0% 11.4%/66k (auto)                                                                           sam-gemma4-31b • medium
+  |SAM ▸ input │ privacy on
+done: output/DEMO-EN-SHORT/stroke/rec/02-pheweb.cast (113s)
