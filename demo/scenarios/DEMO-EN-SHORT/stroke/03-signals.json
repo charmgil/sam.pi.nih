@@ -1,0 +1,57 @@
+{
+ "title": "3. Look at the main signals",
+ "subtitle": "Count the genes where significant variants cluster in the downloaded summary statistics, and ask the consultant model how they relate to stroke",
+ "cwd": "~/sam-demo-en/stroke",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo-en/stroke — bash / sam agent (pi)",
+ "lang": "en",
+ "setup_lines": [
+  "Model: Gemma 4 31B (Q4_K_M, local Ollama) · benchmark Track A 0.99 ± 0.01 (5 repeats, the most stable top model)",
+  "Trait: Stroke — KNIH PheWeb KBA_187K_CVA (self-reported stroke, 2,484 cases / 172,604 controls)",
+  "Input: KBA 14K genotypes only (14,490 people × 875,789 variants), no individual phenotypes · input folder read-only at the kernel level · privacy mode on"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "Query ① Significant variants and nearby genes",
+   "timeout": 1200,
+   "idle": 10.0,
+   "hold": 9.0,
+   "text": "In the downloaded KBA_187K_CVA summary statistics, count the variants with P < 5×10^-8, and show the top 5 nearest_genes where those variants cluster most, with each gene's minimum P value."
+  },
+  {
+   "type": "prompt",
+   "label": "Query ② Ask the consultant model",
+   "timeout": 900,
+   "hold": 9.0,
+   "text": "Ask the consultant model how those genes relate to stroke. Keep it short.",
+   "idle": 10.0
+  }
+ ],
+ "count": 7,
+ "index": 3,
+ "next": "4. A closer look at the strongest signal",
+ "outro_short": [
+  "The count (3 significant variants: RNF213 5.3×10^-12, NPTX1 3.5×10^-9, CDYL 3.4×10^-8) matches the file; ordering by P makes sense since each gene has one variant.",
+  "'NPTX1 and CDYL are established East Asian stroke loci' is unverified: the NPTX1 variant is 80 kb from the RNF213 one (likely the same signal), and the CDYL variant (af 2%) barely passes the threshold."
+ ]
+}

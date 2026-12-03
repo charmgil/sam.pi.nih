@@ -1,0 +1,63 @@
+{
+ "title": "5. 중성지방 PRS 만들기",
+ "subtitle": "요약통계와 EAS LD 참조로 PRS-CS를 전체 염색체에 돌려 14K의 중성지방 다유전자 점수를 만듭니다",
+ "cwd": "~/sam-demo3/TG",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo3/TG — bash / sam agent (pi)",
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "형질: 중성지방 — KNIH PheWeb KBA_187K_TG (혈중 중성지방(연속값), N = 182,412)",
+  "입력: KBA 14K 유전형만 (14,490명 × 875,789 변이), 개인 표현형 없음 · 입력 폴더는 커널 수준 읽기 전용 · 개인정보 모드 켬"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ① PRS-CS (전체 염색체)",
+   "timeout": 3600,
+   "idle": 10.0,
+   "hold": 9.0,
+   "text": "내려받은 KBA_187K_TG 요약통계로 PRS-CS를 전체 염색체에 돌려서 중성지방 PRS를 만들어줘. LD 참조는 EAS로."
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ② 이 PRS로 할 수 있는 것과 없는 것",
+   "timeout": 600,
+   "hold": 10.0,
+   "text": "지금 이 자료(14K 유전형과 이 PRS)만으로 할 수 있는 것과 할 수 없는 것을 세 문장으로 알려줘.",
+   "idle": 10.0
+  }
+ ],
+ "count": 7,
+ "outro": [
+  "PRS-CS는 22개 염색체를 8개씩 동시에 돌려 약 6분 걸렸습니다. LD 참조(HapMap3)와 14K에 함께 있는 약 20만 변이만 쓰므로 매칭률이 100%로 나옵니다.",
+  "점수 분포(평균 -0.075, SD 0.316)는 도구 결과와 같습니다. 개인별 점수는 output/prs/ 아래에만 있고 모델에는 요약만 갑니다. 표본 중복 경고도 전달했습니다.",
+  "'기존 표현형과 결합해 중성지방 수치와의 상관을 분석할 수 있다'는 틀린 답입니다. 이 입력에는 중성지방 값이 없고, 하네스에 PRS 평가 도구도 아직 없습니다.",
+  "2·3번(표현형 없이는 GWAS·fine-mapping 불가, 개인정보 모드에서 개인 점수 열람 불가)은 정확합니다."
+ ],
+ "index": 5,
+ "tool_factor": 3.0,
+ "outro_short": [
+  "PRS-CS(22개 염색체를 8개씩 동시, 약 6분): 평균 -0.075, SD 0.316. 표본 중복 경고를 전달했습니다.",
+  "'기존 표현형과 결합해 중성지방 수치와의 상관을 분석할 수 있다'는 틀린 답입니다. 이 입력에는 중성지방 값이 없습니다."
+ ],
+ "next": "6. 안전장치: 하네스가 거절하는 요청"
+}

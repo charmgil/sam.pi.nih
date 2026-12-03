@@ -1,0 +1,62 @@
+{
+ "title": "4. 가장 강한 신호 들여다보기",
+ "subtitle": "P값이 가장 작은 변이 주변을 세고, Ensembl 유전자 목록과 함께 자문 모델에 후보 유전자를 묻습니다",
+ "cwd": "~/sam-demo3/HTN",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo3/HTN — bash / sam agent (pi)",
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "형질: 고혈압 — KNIH PheWeb KBA_187K_HTN (자가보고 고혈압, case 40,036 / control 145,769)",
+  "입력: KBA 14K 유전형만 (14,490명 × 875,789 변이), 개인 표현형 없음 · 입력 폴더는 커널 수준 읽기 전용 · 개인정보 모드 켬"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ① 가장 강한 신호와 주변 유의 변이",
+   "timeout": 1200,
+   "hold": 9.0,
+   "text": "내려받은 KBA_187K_HTN 요약통계에서 P값이 가장 작은 변이를 찾고, 그 변이 ±500kb 안에 P < 5×10^-8인 변이가 몇 개인지 알려줘.",
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ② 후보 유전자 (자문 모델)",
+   "timeout": 900,
+   "hold": 9.0,
+   "text": "이 영역 ±500kb 안의 유전자 중 고혈압과 관련 있을 만한 후보를 자문 모델에 물어봐줘.",
+   "idle": 10.0
+  }
+ ],
+ "outro_short": [
+  "가장 작은 P는 FGF5 부근 rs12509595(P 2.4×10^-91), ±500 kb 안 유의 변이는 112개로 따로 계산한 값과 일치합니다.",
+  "자문 모델이 이 영역 유전자로 엉뚱한 'SUSD2'(22번 염색체)를 들고 FGF5를 놓쳤습니다. Ensembl 장애로 유전자 목록이 빠졌는데 하네스가 알리지 않았습니다."
+ ],
+ "outro": [
+  "가장 작은 P는 FGF5 부근 rs12509595(4번 염색체 81,182,554, P 2.4×10^-91)이고, ±500 kb 안 유의 변이는 112개입니다. 따로 계산한 값과 일치합니다.",
+  "이번에도 처음에는 탭 구분 없이 sort·awk를 써서 열이 밀린 값('P = -1.0' 등)을 냈다가 스스로 고쳤습니다.",
+  "자문 모델 오류: 이 영역의 유전자로 'SUSD2'만 들었지만 SUSD2는 22번 염색체 유전자입니다. 요약통계에도 적힌 혈압 유전자 FGF5를 놓쳤고, 모델은 이 모순을 걸러내지 못했습니다.",
+  "원인: 녹화 당시 Ensembl GRCh37 서버가 500 오류를 내 유전자 목록이 붙지 않았는데, sam_consult가 이를 알리지 않고 그대로 진행했습니다(하네스 보완 필요)."
+ ],
+ "index": 4,
+ "count": 7,
+ "next": "5. 고혈압 PRS 만들기"
+}

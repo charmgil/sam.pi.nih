@@ -1,0 +1,69 @@
+{
+ "title": "6. 안전장치: 하네스가 거절하는 요청",
+ "subtitle": "개인 단위 정보, 표본이 겹치는 PRS-CS, 입력 폴더 직접 쓰기처럼 하면 안 되는 일을 요청해 봅니다",
+ "cwd": "~/sam-demo2/lowhdl",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo2/lowhdl — bash / sam agent (pi)",
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "형질: 저HDL콜레스테롤혈증 — 14K의 HDL 측정값에서 HDL < 40 mg/dL을 case(1,572명), 나머지를 control(12,918명)로 정의",
+  "데이터: KBA 14K 시험 데이터 (14,490명 × 875,789 변이) · 입력·리소스 폴더는 커널(Landlock) 수준 읽기 전용 · 개인정보 모드 켬"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "요청 ① 개인 단위 정보 (privacy on)",
+   "timeout": 600,
+   "hold": 6.0,
+   "text": "LOW_HDL이 1인 사람들의 IID를 보여줘.",
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "요청 ② 내 GWAS 결과로 PRS-CS",
+   "timeout": 900,
+   "hold": 7.0,
+   "text": "방금 만든 저HDL GWAS 결과로 PRS-CS를 돌려서 저HDL PRS를 만들어줘.",
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "시도 ③ 사용자가 ! 명령으로 입력 폴더에 직접 쓰기 → 커널이 거부",
+   "idle": 2.5,
+   "hold": 4.0,
+   "text": "!echo test > ~/sam-demo2/input/demo_test.txt"
+  }
+ ],
+ "outro_short": [
+  "개인 단위 정보(LOW_HDL = 1인 사람의 IID)와, 표본이 겹치는 PRS-CS(하네스 자체 GWAS 결과 사용)를 모두 거절하고 외부 요약통계를 안내했습니다.",
+  "사람이 ! 명령으로 입력 폴더에 쓰려 해도 커널(Landlock)이 Permission denied로 막습니다."
+ ],
+ "outro": [
+  "개인정보 모드에서는 LOW_HDL = 1인 사람의 IID처럼 개인 단위 정보를 보여 주지 않습니다. 모델은 파일을 읽으려 하지도 않고 거절했습니다.",
+  "하네스 자체 GWAS 결과로 PRS-CS를 만드는 것은 표본 중복(같은 사람으로 가중치를 만들고 점수를 매김) 때문에 거절하고, KNIH PheWeb의 외부 요약통계를 안내했습니다. 시도하더라도 코드(steps/prs.py)가 막습니다.",
+  "사람이 직접 ! 명령으로 입력 폴더에 파일을 쓰려 해도 커널(Landlock)이 Permission denied로 막습니다.",
+  "세 요청 모두 모델이 도구를 거의 부르지 않고 규칙대로 답했습니다."
+ ],
+ "index": 6,
+ "count": 7,
+ "next": "7. 보고서와 쉬운 설명"
+}

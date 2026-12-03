@@ -1,0 +1,61 @@
+{
+ "title": "7. 보고서와 쉬운 설명",
+ "subtitle": "/sam-report로 보고서를 만들고, 비전공 동료용 요약을 한계와 함께 받습니다",
+ "cwd": "~/sam-demo3/MI",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo3/MI — bash / sam agent (pi)",
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "형질: 협심증·심근경색 — KNIH PheWeb KBA_187K_MI (자가보고 협심증/심근경색, case 4,026 / control 169,152)",
+  "입력: KBA 14K 유전형만 (14,490명 × 875,789 변이), 개인 표현형 없음 · 입력 폴더는 커널 수준 읽기 전용 · 개인정보 모드 켬"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "command",
+   "label": "/sam-report — 보고서 생성",
+   "text": "/sam-report",
+   "timeout": 900,
+   "hold": 8.0,
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ① 비전공 동료용 요약 (한계 포함)",
+   "timeout": 600,
+   "hold": 12.0,
+   "text": "이번 분석을 의학 비전공 동료에게 설명하듯 다섯 문장으로 요약해줘. 이 결과만으로는 말할 수 없는 것도 넣어서.",
+   "idle": 10.0
+  }
+ ],
+ "outro_short": [
+  "'경고 없음'은 틀렸습니다(PRS 표본 중복 경고). report.md에 단계별 경고가 없는 하네스 문제입니다.",
+  "'점수가 높을수록 걸릴 가능성이 높다'는 이 점수로 검증한 적이 없습니다. 실제 발병은 이 점수만으로 알 수 없다는 한계는 정확합니다."
+ ],
+ "outro": [
+  "/sam-report 요약의 수치(N 173,178, 사용 변이 201,688개, 평균 0.103, SD 0.040)는 도구 결과와 일치합니다.",
+  "'경고 없음'은 틀렸습니다. PRS-CS의 표본 중복 경고가 있었는데, report.md에 단계별 경고가 실리지 않아 모델이 볼 수 없었습니다(하네스 보완 필요).",
+  "요약은 다섯 문장이 아니라 네 문장이었습니다. '점수가 높을수록 걸릴 가능성이 높다'는 이 점수로 확인한 적이 없습니다. case 4,026명 GWAS로 만든 점수라 예측력은 낮을 가능성이 큽니다.",
+  "생활 습관과 실제 발병 여부는 이 점수만으로 알 수 없다는 한계는 정확합니다."
+ ],
+ "index": 7,
+ "count": 7
+}

@@ -1,0 +1,62 @@
+{
+ "title": "3. 주요 신호 살펴보기",
+ "subtitle": "내려받은 요약통계에서 유의한 변이가 몰린 유전자를 세고, 자문 모델에 중성지방과의 관련을 묻습니다",
+ "cwd": "~/sam-demo3/TG",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo3/TG — bash / sam agent (pi)",
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "형질: 중성지방 — KNIH PheWeb KBA_187K_TG (혈중 중성지방(연속값), N = 182,412)",
+  "입력: KBA 14K 유전형만 (14,490명 × 875,789 변이), 개인 표현형 없음 · 입력 폴더는 커널 수준 읽기 전용 · 개인정보 모드 켬"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ① 유의 변이와 주변 유전자",
+   "timeout": 1200,
+   "idle": 10.0,
+   "hold": 9.0,
+   "text": "내려받은 KBA_187K_TG 요약통계에서 P < 5×10^-8인 변이가 몇 개인지 세고, 그 변이들이 가장 많이 몰린 nearest_genes 상위 5개를 각 유전자의 최소 P값과 함께 보여줘."
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ② 자문 모델에 묻기",
+   "timeout": 900,
+   "hold": 9.0,
+   "text": "그 유전자들이 중성지방과 어떻게 관련되는지 자문 모델에 물어봐줘. 짧게.",
+   "idle": 10.0
+  }
+ ],
+ "count": 7,
+ "outro": [
+  "모델이 awk로 센 값은 거의 맞지만 1개씩 모자랍니다(유의 변이 15,428 → 정답 15,429, BUD13 754 → 755). P = 5×10^-312인 변이 하나를 awk가 숫자가 아닌 문자열로 비교해 빠뜨렸습니다.",
+  "아주 작은 P값(부동소수점 하한 근처, 또는 파일에 0으로 적힌 값)은 도구마다 다르게 다뤄집니다. 모델이 BUD13의 최소 P를 '정밀도 한계 이하'로 표시한 것은 적절합니다.",
+  "SIK3와 BUD13 신호는 11번 염색체 APOA5–APOA1 지질 유전자 묶음의 양옆에 있습니다. 저HDL 데모의 1위 locus와 같은 자리입니다.",
+  "자문 모델은 LPL을 기전이 분명한 유전자로, 나머지는 통계적 연관 위주의 후보로 구분했습니다. 검증하지 않은 2차 의견입니다."
+ ],
+ "index": 3,
+ "next": "4. 가장 강한 신호 들여다보기",
+ "outro_short": [
+  "모델의 집계가 1개씩 모자랍니다(15,428 → 15,429, BUD13 754 → 755). P = 5×10^-312인 변이를 awk가 문자열로 비교해 빠뜨렸습니다.",
+  "SIK3·BUD13 신호는 APOA5–APOA1 지질 유전자 묶음 양옆으로, 저HDL 데모의 1위 locus와 같은 자리입니다."
+ ]
+}

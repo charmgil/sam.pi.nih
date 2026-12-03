@@ -1,0 +1,66 @@
+{
+ "title": "1. 질병형 형질 준비",
+ "subtitle": "HDL 측정값으로 정의한 저HDL콜레스테롤혈증(case/control)과, 외부 질병 요약통계를 점검합니다",
+ "cwd": "~/sam-demo2/lowhdl",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo2/lowhdl — bash / sam agent (pi)",
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "형질: 저HDL콜레스테롤혈증 — 14K의 HDL 측정값에서 HDL < 40 mg/dL을 case(1,572명), 나머지를 control(12,918명)로 정의",
+  "데이터: KBA 14K 시험 데이터 (14,490명 × 875,789 변이) · 입력·리소스 폴더는 커널(Landlock) 수준 읽기 전용 · 개인정보 모드 켬"
+ ],
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": false
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (개인정보 모드 켬)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.5,
+   "hide_on_card": false
+  },
+  {
+   "type": "command",
+   "label": "/sam — 현재 설정 보기 (개인정보 모드 on)",
+   "text": "/sam",
+   "idle": 2.0,
+   "after": 3.0
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ① 질병형 표현형 확인",
+   "hold": 6.0,
+   "text": "입력 폴더에 어떤 표현형 파일이 있는지, 그리고 LOW_HDL 열을 case/control GWAS에 쓸 수 있는지 알려줘. 분석은 아직 하지 마.",
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ② KNIH PheWeb에서 질병 요약통계 찾기",
+   "hold": 6.0,
+   "text": "KNIH PheWeb에 당뇨병 요약통계가 있는지 찾아줘.",
+   "idle": 10.0
+  }
+ ],
+ "outro": [
+  "개인정보 모드를 켜고 시작했습니다(--sam-privacy on). 모델은 LOW_HDL 값을 직접 볼 수 없어 열 이름으로만 판단하고, 이분형 판정은 sam_gwas가 값(0/1)을 보고 한다고 답했습니다.",
+  "LOW_HDL은 HDL 측정값에서 HDL < 40 mg/dL(한국 이상지질혈증 진단 기준)을 1, 나머지를 0으로 바꾼 열입니다. 녹화 전에 만들어 둔 파일입니다.",
+  "sam_pheweb은 KNIH PheWeb 목록에서 당뇨병 요약통계 4건(코호트, 표본 수, case 수)을 찾고, 어느 것을 쓸지 사용자에게 되묻습니다.",
+  "실제 진단 변수(예: 고혈압·당뇨 0/1)가 든 표현형 파일을 입력 폴더에 두면, 같은 질의로 질병 GWAS를 할 수 있습니다."
+ ],
+ "next": "2. case/control GWAS",
+ "index": 1,
+ "count": 7,
+ "outro_short": [
+  "개인정보 모드로 시작해, 모델은 LOW_HDL 값을 보지 않고 열 이름만으로 판단했습니다.",
+  "LOW_HDL은 HDL < 40 mg/dL을 1로 둔 열입니다. KNIH PheWeb에서는 당뇨병 요약통계 4건을 찾았습니다."
+ ]
+}

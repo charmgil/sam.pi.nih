@@ -1,0 +1,62 @@
+{
+ "title": "4. 가장 강한 신호 들여다보기",
+ "subtitle": "P값이 가장 작은 변이 주변을 세고, Ensembl 유전자 목록과 함께 자문 모델에 후보 유전자를 묻습니다",
+ "cwd": "~/sam-demo3/diabetes",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo3/diabetes — bash / sam agent (pi)",
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "형질: 당뇨병 — KNIH PheWeb KBA_187K_DM (자가보고 당뇨병, case 13,742 / control 164,101)",
+  "입력: KBA 14K 유전형만 (14,490명 × 875,789 변이), 개인 표현형 없음 · 입력 폴더는 커널 수준 읽기 전용 · 개인정보 모드 켬"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ① 가장 강한 신호와 주변 유의 변이",
+   "timeout": 1200,
+   "hold": 9.0,
+   "text": "내려받은 KBA_187K_DM 요약통계에서 P값이 가장 작은 변이를 찾고, 그 변이 ±500kb 안에 P < 5×10^-8인 변이가 몇 개인지 알려줘.",
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ② 후보 유전자 (자문 모델)",
+   "timeout": 900,
+   "hold": 9.0,
+   "text": "이 영역 ±500kb 안의 유전자 중 당뇨병과 관련 있을 만한 후보를 자문 모델에 물어봐줘.",
+   "idle": 10.0
+  }
+ ],
+ "outro_short": [
+  "가장 작은 P는 CDKAL1의 rs7766070(7.5×10^-94), ±500 kb 안 유의 변이는 697개로 따로 계산한 값과 일치합니다(탭 구분 없이 센 첫 시도는 틀렸다가 스스로 고침).",
+  "자문 모델의 첫 답 'rs7766070 = TCF7L2'는 틀렸습니다(TCF7L2는 10번 염색체). 모델이 알아채고 다시 물었지만 사용자에게 알리지는 않았습니다."
+ ],
+ "outro": [
+  "최종 답(가장 작은 P: CDKAL1의 rs7766070, P 7.5×10^-94, ±500 kb 안 유의 변이 697개)은 따로 계산한 값과 일치합니다.",
+  "처음 몇 번은 탭 구분을 지정하지 않고 sort·awk를 써서, 비어 있는 rsids 열 때문에 열이 밀려 엉뚱한 변이(P 0.012)를 골랐습니다. 모델이 스스로 고쳤습니다.",
+  "자문 모델의 첫 답은 'rs7766070은 TCF7L2, 6번 염색체 171 Mb'라는 틀린 내용이었습니다(TCF7L2는 10번 염색체). 모델이 하네스 결과와 맞지 않음을 알아채고 다시 물었지만, 사용자에게 이 오류를 알리지는 않았습니다.",
+  "다시 받은 CDKAL1 설명(tRNA 수식 → β세포 인슐린 분비)은 알려진 기전과 맞지만, 검증하지 않은 2차 의견입니다."
+ ],
+ "index": 4,
+ "count": 7,
+ "next": "5. 당뇨병 PRS 만들기"
+}

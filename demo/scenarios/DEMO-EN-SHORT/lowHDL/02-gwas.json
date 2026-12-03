@@ -1,0 +1,50 @@
+{
+ "title": "2. case/control GWAS",
+ "subtitle": "For a binary trait, the harness sees the 0/1 values and switches to regenie logistic regression (Firth correction) by itself",
+ "cwd": "~/sam-demo-en/lowhdl",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo-en/lowhdl — bash / sam agent (pi)",
+ "lang": "en",
+ "setup_lines": [
+  "Model: Gemma 4 31B (Q4_K_M, local Ollama) · benchmark Track A 0.99 ± 0.01 (5 repeats, the most stable top model)",
+  "Trait: low HDL cholesterol — from measured HDL in the 14K data, HDL < 40 mg/dL is a case (1,572 people), the rest are controls (12,918)",
+  "Data: KBA 14K test data (14,490 people × 875,789 variants) · input and resource folders are read-only at the kernel level (Landlock) · privacy mode on"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "Query ① Run the low-HDL GWAS",
+   "timeout": 5400,
+   "idle": 10.0,
+   "hold": 9.0,
+   "text": "Run a case/control GWAS on LOW_HDL in KBAv2.0AB_14K_LowHDL.txt. Covariates: AGE, SEX and 4 principal components."
+  }
+ ],
+ "next": "3. Results: risk alleles and heritability",
+ "index": 2,
+ "count": 7,
+ "tool_factor": 3.5,
+ "outro_short": [
+  "The model asked for a binary trait (trait = bt); the code then runs regenie logistic regression with Firth correction and sets the PCs and QC.",
+  "Result: 1,572 cases / 12,918 controls, λGC 1.040, 87 significant variants, 5 loci (the quantitative HDL GWAS found 14)."
+ ]
+}

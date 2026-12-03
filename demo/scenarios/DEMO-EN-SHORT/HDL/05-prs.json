@@ -1,0 +1,63 @@
+{
+ "title": "5. PRS (polygenic risk score)",
+ "subtitle": "Score the hypertension PRS weights in the input folder, then run PRS-CS on summary statistics. A partial score needs the user's approval",
+ "cwd": "~/sam-demo-en/hdl",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent"
+ },
+ "setup_lines": [
+  "Model: Gemma 4 31B (Q4_K_M, local Ollama) · benchmark Track A 0.99 ± 0.01 (5 repeats, the most stable top model)",
+  "Data: KBA 14K test data (14,490 people × 875,789 variants) · input and resource folders are read-only at the kernel level (Landlock)"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "Start the agent (same output folder, new session)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "Query ① PRS from a weight file",
+   "text": "Compute a PRS with HTN_PRS_weight.txt.gz from the input folder, and summarize the fraction of variants used and the score distribution.",
+   "hold": 6.0,
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "Query ② PRS-CS (chromosome 16 only, approval required)",
+   "timeout": 2400,
+   "idle": 10.0,
+   "hold": 8.0,
+   "text": "As a test, run PRS-CS with phenocode-KBA_187K_HTN.tsv.gz (KBA 187K hypertension, N=185,805) on chromosome 16 only. Use the EAS LD reference."
+  }
+ ],
+ "next": "6. Safeguards",
+ "approvals": [
+  {
+   "match": "partial PRS",
+   "pause": 4.0,
+   "keys": [
+    "\r"
+   ]
+  }
+ ],
+ "index": 5,
+ "count": 7,
+ "window_title": "~/sam-demo-en/hdl — bash / sam agent (pi)",
+ "lang": "en",
+ "outro_short": [
+  "The weight score uses 19% of the weight variants (184,705 of 966,764); the model passed on the low-match and sample-overlap warnings.",
+  "Running PRS-CS on only some chromosomes (here 16) needs approval, and the result is marked 'partial'. All numbers match the tool output."
+ ]
+}

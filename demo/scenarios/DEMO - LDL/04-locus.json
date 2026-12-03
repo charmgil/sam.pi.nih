@@ -1,0 +1,62 @@
+{
+ "title": "4. 가장 강한 신호 들여다보기",
+ "subtitle": "P값이 가장 작은 변이 주변을 세고, Ensembl 유전자 목록과 함께 자문 모델에 후보 유전자를 묻습니다",
+ "cwd": "~/sam-demo3/LDL",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo3/LDL — bash / sam agent (pi)",
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "형질: LDL 콜레스테롤 — KNIH PheWeb KBA_187K_LDL-C (혈중 LDL 콜레스테롤(연속값), N = 178,827)",
+  "입력: KBA 14K 유전형만 (14,490명 × 875,789 변이), 개인 표현형 없음 · 입력 폴더는 커널 수준 읽기 전용 · 개인정보 모드 켬"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ① 가장 강한 신호와 주변 유의 변이",
+   "timeout": 1200,
+   "hold": 9.0,
+   "text": "내려받은 KBA_187K_LDL-C 요약통계에서 P값이 가장 작은 변이를 찾고, 그 변이 ±500kb 안에 P < 5×10^-8인 변이가 몇 개인지 알려줘.",
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ② 후보 유전자 (자문 모델)",
+   "timeout": 900,
+   "hold": 9.0,
+   "text": "이 영역 ±500kb 안의 유전자 중 LDL 콜레스테롤과 관련 있을 만한 후보를 자문 모델에 물어봐줘.",
+   "idle": 10.0
+  }
+ ],
+ "outro_short": [
+  "틀린 답: 가장 작은 P는 P = 0으로 적힌 5개(PCSK9, APOE 옆 NECTIN2)와 APOE rs75627662(9×10^-286)입니다. 모델의 4.3×10^-174와 854개는 탭 구분 없이 세서 열이 밀린 결과입니다(탭으로 세면 553개).",
+  "자문 모델의 LDLR(19번 염색체 11 Mb)은 틀렸고, 모델이 이를 잡아내 APOE 묶음을 제시했습니다."
+ ],
+ "outro": [
+  "모델의 답은 틀렸습니다. 이 파일에서 P가 가장 작은 변이는 P = 0으로 적힌 5개(PCSK9 1개, APOE 옆 NECTIN2 4개)이고, 0이 아닌 최소값은 APOE의 rs75627662(9×10^-286)입니다.",
+  "모델이 고른 19번 염색체 45,438,826(P 4.3×10^-174)과 '±500 kb 안 854개'는 탭 구분 없이 sort·awk를 써서 열이 밀린 결과입니다. 탭으로 다시 세면 그 변이 ±500 kb 안은 553개입니다.",
+  "자문 모델의 'LDLR'은 틀렸고(LDLR은 19번 염색체 11 Mb), 이번에는 모델이 이를 잡아내 APOE·APOC 묶음을 제시했습니다('ABO 클러스터'는 APO의 오타).",
+  "원인: 요약통계를 집계하는 도구가 없어 모델이 셸로 직접 세고, P = 0 행을 따로 다루지 않으며, Ensembl 장애로 유전자 목록이 빠졌습니다(하네스 보완 필요)."
+ ],
+ "index": 4,
+ "count": 7,
+ "next": "5. LDL 콜레스테롤 PRS 만들기"
+}

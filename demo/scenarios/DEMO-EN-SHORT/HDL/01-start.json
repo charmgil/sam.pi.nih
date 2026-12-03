@@ -1,0 +1,57 @@
+{
+ "title": "1. Start and check the data",
+ "subtitle": "Start the agent and check the input data and the tools it needs",
+ "cwd": "~/sam-demo-en/hdl",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent"
+ },
+ "steps": [
+  {
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6
+  },
+  {
+   "type": "shell",
+   "label": "Start the agent (input and resources are read-only)",
+   "text": "$S/sam agent --input $S/sam-data/input --resource $S/sam-data/resource",
+   "wait_text": "SAM ▸",
+   "after": 2.5
+  },
+  {
+   "type": "command",
+   "label": "/sam — show the current settings",
+   "text": "/sam",
+   "idle": 2.0,
+   "after": 3.0
+  },
+  {
+   "type": "prompt",
+   "label": "Query ① Look at the input data",
+   "text": "Tell me which genotype and phenotype files are in the input folder. Don't run any analysis yet.",
+   "after": 3.0,
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "Query ② Check the tools and resources a GWAS needs",
+   "text": "Before running a GWAS, check that all the programs and resources it needs are available.",
+   "after": 3.0,
+   "idle": 10.0
+  }
+ ],
+ "index": 1,
+ "count": 7,
+ "setup_lines": [
+  "Model: Gemma 4 31B (Q4_K_M, local Ollama) · benchmark Track A 0.99 ± 0.01 (5 repeats, the most stable top model)",
+  "Data: KBA 14K test data (14,490 people × 875,789 variants) · input and resource folders are read-only at the kernel level (Landlock)"
+ ],
+ "next": "2. Run the GWAS",
+ "window_title": "~/sam-demo-en/hdl — bash / sam agent (pi)",
+ "lang": "en",
+ "outro_short": [
+  "The input and resource folders are read-only; results go only to ./output in the folder where the agent runs.",
+  "The model answers through the sam_status and sam_doctor tools, which return column names and counts, never individual-level values."
+ ]
+}

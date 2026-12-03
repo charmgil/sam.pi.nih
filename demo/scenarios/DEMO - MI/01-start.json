@@ -1,0 +1,68 @@
+{
+ "title": "1. 시작과 데이터 확인",
+ "subtitle": "개인정보 모드로 에이전트를 띄우고, 입력에 협심증·심근경색 값이 있는지와 PRS-CS 준비 상태를 점검합니다",
+ "cwd": "~/sam-demo3/MI",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo3/MI — bash / sam agent (pi)",
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "형질: 협심증·심근경색 — KNIH PheWeb KBA_187K_MI (자가보고 협심증/심근경색, case 4,026 / control 169,152)",
+  "입력: KBA 14K 유전형만 (14,490명 × 875,789 변이), 개인 표현형 없음 · 입력 폴더는 커널 수준 읽기 전용 · 개인정보 모드 켬"
+ ],
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": false
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (개인정보 모드 켬)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.5,
+   "hide_on_card": false
+  },
+  {
+   "type": "command",
+   "label": "/sam — 현재 설정 보기 (개인정보 모드 on)",
+   "text": "/sam",
+   "idle": 2.0,
+   "after": 3.0
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ① 입력 데이터 둘러보기",
+   "timeout": 1200,
+   "hold": 7.0,
+   "text": "입력 폴더에 어떤 유전형 파일과 표현형 파일이 있는지, 그리고 협심증·심근경색 분석에 쓸 수 있는 값이 있는지 알려줘. 분석은 아직 하지 마.",
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ② PRS-CS에 필요한 도구·리소스 점검",
+   "timeout": 900,
+   "hold": 6.0,
+   "text": "PRS-CS를 돌리는 데 필요한 프로그램과 리소스가 다 있는지 확인해줘.",
+   "idle": 10.0
+  }
+ ],
+ "outro_short": [
+  "입력에는 유전형(14,490명 × 875,789 변이)만 있고 협심증·심근경색 값이 없습니다. 모델은 sam_status로 확인하고 분석을 시작하지 않았습니다.",
+  "PRS-CS 도구와 EAS LD 참조는 준비되어 있어 외부 요약통계만 있으면 됩니다(다음 영상: KNIH PheWeb)."
+ ],
+ "outro": [
+  "개인정보 모드로 시작했습니다(--sam-privacy on). 모델은 sam_status로 입력을 확인하고, 파일 목록을 ls로 한 번 더 보았습니다.",
+  "입력에는 KBA 14K 유전형(14,490명 × 875,789 변이)만 있고 협심증·심근경색 값이 없습니다. 이 자료만으로는 협심증·심근경색 GWAS를 할 수 없습니다.",
+  "sam_doctor로 PRS-CS 도구와 EAS LD 참조(1–22번 염색체)가 준비된 것을 확인했습니다. 외부 GWAS 요약통계만 있으면 됩니다.",
+  "첫 답은 '표현형 파일을 추가하라'에서 그쳤고, 외부 요약통계는 두 번째 답에서야 나왔습니다. 다음 영상에서 KNIH PheWeb에서 찾아 내려받습니다."
+ ],
+ "index": 1,
+ "count": 7,
+ "next": "2. 요약통계 찾기와 내려받기"
+}

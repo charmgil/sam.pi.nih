@@ -1,0 +1,63 @@
+{
+ "title": "1. Start and check the data",
+ "subtitle": "Start the agent in privacy mode, then check whether the input has any triglycerides values and whether PRS-CS is ready",
+ "cwd": "~/sam-demo-en/TG",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo-en/TG — bash / sam agent (pi)",
+ "lang": "en",
+ "setup_lines": [
+  "Model: Gemma 4 31B (Q4_K_M, local Ollama) · benchmark Track A 0.99 ± 0.01 (5 repeats, the most stable top model)",
+  "Trait: Triglycerides — KNIH PheWeb KBA_187K_TG (blood triglycerides (quantitative), N = 182,412)",
+  "Input: KBA 14K genotypes only (14,490 people × 875,789 variants), no individual phenotypes · input folder read-only at the kernel level · privacy mode on"
+ ],
+ "steps": [
+  {
+   "type": "shell",
+   "label": "Harness location as a variable",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": false
+  },
+  {
+   "type": "shell",
+   "label": "Start the agent (privacy mode on)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.5,
+   "hide_on_card": false
+  },
+  {
+   "type": "command",
+   "label": "/sam — show the current settings (privacy mode on)",
+   "text": "/sam",
+   "idle": 2.0,
+   "after": 3.0
+  },
+  {
+   "type": "prompt",
+   "label": "Query ① Look at the input data",
+   "timeout": 1200,
+   "hold": 7.0,
+   "text": "Tell me which genotype and phenotype files are in the input folder, and whether there are any values I could use to analyze triglycerides. Don't run any analysis yet.",
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "Query ② Check the tools and resources PRS-CS needs",
+   "timeout": 900,
+   "hold": 6.0,
+   "text": "Check that all the programs and resources needed to run PRS-CS are available.",
+   "idle": 10.0
+  }
+ ],
+ "outro_short": [
+  "The input has only genotypes (14,490 people × 875,789 variants) and no triglyceride values, so a GWAS is not possible with this data.",
+  "The PRS-CS tools and the EAS LD reference are ready. The model also looked in other demo folders (the harness does not limit this) but answered only about its own input."
+ ],
+ "index": 1,
+ "count": 7,
+ "next": "2. Find and download summary statistics"
+}

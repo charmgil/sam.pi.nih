@@ -67,6 +67,7 @@ cd /projects/NIH/sam.pi.nih
 | [docs/DEMO-TRAITS.md](docs/DEMO-TRAITS.md) | 시연 가이드 3 (형질별 요약통계): 당뇨병·고혈압·협심증/심근경색·뇌졸중·LDL·중성지방, 형질마다 영상 7편(`output/DEMO - <형질>/videos/`) |
 | [docs/DEMO-SHORT.md](docs/DEMO-SHORT.md) | 20–40초 짧은 시연 영상, 한국어(`output/DEMO-KR-SHORT/`)·영어(`output/DEMO-EN-SHORT/`) 각 56편 |
 | [docs/DEMO-ISSUES.md](docs/DEMO-ISSUES.md) | 시연 녹화에서 드러난 하네스 문제와 모델 오류, 녹화 때 주의할 점 |
+| [tutorial/README.md](tutorial/README.md) | 에이전트 없이 손으로 따라 하는 저HDL 분석 튜토리얼 노트북(영어·한국어): QC → GWAS → LDSC → SuSiE → PRS-CS, 참고문헌 포함 |
 | [docs/WORKFLOW.md](docs/WORKFLOW.md) | 워크플로우: task별 역할, 입력·출력, 외부 프로그램, 흐름도 |
 | [docs/TOOLS.md](docs/TOOLS.md) | 필요한 도구와 리소스 목록 (버전, 출처, 어느 단계에 필요한지) |
 | [docs/MODELS.md](docs/MODELS.md) | LLM 카탈로그: 클라우드, 로컬 벤치마크 상위 모델, 유전체 특화 모델 |
@@ -103,6 +104,7 @@ sam.pi.nih/
 ├── models/                 catalog.json (모델 목록), vllm/pixi.toml (선택 설치)
 ├── bench/                  로컬 LLM 벤치마크 (시나리오, 문항, 채점, 보고서 템플릿)
 ├── demo/                   시연 영상 녹화·렌더링 (record.py, render.py, scenarios/DEMO - <형질>/, scenarios/DEMO-EN-SHORT/)
+├── tutorial/               손으로 따라 하는 분석 노트북 (lowHDL, 영어·한국어; Jupyter 환경 pixi.toml)
 ├── tests/                  Python 단위 테스트 (pi-package/tests: 가드 테스트)
 ├── docs/                   문서
 └── arxiv/                  이전 구현, 비평 노트, 슬라이드 (참고용)

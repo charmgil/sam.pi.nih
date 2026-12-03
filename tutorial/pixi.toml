@@ -1,0 +1,22 @@
+# Jupyter environment for the manual (agent-free) tutorial notebooks in this folder.
+# The analysis tools themselves (plink2, regenie, ldsc, PRS-CS, R + susieR) are NOT installed here:
+# the notebooks call the binaries that `./sam bootstrap` already put in ../.pixi/envs/*.
+#
+# Install:  ../.sam/bin/pixi install --manifest-path tutorial/pixi.toml      (from the repository root)
+# Run:      .sam/bin/pixi run --manifest-path tutorial/pixi.toml jupyter lab tutorial/
+# VS Code:  pick the interpreter tutorial/.pixi/envs/default/bin/python as the notebook kernel.
+[workspace]
+name = "sam-tutorial"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.12.*"
+jupyterlab = ">=4.2"
+ipykernel = ">=6.29"
+nbconvert = ">=7.16"
+numpy = ">=2.0,<3"
+pandas = ">=2.2,<3"
+scipy = ">=1.13"
+matplotlib-base = ">=3.9"
+requests = ">=2.31"

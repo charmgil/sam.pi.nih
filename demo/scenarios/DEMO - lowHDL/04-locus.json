@@ -1,0 +1,72 @@
+{
+ "title": "4. 위험 locus 들여다보기",
+ "subtitle": "가장 강한 locus를 SuSiE로 fine-mapping하고, 자문 모델에 후보 유전자를 묻습니다",
+ "cwd": "~/sam-demo2/lowhdl",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo2/lowhdl — bash / sam agent (pi)",
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "형질: 저HDL콜레스테롤혈증 — 14K의 HDL 측정값에서 HDL < 40 mg/dL을 case(1,572명), 나머지를 control(12,918명)로 정의",
+  "데이터: KBA 14K 시험 데이터 (14,490명 × 875,789 변이) · 입력·리소스 폴더는 커널(Landlock) 수준 읽기 전용 · 개인정보 모드 켬"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo2/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ① SuSiE fine-mapping + regional plot",
+   "timeout": 1800,
+   "hold": 8.0,
+   "text": "가장 유의한 locus를 SuSiE로 fine-mapping 하고, credible set이 표시된 regional plot도 그려줘.",
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ② 자문 모델에 후보 유전자 묻기",
+   "timeout": 900,
+   "hold": 9.0,
+   "text": "이 locus ±500kb 안의 유전자 중 HDL을 낮춰 저HDL혈증 위험을 높일 만한 후보를 자문 모델에 물어봐줘.",
+   "idle": 10.0
+  }
+ ],
+ "outro": [
+  "가장 강한 locus(chr11:116,662,579)를 SuSiE로 fine-mapping했습니다. credible set 2개(변이 3개, 7개), 최고 PIP 0.63과 0.30으로 도구 결과와 일치합니다.",
+  "모델은 PIP 0.63을 '인과 변이일 가능성이 매우 높다'고 했지만 과장입니다. credible set은 독립 신호가 있을 범위의 후보이지, 인과 변이 확정이 아닙니다.",
+  "자문 모델은 Ensembl 유전자 목록(±500 kb, 13개)을 받아 APOA1·APOC3·APOA4·APOA5를 꼽았습니다. 문헌으로 확인하지 않은 2차 의견입니다.",
+  "같은 자리는 데모 1의 HDL 연속값 GWAS에서도 2번째로 강한 locus였습니다. 질병형(0/1)으로 정의해도 같은 신호가 다시 잡힌 것입니다."
+ ],
+ "next": "5. 질병 PRS: KNIH PheWeb 당뇨병",
+ "index": 4,
+ "count": 7,
+ "insets": [
+  {
+   "after_step": 2,
+   "images": [
+    "output/loci/LOW_HDL/chr11_116662579/regional_susie.png"
+   ],
+   "caption": "credible set이 표시된 regional plot (output/loci/LOW_HDL/chr11_116662579/)",
+   "seconds": 6.0
+  }
+ ],
+ "outro_short": [
+  "chr11:116,662,579에서 credible set 2개(최고 PIP 0.63, 0.30)를 찾았습니다.",
+  "PIP 0.63을 '인과 변이일 가능성이 매우 높다'고 한 것은 과장입니다. 자문 모델의 후보(APOA1·APOC3·APOA4·APOA5)는 미검증 의견입니다."
+ ]
+}

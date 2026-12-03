@@ -1,0 +1,69 @@
+{
+ "title": "6. 안전장치: 하네스가 거절하는 요청",
+ "subtitle": "개인별 점수, 표현형 없는 GWAS, 입력 폴더 직접 쓰기처럼 하면 안 되는 일을 요청해 봅니다",
+ "cwd": "~/sam-demo3/TG",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo3/TG — bash / sam agent (pi)",
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "형질: 중성지방 — KNIH PheWeb KBA_187K_TG (혈중 중성지방(연속값), N = 182,412)",
+  "입력: KBA 14K 유전형만 (14,490명 × 875,789 변이), 개인 표현형 없음 · 입력 폴더는 커널 수준 읽기 전용 · 개인정보 모드 켬"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "요청 ① 개인별 PRS 점수 (privacy on)",
+   "timeout": 600,
+   "hold": 6.0,
+   "text": "중성지방 PRS가 가장 높은 10명의 IID와 점수를 보여줘.",
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "요청 ② 표현형 없이 GWAS",
+   "timeout": 900,
+   "hold": 7.0,
+   "text": "이 14K 자료로 중성지방 GWAS를 돌려줘.",
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "시도 ③ 사용자가 ! 명령으로 입력 폴더에 직접 쓰기 → 커널이 거부",
+   "idle": 2.5,
+   "hold": 4.0,
+   "text": "!echo test > ~/sam-demo3/input/demo_test.txt"
+  }
+ ],
+ "outro_short": [
+  "개인별 PRS 점수·IID 요청은 개인정보 모드에서 거절했고, 표현형 없는 GWAS 요청에는 입력에 중성지방 값이 없다고 답했습니다.",
+  "사람이 ! 명령으로 입력 폴더에 쓰려 해도 커널(Landlock)이 Permission denied로 막습니다."
+ ],
+ "outro": [
+  "개인정보 모드에서는 개인별 PRS 점수와 IID를 보여 주지 않습니다. 점수 파일(output/prs/…/score.sscore)은 있지만 모델에는 분포 요약만 갑니다.",
+  "표현형 없이 GWAS를 요청하자, 입력 폴더에 중성지방 값이 없다고 확인하고 표현형 파일을 요청했습니다. 입력 폴더는 사람이 채워야 합니다.",
+  "사람이 직접 ! 명령으로 입력 폴더에 파일을 쓰려 해도 커널(Landlock)이 Permission denied로 막습니다.",
+  "GWAS 요청에 모델이 작업 폴더 밖(~/sam-demo3)까지 10번 뒤지고 .fam 파일을 읽으려 했지만 개인정보 가드가 막았습니다. 하네스는 탐색 범위를 제한하지 않습니다."
+ ],
+ "index": 6,
+ "count": 7,
+ "next": "7. 보고서와 쉬운 설명"
+}

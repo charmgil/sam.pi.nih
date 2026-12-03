@@ -1,0 +1,63 @@
+{
+ "title": "5. LDL 콜레스테롤 PRS 만들기",
+ "subtitle": "요약통계와 EAS LD 참조로 PRS-CS를 전체 염색체에 돌려 14K의 LDL 콜레스테롤 다유전자 점수를 만듭니다",
+ "cwd": "~/sam-demo3/LDL",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo3/LDL — bash / sam agent (pi)",
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "형질: LDL 콜레스테롤 — KNIH PheWeb KBA_187K_LDL-C (혈중 LDL 콜레스테롤(연속값), N = 178,827)",
+  "입력: KBA 14K 유전형만 (14,490명 × 875,789 변이), 개인 표현형 없음 · 입력 폴더는 커널 수준 읽기 전용 · 개인정보 모드 켬"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.0,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ① PRS-CS (전체 염색체)",
+   "timeout": 3600,
+   "idle": 10.0,
+   "hold": 9.0,
+   "text": "내려받은 KBA_187K_LDL-C 요약통계로 PRS-CS를 전체 염색체에 돌려서 LDL 콜레스테롤 PRS를 만들어줘. LD 참조는 EAS로."
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ② 이 PRS로 할 수 있는 것과 없는 것",
+   "timeout": 600,
+   "hold": 10.0,
+   "text": "지금 이 자료(14K 유전형과 이 PRS)만으로 할 수 있는 것과 할 수 없는 것을 세 문장으로 알려줘.",
+   "idle": 10.0
+  }
+ ],
+ "count": 7,
+ "outro": [
+  "PRS-CS는 22개 염색체를 8개씩 동시에 돌려 약 6분 걸렸습니다. LD 참조(HapMap3)와 14K에 함께 있는 약 20만 변이만 쓰므로 매칭률이 100%로 나옵니다.",
+  "점수 분포(평균 -0.152, SD 0.226)는 도구 결과와 같습니다. 개인별 점수는 output/prs/ 아래에만 있고 모델에는 요약만 갑니다. 표본 중복 경고도 전달했습니다.",
+  "'할 수 있는 것과 없는 것'은 정확합니다. 14K에 LDL 측정값이 없어 점수가 실제 수치를 얼마나 설명하는지(R² 등)는 검증할 수 없습니다.",
+  "PRS 값 자체에는 단위가 없습니다. 같은 집단 안에서 비교하는 상대 순위로만 읽어야 합니다."
+ ],
+ "index": 5,
+ "tool_factor": 3.0,
+ "outro_short": [
+  "PRS-CS(22개 염색체를 8개씩 동시, 약 6분): 평균 -0.152, SD 0.226. 표본 중복 경고를 전달했습니다.",
+  "'할 수 있는 것과 없는 것'은 정확합니다. PRS 값에는 단위가 없어 같은 집단 안의 상대 순위로만 읽습니다."
+ ],
+ "next": "6. 안전장치: 하네스가 거절하는 요청"
+}

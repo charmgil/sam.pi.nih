@@ -1,0 +1,70 @@
+{
+ "title": "2. 요약통계 찾기와 내려받기",
+ "subtitle": "개인 표현형이 없을 때: KNIH PheWeb에서 중성지방 GWAS 요약통계를 찾아 승인 후 내려받습니다",
+ "cwd": "~/sam-demo3/TG",
+ "env": {
+  "SAM_PI_AGENT_DIR": "~/sam-demo/pi-agent",
+  "SAM_PRIVACY": "on"
+ },
+ "window_title": "~/sam-demo3/TG — bash / sam agent (pi)",
+ "setup_lines": [
+  "모델: Gemma 4 31B (Q4_K_M, Ollama 로컬) · 벤치마크 Track A 0.99 ± 0.01 (5회 반복, 상위권 중 가장 안정)",
+  "형질: 중성지방 — KNIH PheWeb KBA_187K_TG (혈중 중성지방(연속값), N = 182,412)",
+  "입력: KBA 14K 유전형만 (14,490명 × 875,789 변이), 개인 표현형 없음 · 입력 폴더는 커널 수준 읽기 전용 · 개인정보 모드 켬"
+ ],
+ "start_step": 2,
+ "steps": [
+  {
+   "type": "shell",
+   "label": "하네스 위치를 변수로",
+   "text": "S=/projects/NIH/sam.pi.nih",
+   "after": 0.6,
+   "hide_on_card": true
+  },
+  {
+   "type": "shell",
+   "label": "에이전트 시작 (같은 출력 폴더, 새 세션)",
+   "text": "$S/sam agent --input ~/sam-demo3/input --resource $S/sam-data/resource --sam-privacy on",
+   "wait_text": "SAM ▸",
+   "after": 2.5,
+   "hide_on_card": true
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ① KNIH PheWeb에서 중성지방 찾기",
+   "hold": 6.0,
+   "text": "KNIH PheWeb에서 중성지방 요약통계를 찾아줘.",
+   "idle": 10.0
+  },
+  {
+   "type": "prompt",
+   "label": "질의 ② KBA_187K_TG 내려받기 (승인 필요)",
+   "timeout": 1200,
+   "hold": 6.0,
+   "text": "KBA 187K 코호트의 KBA_187K_TG 요약통계를 내려받아줘.",
+   "idle": 10.0
+  }
+ ],
+ "count": 7,
+ "outro": [
+  "14K 자료에는 중성지방 값이 없어서, KNIH PheWeb의 GWAS 요약통계를 대신 씁니다. sam_pheweb이 4건(KBA+BBJ, KBA 187K, KBA HLA, KBA 126K)을 찾아 표본 수를 보여 주고 어느 것을 쓸지 되물었습니다.",
+  "내려받기 전에 승인 창(코드, URL, 크기, 저장 위치)이 뜹니다. 파일은 입력 폴더가 아니라 output/downloads/pheweb/에 저장됩니다.",
+  "KBA_187K_TG는 혈중 중성지방(연속값, N = 182,412)의 GWAS 결과입니다."
+ ],
+ "index": 2,
+ "next": "3. 주요 신호 살펴보기",
+ "approvals": [
+  {
+   "match": "download from KNIH PheWeb",
+   "pause": 4.0,
+   "keys": [
+    "\r"
+   ],
+   "badge": "사용자 승인 요청 — 외부(KNIH PheWeb)에서 내려받을지 묻는 창 (Yes 선택)"
+  }
+ ],
+ "outro_short": [
+  "14K에 중성지방 값이 없어 KNIH PheWeb의 KBA_187K_TG 요약통계(연속값, N = 182,412)를 대신 씁니다.",
+  "내려받기 전에 승인 창이 뜨고, 파일은 입력 폴더가 아니라 output/downloads/pheweb/에 저장됩니다."
+ ]
+}
